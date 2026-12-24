@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090e" />
+  <title>Panel de Miguel | App Ashly</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #101522;
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #e7c589;
+      --gold-bright: #f7dfa9;
+      --text: #f3f1ed;
+      --muted: #98a0b3;
+      --ok: #5cff9d;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #121c33 0%, #07090e 55%);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: #fff;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+
+    .card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #6c768a;
+    }
+
+    .dot.online {
+      background: var(--ok);
+      box-shadow: 0 0 12px rgba(92, 255, 157, 0.75);
+    }
+
+    .meta {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .meta strong { color: var(--text); }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(231, 197, 137, 0.45);
+      background: rgba(231, 197, 137, 0.14);
+      color: var(--gold-bright);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #f3d79b 0%, #d4a65a 100%);
+      color: #161108;
+      border: none;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .item-date {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .empty {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      padding: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">SOLO PARA MIGUEL</div>
+      <h1>Actividad de Ashly</h1>
+    </header>
+
+    <!-- Estado en vivo -->
+    <div class="card">
+      <div class="card-title">Estado en tiempo real</div>
+      <div class="status-row">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Cargando...</span>
+      </div>
+      <div class="meta">
+        <div>Última conexión: <strong id="status-time">—</strong></div>
+        <div>Última pantalla que abrió: <strong id="status-view">—</strong></div>
+      </div>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div class="btn-row">
+      <a class="btn primary" href="./index.html?admin=1" target="_blank">Abrir Vista Previa</a>
+      <button type="button" class="btn" id="btn-refresh">Actualizar</button>
+    </div>
+
+    <!-- Mensajes y comentarios -->
+    <div class="card">
+      <div class="card-title">
+        <span>Mensajes y comentarios</span>
+        <span id="msg-count">0</span>
+      </div>
+      <div class="list" id="messages-list">
+        <div class="empty">Aún no hay mensajes.</div>
+      </div>
+    </div>
+
+    <!-- Historial de lo que abrió -->
+    <div class="card">
+      <div class="card-title">
+        <span>Historial de vistas</span>
+        <span id="hist-count">0</span>
+      </div>
+      <div class="list" id="history-list">
+        <div class="empty">Aún no hay registros.</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB722Ff__3c728rgGygTDN4bzhYXAXJPIU",
+      authDomain: "app-ashly-52f61.firebaseapp.com",
+      databaseURL: "https://app-ashly-52f61-default-rtdb.firebaseio.com",
+      projectId: "app-ashly-52f61",
+      storageBucket: "app-ashly-52f61.firebasestorage.app",
+      messagingSenderId: "903659971470",
+      appId: "1:903659971470:web:c66c3a2d8457cc9c10fadf",
+      measurementId: "G-VGZZ0D625K"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const statusDot = document.getElementById("status-dot");
+    const statusText = document.getElementById("status-text");
+    const statusTime = document.getElementById("status-time");
+    const statusView = document.getElementById("status-view");
+    const messagesList = document.getElementById("messages-list");
+    const historyList = document.getElementById("history-list");
+    const msgCount = document.getElementById("msg-count");
+    const histCount = document.getElementById("hist-count");
+
+    const ORIGINS = {
+      sugerencia_inicio: "Idea desde inicio (💬)",
+      navidad_arbolito: "Por si me quieres decir algo"
+    };
+
+    function formatOrigin(origen) {
+      if (ORIGINS[origen]) return ORIGINS[origen];
+      if (origen && origen.startsWith("nota_dia_")) {
+        return `Nota del Día ${origen.replace("nota_dia_", "")}`;
+      }
+      return origen || "Mensaje";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    onValue(ref(db, "actividad/estado"), (snap) => {
+      const data = snap.val();
+      if (!data) {
+        statusText.textContent = "Sin registros aún";
+        return;
+      }
+      statusDot.classList.toggle("online", Boolean(data.enLinea));
+      statusText.textContent = data.enLinea ? "En línea ahora" : "Desconectada";
+      statusTime.textContent = data.ultimaVez
+        ? new Date(data.ultimaVez).toLocaleString("es-MX")
+        : "—";
+      statusView.textContent = data.vistaActual || "—";
+    });
+
+    onValue(ref(db, "actividad/mensajes"), (snap) => {
+      const data = snap.val();
+      if (!data) {
+        msgCount.textContent = "0";
+        messagesList.innerHTML = `<div class="empty">Aún no hay mensajes.</div>`;
+        return;
+      }
+      const items = Object.values(data).reverse();
+      msgCount.textContent = String(items.length);
+      messagesList.innerHTML = items.map(m => `
+        <div class="item">
+          <div class="item-head">
+            <span>${escapeHtml(formatOrigin(m.origen))}</span>
+            <span class="item-date">${escapeHtml(m.fecha || "")}</span>
+          </div>
+          <div>${escapeHtml(m.texto)}</div>
+        </div>
+      `).join("");
+    });
+
+    onValue(ref(db, "actividad/historial"), (snap) => {
+      const data = snap.val();
+      if (!data) {
+        histCount.textContent = "0";
+        historyList.innerHTML = `<div class="empty">Aún no hay registros.</div>`;
+        return;
+      }
+      const items = Object.values(data).reverse().slice(0, 60);
+      histCount.textContent = String(items.length);
+      historyList.innerHTML = items.map(h => `
+        <div class="item">
+          <div class="item-head">
+            <span>${escapeHtml(h.vista || "Vista")}</span>
+            <span class="item-date">${escapeHtml(h.fecha || "")}</span>
+          </div>
+        </div>
+      `).join("");
+    });
+
+    document.getElementById("btn-refresh").addEventListener("click", () => {
+      location.reload();
+    });
+  </script>
+</body>
+</html>

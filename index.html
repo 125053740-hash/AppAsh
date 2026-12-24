@@ -102,16 +102,10 @@
     }
 
     @keyframes snowfall {
-      0% {
-        transform: translate3d(0, -10px, 0);
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -10px, 0); opacity: 0; }
       10% { opacity: 1; }
       90% { opacity: 0.9; }
-      100% {
-        transform: translate3d(var(--sway, 35px), 108vh, 0);
-        opacity: 0;
-      }
+      100% { transform: translate3d(var(--sway, 35px), 108vh, 0); opacity: 0; }
     }
 
     /* ================= VIEW: LOGIN ================= */
@@ -199,15 +193,11 @@
     }
 
     .input-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
       margin-bottom: 12px;
     }
 
     #login-password {
-      flex: 1;
+      width: 100%;
       height: 48px;
       padding: 0 16px;
       border-radius: 14px;
@@ -231,30 +221,6 @@
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(231, 197, 137, 0.16);
     }
-
-    .hint-btn {
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .hint-text {
-      min-height: 18px;
-      font-size: 12px;
-      color: var(--gold);
-      margin-bottom: 8px;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .hint-text.show { opacity: 1; }
 
     .error-text {
       min-height: 18px;
@@ -428,7 +394,6 @@
       border-color: rgba(231, 197, 137, 0.35) !important;
     }
 
-    /* Offline SVG fallback inside map layer */
     #map-fallback-svg {
       position: absolute;
       inset: 0;
@@ -455,7 +420,7 @@
       width: 100%;
       max-width: 520px;
       margin: 0 auto;
-      padding: max(28px, env(safe-area-inset-top, 24px)) 20px 44px;
+      padding: max(28px, env(safe-area-inset-top, 24px)) 20px 92px;
       position: relative;
       z-index: 25;
     }
@@ -493,7 +458,7 @@
 
     .chapter-card {
       position: relative;
-      padding: 18px 20px;
+      padding: 20px 22px;
       border-radius: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -511,12 +476,6 @@
       opacity: 0.56;
     }
 
-    .chapter-card.navidad-armed {
-      border-color: rgba(231, 197, 137, 0.75);
-      background: linear-gradient(135deg, rgba(22, 42, 74, 0.92), rgba(13, 25, 48, 0.92));
-      box-shadow: 0 0 28px rgba(100, 165, 255, 0.22);
-    }
-
     .chapter-meta {
       flex: 1;
     }
@@ -531,18 +490,12 @@
 
     .chapter-name {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 21px;
       color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .chapter-desc {
-      font-size: 12.5px;
-      color: var(--muted);
     }
 
     .chapter-badge {
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
@@ -551,9 +504,87 @@
       white-space: nowrap;
     }
 
-    .chapter-card.navidad-armed .chapter-badge {
-      background: rgba(231, 197, 137, 0.2);
+    /* Botón flotante de mensaje en inicio */
+    #btn-home-msg {
+      position: fixed;
+      right: 22px;
+      bottom: max(24px, env(safe-area-inset-bottom, 20px));
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(247, 223, 169, 0.65);
+      background: linear-gradient(135deg, #f3d79b 0%, #c89748 100%);
+      color: #161108;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    #btn-home-msg:active { transform: scale(0.92); }
+
+    /* Modal genérico para mensajes */
+    .msg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .msg-modal-backdrop.open { display: flex; }
+
+    .msg-modal-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(14, 20, 34, 0.96);
+      border: 1px solid rgba(231, 197, 137, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .msg-modal-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
       color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .msg-modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .msg-modal-card textarea {
+      width: 100%;
+      min-height: 104px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 10, 18, 0.9);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .msg-modal-card textarea:focus { border-color: var(--gold); }
+
+    .msg-modal-actions {
+      display: flex;
+      gap: 10px;
     }
 
     /* ================= VIEW: NAVIDAD (TREE) ================= */
@@ -566,19 +597,19 @@
     }
 
     .icon-btn {
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
     }
 
-    .icon-btn.active {
-      border-color: var(--gold);
-      background: rgba(231, 197, 137, 0.18);
+    .icon-btn.gold {
+      border-color: rgba(231, 197, 137, 0.45);
+      background: rgba(231, 197, 137, 0.14);
       color: var(--gold-bright);
     }
 
@@ -620,9 +651,7 @@
       transition: transform 0.2s ease;
     }
 
-    .bauble-group:hover {
-      filter: brightness(1.18);
-    }
+    .bauble-group:hover { filter: brightness(1.18); }
 
     .tree-counter {
       text-align: center;
@@ -641,17 +670,33 @@
       flex-wrap: wrap;
     }
 
-    /* Logs modal */
-    #logs-panel {
+    #talk-panel {
       display: none;
       margin-top: 16px;
-      padding: 16px;
+      padding: 18px;
       border-radius: 18px;
-      background: rgba(10, 16, 30, 0.92);
-      border: 1px solid rgba(231, 197, 137, 0.25);
+      background: rgba(10, 16, 30, 0.94);
+      border: 1px solid rgba(231, 197, 137, 0.3);
     }
 
-    #logs-panel.open { display: block; }
+    #talk-panel.open { display: block; }
+
+    #talk-panel textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 10, 18, 0.85);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      resize: vertical;
+      outline: none;
+      margin: 8px 0 10px;
+    }
+
+    #talk-panel textarea:focus { border-color: var(--gold); }
 
     .log-item {
       padding: 10px 0;
@@ -725,9 +770,7 @@
       margin-bottom: 10px;
     }
 
-    .note-box textarea:focus {
-      border-color: var(--gold);
-    }
+    .note-box textarea:focus { border-color: var(--gold); }
 
     .save-status {
       font-size: 12px;
@@ -784,10 +827,8 @@
 
       <div class="input-row">
         <input id="login-password" type="password" inputmode="numeric" autocomplete="off" placeholder="Escribe la contraseña" />
-        <button type="button" id="btn-hint" class="hint-btn" aria-label="Pista">?</button>
       </div>
 
-      <div id="hint-text" class="hint-text"></div>
       <div id="error-text" class="error-text"></div>
 
       <button type="button" id="btn-enter" class="btn-primary">Entrar</button>
@@ -835,14 +876,34 @@
 
       <div class="chapters-list" id="chapters-list"></div>
     </div>
+
+    <!-- Ícono flotante de mensaje para sugerencias -->
+    <button type="button" id="btn-home-msg" aria-label="Escríbeme qué quieres que agregue">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
   </section>
+
+  <!-- MODAL DE SUGERENCIAS (desde el ícono de mensaje en inicio) -->
+  <div id="home-msg-modal" class="msg-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="msg-modal-card">
+      <div class="msg-modal-title">¿Qué quieres que agregue?</div>
+      <div class="msg-modal-sub">Escríbeme alguna idea, fecha o momento que te gustaría ver aquí.</div>
+      <textarea id="home-msg-input" placeholder="Escribe tu mensaje aquí..."></textarea>
+      <div class="msg-modal-actions">
+        <button type="button" id="btn-home-msg-cancel" class="icon-btn" style="flex:0 0 auto;">Cerrar</button>
+        <button type="button" id="btn-home-msg-send" class="btn-primary" style="flex:1;">Enviar</button>
+      </div>
+      <div id="home-msg-status" class="save-status"></div>
+    </div>
+  </div>
 
   <!-- VIEW 3: NAVIDAD (TREE) -->
   <section id="view-navidad" class="view">
     <div class="page-shell">
       <div class="top-bar">
         <button type="button" class="icon-btn" id="btn-back-home">← Inicio</button>
-        <button type="button" class="icon-btn" id="btn-preview-toggle">Vista previa (Miguel)</button>
       </div>
 
       <div class="tree-header">
@@ -866,14 +927,6 @@
             <linearGradient id="treeTier" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#1f6346" />
               <stop offset="100%" stop-color="#0f3c2b" />
-            </linearGradient>
-            <linearGradient id="baubleDark" x1="30%" y1="15%" x2="70%" y2="95%">
-              <stop offset="0%" stop-color="#354b66" />
-              <stop offset="100%" stop-color="#172436" />
-            </linearGradient>
-            <linearGradient id="baubleOpen" x1="30%" y1="15%" x2="70%" y2="95%">
-              <stop offset="0%" stop-color="#f9df9d" />
-              <stop offset="100%" stop-color="#b9832f" />
             </linearGradient>
             <filter id="lightGlow" x="-80%" y="-80%" width="260%" height="260%">
               <feGaussianBlur stdDeviation="3.2" result="blur" />
@@ -918,23 +971,22 @@
           </g>
           <g id="tree-lights" filter="url(#lightGlow)"></g>
 
-          <!-- 8-point Star Topper (Day 7) -->
+          <!-- 8-point Star Topper (Día 15) -->
           <g id="star-topper" style="cursor:pointer;">
             <polygon points="180,28 189,52 214,48 197,66 212,86 188,78 180,100 172,78 148,86 163,66 146,48 171,52" fill="url(#starGold)" filter="url(#lightGlow)" />
             <polygon points="180,40 185,57 202,64 185,71 180,88 175,71 158,64 175,57" fill="#fff7cc" opacity="0.8" />
           </g>
 
-          <!-- Pill 7 right under star -->
-          <g id="pill-day-7" style="cursor:pointer;">
-            <rect x="157" y="96" width="46" height="22" rx="11" fill="#182235" stroke="rgba(231,197,137,0.7)" stroke-width="1.2" />
-            <text id="pill-day-7-text" x="180" y="111" text-anchor="middle" fill="#f7dfa9" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">🔒 7</text>
+          <!-- Pill 15 right under star -->
+          <g id="pill-day-15" style="cursor:pointer;">
+            <rect x="153" y="96" width="54" height="22" rx="11" fill="#182235" stroke="rgba(231,197,137,0.78)" stroke-width="1.2" />
+            <text id="pill-day-15-text" x="180" y="111" text-anchor="middle" fill="#f7dfa9" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">★ 15</text>
           </g>
 
           <!-- 14 Baubles rendered by JS -->
           <g id="tree-baubles"></g>
 
           <!-- 4 Gift Boxes at Base -->
-          <!-- Red gift -->
           <g transform="translate(82, 382)">
             <rect x="0" y="10" width="44" height="36" rx="3" fill="#b8323e" />
             <rect x="-3" y="4" width="50" height="9" rx="2" fill="#d13e4b" />
@@ -944,14 +996,12 @@
             <circle cx="11" cy="36" r="1.8" fill="#f9e3ad" />
             <path d="M 22 4 C 14 -6 10 2 22 4 C 34 2 30 -6 22 4" fill="none" stroke="#f4cf7a" stroke-width="3" />
           </g>
-          <!-- Small green gift -->
           <g transform="translate(124, 396)">
             <rect x="0" y="8" width="32" height="26" rx="3" fill="#237a57" />
             <rect x="-2" y="3" width="36" height="7" rx="2" fill="#2e966c" />
             <rect x="14" y="3" width="4" height="31" fill="#d94c57" />
             <path d="M 16 3 C 10 -4 8 2 16 3 C 24 2 22 -4 16 3" fill="none" stroke="#d94c57" stroke-width="2.5" />
           </g>
-          <!-- Gold gift -->
           <g transform="translate(178, 394)">
             <rect x="0" y="8" width="40" height="28" rx="3" fill="#d4a34c" />
             <rect x="-2" y="3" width="44" height="7" rx="2" fill="#e8ba62" />
@@ -960,7 +1010,6 @@
             <circle cx="31" cy="24" r="1.8" fill="#fff0c4" />
             <path d="M 20 3 C 14 -4 11 2 20 3 C 29 2 26 -4 20 3" fill="none" stroke="#c93b4b" stroke-width="2.5" />
           </g>
-          <!-- Teal gift -->
           <g transform="translate(226, 378)">
             <rect x="0" y="10" width="46" height="39" rx="3" fill="#205f75" />
             <rect x="-3" y="4" width="52" height="9" rx="2" fill="#2a7994" />
@@ -973,12 +1022,15 @@
       <div class="tree-counter" id="tree-counter">0 / 15 días abiertos</div>
 
       <div class="tree-tools">
-        <button type="button" class="icon-btn" id="btn-toggle-logs">Registros de Ashly</button>
+        <button type="button" class="icon-btn gold" id="btn-toggle-talk">Por si me quieres decir algo mi vida</button>
       </div>
 
-      <div id="logs-panel">
-        <div style="font-weight:700; color:var(--gold); margin-bottom:8px;">Mensajitos guardados por Ashly</div>
-        <div id="logs-content"></div>
+      <div id="talk-panel">
+        <div style="font-weight:700; color:var(--gold-bright); font-size:14px;">Por si me quieres decir algo mi vida</div>
+        <textarea id="talk-input" placeholder="Escríbeme lo que quieras..."></textarea>
+        <button type="button" id="btn-send-talk" class="btn-primary">Enviar mensajito</button>
+        <div id="talk-status" class="save-status"></div>
+        <div id="admin-live-area" style="margin-top:12px;"></div>
       </div>
     </div>
   </section>
@@ -1013,14 +1065,13 @@
 
   <script>
     /* ================================================================
-       CONFIGURACIÓN FÁCIL DE EDITAR (cambia tus textos aquí)
+       CONFIGURACIÓN FÁCIL DE EDITAR
     ================================================================ */
     const CONFIG = {
       eyebrow: "PARA ASHLY · DE MIGUEL",
       loginTitle: "Hola, mi vida",
       loginSubtitle: "Solo tú puedes abrir este lugar",
       password: "130226",
-      hintText: "La contra es nuestro aniversario",
       errorText: "De verdad que te pasas de lanza , mi vida",
       distanceLabel: "~120 km",
       origin: {
@@ -1034,38 +1085,54 @@
         lng: -99.2175
       },
       chapters: [
-        { id: "navidad", tag: "Capítulo 1 · Especial", name: "Navidad 2026", desc: "15 días juntos hasta volver a vernos (toca 2 veces)", status: "Activo", locked: false },
-        { id: "aniversario", tag: "Capítulo 2 · 13 de febrero", name: "Nuestro Aniversario", desc: "Celebrando otro año juntos", status: "Pronto", locked: true },
-        { id: "san-valentin", tag: "Capítulo 3 · 14 de febrero", name: "Día de San Valentín", desc: "Un detalle especial para ti", status: "Pronto", locked: true },
-        { id: "navidad-2027", tag: "Capítulo 4", name: "Navidad 2027", desc: "La siguiente Navidad juntos", status: "Pronto", locked: true },
-        { id: "mas-momentos", tag: "Próximamente", name: "＋ Más momentos", desc: "Aquí agregaré nuestros momentos importantes", status: "＋", locked: true }
+        { id: "navidad", tag: "Capítulo 1 · Especial", name: "Navidad 2026", status: "Activo", locked: false },
+        { id: "aniversario", tag: "Capítulo 2 · 13 de febrero", name: "Nuestro Aniversario", status: "Pronto", locked: true },
+        { id: "san-valentin", tag: "Capítulo 3 · 14 de febrero", name: "Día de San Valentín", status: "Pronto", locked: true },
+        { id: "navidad-2027", tag: "Capítulo 4", name: "Navidad 2027", status: "Pronto", locked: true },
+        { id: "mas-momentos", tag: "Próximamente", name: "＋ Más momentos", status: "＋", locked: true }
       ],
       days: [
-        { day: 24, date: "2026-12-24", label: "24 Dic", title: "Nochebuena a distancia", body: "Aunque hoy estemos a unos 120 km, te siento cerquita en cada pensamiento. Feliz Nochebuena, mi vida. Este arbolito es para que cada día te acuerdes de lo mucho que te amo.", activity: "Dinámica: Mándame una foto del cielo o de lo que estés cenando hoy." },
-        { day: 25, date: "2026-12-25", label: "25 Dic", title: "Feliz Navidad, Ashly", body: "Mi regalo favorito este año sigues siendo tú. Gracias por hacerme tan feliz incluso desde lejos.", activity: "Dinámica: Escríbeme 3 cosas que te hicieron sonreír hoy." },
-        { day: 26, date: "2026-12-26", label: "26 Dic", title: "Lo que más amo de ti", body: "Me encanta tu risa, cómo me escuchas y cómo haces que hasta un día normal se vuelva especial.", activity: "Dinámica: ¿Cuál ha sido tu momento favorito juntos este año?" },
-        { day: 27, date: "2026-12-27", label: "27 Dic", title: "Un abrazo pendiente", body: "Guarda este vale por un abrazo larguísimo sin prisa la próxima vez que te tenga enfrente.", activity: "Dinámica: Dime qué plan se te antoja cuando nos veamos." },
-        { day: 28, date: "2026-12-28", label: "28 Dic", title: "Día de sonrisas", body: "Hoy ni se te ocurra caer en bromas... bueno, solo en las mías porque me encanta hacerte reír.", activity: "Dinámica: Cuéntame una anécdota chistosa que te acuerdes de nosotros." },
-        { day: 29, date: "2026-12-29", label: "29 Dic", title: "Contando los días", body: "Ya casi se acaba el año y cada vez falta menos para que esta distancia sea solo un recuerdo bonito.", activity: "Dinámica: Dedícame una canción que te recuerde a mí." },
-        { day: 30, date: "2026-12-30", label: "30 Dic", title: "Casi cerramos el año", body: "Si pudiera pedir un deseo antes de que termine el 2026, sería seguir compartiendo la vida contigo.", activity: "Dinámica: Dime un deseo que tengas para nosotros en 2027." },
-        { day: 31, date: "2026-12-31", label: "31 Dic", title: "Fin de año contigo", body: "Gracias por este año tan bonito, Ashly. Despido el 2026 agradeciendo haberte encontrado.", activity: "Dinámica: Escríbeme un mensaje corto para empezar el año nuevo." },
-        { day: 1, date: "2027-01-01", label: "1 Ene", title: "Feliz Año Nuevo, mi amor", body: "Bienvenido 2027. Que este año nos regale muchos viajes, risas y días sin despedidas.", activity: "Dinámica: Propón 1 lugar que quieras conocer conmigo este año." },
-        { day: 2, date: "2027-01-02", label: "2 Ene", title: "Pequeños detalles", body: "Siempre me acuerdo de ti cuando escucho una buena rola o veo algo que sé que te encantaría.", activity: "Dinámica: ¿Qué es lo primero que me vas a decir cuando me veas?" },
-        { day: 3, date: "2027-01-03", label: "3 Ene", title: "Mi persona favorita", body: "En días buenos y en días pesados, tú siempre eres mi lugar seguro.", activity: "Dinámica: Escríbeme algo que quieras que nunca olvide de ti." },
-        { day: 4, date: "2027-01-04", label: "4 Ene", title: "Ya falta poquito", body: "Cada esfera que abres significa un día menos entre Querétaro y El Mandhó.", activity: "Dinámica: Mándame un audio corto diciéndome cómo vas." },
-        { day: 5, date: "2027-01-05", label: "5 Ene", title: "Noche de Reyes", body: "Yo no necesito carta para los Reyes porque ya tengo lo mejor que me pudo pasar.", activity: "Dinámica: Si pudieras pedir cualquier cita mágica, ¿cómo sería?" },
-        { day: 6, date: "2027-01-06", label: "6 Ene", title: "Día de Reyes", body: "Ojalá te haya salido el muñequito en la rosca para que me invites los tamales cuando nos veamos.", activity: "Dinámica: Dime cuál es tu dulce o comida favorita." },
-        { day: 7, date: "2027-01-07", label: "7 Ene", title: "La estrella final: Vernos", body: "Llegaste hasta la estrella del arbolito. Gracias por abrir cada día conmigo, Ashly. Te amo muchísimo.", activity: "Premio final: Canjea este día por una cita especial conmigo. ♥" }
+        { num: 1, day: 24, date: "2026-12-24", label: "Día 1 · 24 Dic", title: "Nochebuena a distancia", body: "Aunque hoy estemos a unos 120 km, te siento cerquita en cada pensamiento. Feliz Nochebuena, mi vida. Este arbolito es para que cada día te acuerdes de lo mucho que te amo.", activity: "Dinámica: Mándame una foto del cielo o de lo que estés cenando hoy." },
+        { num: 2, day: 25, date: "2026-12-25", label: "Día 2 · 25 Dic", title: "Feliz Navidad, Ashly", body: "Mi regalo favorito este año sigues siendo tú. Gracias por hacerme tan feliz incluso desde lejos.", activity: "Dinámica: Escríbeme 3 cosas que te hicieron sonreír hoy." },
+        { num: 3, day: 26, date: "2026-12-26", label: "Día 3 · 26 Dic", title: "Lo que más amo de ti", body: "Me encanta tu risa, cómo me escuchas y cómo haces que hasta un día normal se vuelva especial.", activity: "Dinámica: ¿Cuál ha sido tu momento favorito juntos este año?" },
+        { num: 4, day: 27, date: "2026-12-27", label: "Día 4 · 27 Dic", title: "Un abrazo pendiente", body: "Guarda este vale por un abrazo larguísimo sin prisa la próxima vez que te tenga enfrente.", activity: "Dinámica: Dime qué plan se te antoja cuando nos veamos." },
+        { num: 5, day: 28, date: "2026-12-28", label: "Día 5 · 28 Dic", title: "Día de sonrisas", body: "Hoy ni se te ocurra caer en bromas... bueno, solo en las mías porque me encanta hacerte reír.", activity: "Dinámica: Cuéntame una anécdota chistosa que te acuerdes de nosotros." },
+        { num: 6, day: 29, date: "2026-12-29", label: "Día 6 · 29 Dic", title: "Contando los días", body: "Ya casi se acaba el año y cada vez falta menos para que esta distancia sea solo un recuerdo bonito.", activity: "Dinámica: Dedícame una canción que te recuerde a mí." },
+        { num: 7, day: 30, date: "2026-12-30", label: "Día 7 · 30 Dic", title: "Casi cerramos el año", body: "Si pudiera pedir un deseo antes de que termine el 2026, sería seguir compartiendo la vida contigo.", activity: "Dinámica: Dime un deseo que tengas para nosotros en 2027." },
+        { num: 8, day: 31, date: "2026-12-31", label: "Día 8 · 31 Dic", title: "Fin de año contigo", body: "Gracias por este año tan bonito, Ashly. Despido el 2026 agradeciendo haberte encontrado.", activity: "Dinámica: Escríbeme un mensaje corto para empezar el año nuevo." },
+        { num: 9, day: 1, date: "2027-01-01", label: "Día 9 · 1 Ene", title: "Feliz Año Nuevo, mi amor", body: "Bienvenido 2027. Que este año nos regale muchos viajes, risas y días sin despedidas.", activity: "Dinámica: Propón 1 lugar que quieras conocer conmigo este año." },
+        { num: 10, day: 2, date: "2027-01-02", label: "Día 10 · 2 Ene", title: "Pequeños detalles", body: "Siempre me acuerdo de ti cuando escucho una buena rola o veo algo que sé que te encantaría.", activity: "Dinámica: ¿Qué es lo primero que me vas a decir cuando me veas?" },
+        { num: 11, day: 3, date: "2027-01-03", label: "Día 11 · 3 Ene", title: "Mi persona favorita", body: "En días buenos y en días pesados, tú siempre eres mi lugar seguro.", activity: "Dinámica: Escríbeme algo que quieras que nunca olvide de ti." },
+        { num: 12, day: 4, date: "2027-01-04", label: "Día 12 · 4 Ene", title: "Ya falta poquito", body: "Cada esfera que abres significa un día menos entre Querétaro y El Mandhó.", activity: "Dinámica: Mándame un audio corto diciéndome cómo vas." },
+        { num: 13, day: 5, date: "2027-01-05", label: "Día 13 · 5 Ene", title: "Noche de Reyes", body: "Yo no necesito carta para los Reyes porque ya tengo lo mejor que me pudo pasar.", activity: "Dinámica: Si pudieras pedir cualquier cita mágica, ¿cómo sería?" },
+        { num: 14, day: 6, date: "2027-01-06", label: "Día 14 · 6 Ene", title: "Día de Reyes", body: "Ojalá te haya salido el muñequito en la rosca para que me invites los tamales cuando nos veamos.", activity: "Dinámica: Dime cuál es tu dulce o comida favorita." },
+        { num: 15, day: 7, date: "2027-01-07", label: "Día 15 · 7 Ene", title: "La estrella final: Vernos", body: "Llegaste hasta la estrella del arbolito. Gracias por abrir cada día conmigo, Ashly. Te amo muchísimo.", activity: "Premio final: Canjea este día por una cita especial conmigo. ♥" }
       ]
     };
+
+    const BAUBLE_COLORS = [
+      ["#e95b6a", "#8f1f2c"], // 1 Rojo
+      ["#3cb371", "#185c38"], // 2 Verde
+      ["#f5c962", "#a8741e"], // 3 Dorado
+      ["#4aa8ff", "#1c5091"], // 4 Azul
+      ["#d870ff", "#6b228c"], // 5 Morado
+      ["#ff8a4c", "#a34014"], // 6 Naranja
+      ["#e95b6a", "#8f1f2c"], // 7 Rojo
+      ["#42d4c8", "#176964"], // 8 Turquesa
+      ["#f5c962", "#a8741e"], // 9 Dorado
+      ["#ff6b9d", "#99244d"], // 10 Rosa
+      ["#3cb371", "#185c38"], // 11 Verde
+      ["#4aa8ff", "#1c5091"], // 12 Azul
+      ["#ff8a4c", "#a34014"], // 13 Naranja
+      ["#d870ff", "#6b228c"]  // 14 Morado
+    ];
 
     /* ================================================================
        ESTADO Y UTILIDADES
     ================================================================ */
     const STORAGE_KEY = "ashly_navidad_2026_state";
+    const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
     let state = loadState();
-    let previewMode = false;
-    let navidadArmed = false;
     let globeInstance = null;
     let mapInstance = null;
     let currentDayIndex = null;
@@ -1092,7 +1159,7 @@
     }
 
     /* ================================================================
-       NIEVE (48 COPOS LUMINOSOS)
+       NIEVE
     ================================================================ */
     function initSnow() {
       const layer = document.getElementById("snow-layer");
@@ -1345,27 +1412,20 @@
       CONFIG.chapters.forEach(ch => {
         const card = document.createElement("div");
         card.className = "chapter-card" + (ch.locked ? " locked" : "");
-        if (ch.id === "navidad" && navidadArmed) card.classList.add("navidad-armed");
 
         card.innerHTML = `
           <div class="chapter-meta">
             <div class="chapter-tag">${ch.tag}</div>
             <div class="chapter-name">${ch.name}</div>
-            <div class="chapter-desc">${ch.desc}</div>
           </div>
-          <div class="chapter-badge">${ch.id === "navidad" && navidadArmed ? "Toca otra vez" : ch.status}</div>
+          <div class="chapter-badge">${ch.status}</div>
         `;
 
         card.addEventListener("click", () => {
           if (ch.id === "navidad") {
-            if (!navidadArmed) {
-              navidadArmed = true;
-              document.body.classList.add("navidad-theme");
-              showSnow(true);
-              renderChapters();
-            } else {
-              openNavidad();
-            }
+            openNavidad();
+          } else if (ch.id === "mas-momentos") {
+            document.getElementById("home-msg-modal").classList.add("open");
           }
         });
 
@@ -1381,10 +1441,10 @@
     }
 
     /* ================================================================
-       ARBOLITO (14 ESFERAS + ESTRELLA 7 + LUCES MULTICOLOR)
+       ARBOLITO (14 ESFERAS DE COLORES 1–14 + ESTRELLA 15)
     ================================================================ */
     function isDayUnlocked(dayObj) {
-      if (previewMode) return true;
+      if (isAdminMode) return true;
       const now = new Date();
       const unlockDate = new Date(dayObj.date + "T00:00:00");
       return now >= unlockDate;
@@ -1393,8 +1453,28 @@
     function renderTree() {
       const lightsGroup = document.getElementById("tree-lights");
       const baublesGroup = document.getElementById("tree-baubles");
+      const svgDefs = document.querySelector("#tree-svg defs");
       lightsGroup.innerHTML = "";
       baublesGroup.innerHTML = "";
+
+      if (!document.getElementById("bGrad-0")) {
+        BAUBLE_COLORS.forEach(([c1, c2], idx) => {
+          const grad = document.createElementNS("http://www.w3.org/2000/svg", "radialGradient");
+          grad.setAttribute("id", `bGrad-${idx}`);
+          grad.setAttribute("cx", "32%");
+          grad.setAttribute("cy", "26%");
+          grad.setAttribute("r", "75%");
+          const s1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+          s1.setAttribute("offset", "0%");
+          s1.setAttribute("stop-color", c1);
+          const s2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+          s2.setAttribute("offset", "100%");
+          s2.setAttribute("stop-color", c2);
+          grad.appendChild(s1);
+          grad.appendChild(s2);
+          svgDefs.appendChild(grad);
+        });
+      }
 
       const lightCoords = [
         [142, 186, "#ff5c72"], [162, 194, "#ffe066"], [182, 197, "#4de2ff"], [202, 194, "#ff6bd6"], [218, 186, "#5cff9d"],
@@ -1425,7 +1505,7 @@
         const dayObj = CONFIG.days[i];
         const [x, y] = positions[i];
         const unlocked = isDayUnlocked(dayObj);
-        const opened = state.openedDays.includes(dayObj.day);
+        const opened = state.openedDays.includes(dayObj.num);
 
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
         g.setAttribute("class", "bauble-group");
@@ -1443,20 +1523,29 @@
         circle.setAttribute("cx", x);
         circle.setAttribute("cy", y);
         circle.setAttribute("r", "16");
-        circle.setAttribute("fill", opened ? "url(#baubleOpen)" : "url(#baubleDark)");
-        circle.setAttribute("stroke", unlocked ? "rgba(247,223,169,0.85)" : "rgba(255,255,255,0.22)");
-        circle.setAttribute("stroke-width", "1.4");
+        circle.setAttribute("fill", `url(#bGrad-${i})`);
+        circle.setAttribute("opacity", unlocked ? "1" : "0.78");
+        circle.setAttribute("stroke", opened ? "#fff4c2" : "rgba(255,255,255,0.45)");
+        circle.setAttribute("stroke-width", opened ? "2.2" : "1.3");
         g.appendChild(circle);
+
+        const shine = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        shine.setAttribute("cx", x - 5);
+        shine.setAttribute("cy", y - 6);
+        shine.setAttribute("r", "3.2");
+        shine.setAttribute("fill", "rgba(255,255,255,0.38)");
+        g.appendChild(shine);
 
         const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
         label.setAttribute("x", x);
-        label.setAttribute("y", y + 4);
+        label.setAttribute("y", y + 4.5);
         label.setAttribute("text-anchor", "middle");
         label.setAttribute("font-family", "Inter, sans-serif");
-        label.setAttribute("font-size", unlocked ? "11.5" : "10");
-        label.setAttribute("font-weight", "700");
-        label.setAttribute("fill", opened ? "#1b1307" : "#f3f1ed");
-        label.textContent = unlocked ? String(dayObj.day) : "🔒";
+        label.setAttribute("font-size", "12.5");
+        label.setAttribute("font-weight", "800");
+        label.setAttribute("fill", "#ffffff");
+        label.setAttribute("style", "text-shadow: 0 1px 3px rgba(0,0,0,0.65);");
+        label.textContent = String(dayObj.num);
         g.appendChild(label);
 
         if (unlocked) {
@@ -1466,21 +1555,20 @@
         baublesGroup.appendChild(g);
       }
 
-      const day7 = CONFIG.days[14];
-      const d7Unlocked = isDayUnlocked(day7);
-      const pill7Text = document.getElementById("pill-day-7-text");
-      pill7Text.textContent = d7Unlocked ? "★ 7" : "🔒 7";
+      const day15 = CONFIG.days[14];
+      const d15Unlocked = isDayUnlocked(day15);
+      const pill15Text = document.getElementById("pill-day-15-text");
+      pill15Text.textContent = d15Unlocked ? "★ 15" : "🔒 15";
 
       document.getElementById("tree-counter").textContent = `${state.openedDays.length} / 15 días abiertos`;
-      renderLogs();
     }
 
     function openDay(index) {
       currentDayIndex = index;
       const dayObj = CONFIG.days[index];
       if (window.registrarVistaAshly) window.registrarVistaAshly(`Abrió el día ${dayObj.label}`);
-      if (!state.openedDays.includes(dayObj.day)) {
-        state.openedDays.push(dayObj.day);
+      if (!state.openedDays.includes(dayObj.num)) {
+        state.openedDays.push(dayObj.num);
         saveState();
       }
       document.getElementById("day-badge-label").textContent = dayObj.label;
@@ -1488,21 +1576,9 @@
       document.getElementById("day-title-text").textContent = dayObj.title;
       document.getElementById("day-body-text").textContent = dayObj.body;
       document.getElementById("day-activity-text").textContent = dayObj.activity;
-      document.getElementById("ashly-note").value = state.notes[dayObj.day] || "";
+      document.getElementById("ashly-note").value = state.notes[dayObj.num] || "";
       document.getElementById("save-status").textContent = "";
       showView("view-day");
-    }
-
-    function renderLogs() {
-      const container = document.getElementById("logs-content");
-      const entries = Object.entries(state.notes).filter(([_, txt]) => txt && txt.trim());
-      if (entries.length === 0) {
-        container.innerHTML = `<div style="font-size:12.5px; color:var(--muted);">Aún no hay mensajitos guardados.</div>`;
-        return;
-      }
-      container.innerHTML = entries
-        .map(([day, txt]) => `<div class="log-item"><strong style="color:var(--gold-bright);">Día ${day}:</strong> ${txt}</div>`)
-        .join("");
     }
 
     /* ================================================================
@@ -1512,7 +1588,6 @@
       document.getElementById("txt-eyebrow").textContent = CONFIG.eyebrow;
       document.getElementById("txt-login-title").textContent = CONFIG.loginTitle;
       document.getElementById("txt-login-sub").textContent = CONFIG.loginSubtitle;
-      document.getElementById("hint-text").textContent = CONFIG.hintText;
       document.getElementById("error-text").textContent = CONFIG.errorText;
 
       initSnow();
@@ -1522,11 +1597,6 @@
       const pwdInput = document.getElementById("login-password");
       const btnEnter = document.getElementById("btn-enter");
       const errEl = document.getElementById("error-text");
-      const hintEl = document.getElementById("hint-text");
-
-      document.getElementById("btn-hint").addEventListener("click", () => {
-        hintEl.classList.toggle("show");
-      });
 
       function attemptLogin() {
         const val = pwdInput.value.trim();
@@ -1553,29 +1623,58 @@
       });
 
       document.getElementById("btn-back-home").addEventListener("click", () => {
-        navidadArmed = false;
         document.body.classList.remove("navidad-theme");
         showSnow(false);
         renderChapters();
         showView("view-home");
       });
 
-      document.getElementById("btn-preview-toggle").addEventListener("click", e => {
-        previewMode = !previewMode;
-        e.currentTarget.classList.toggle("active", previewMode);
-        e.currentTarget.textContent = previewMode ? "Vista previa: ON" : "Vista previa (Miguel)";
-        renderTree();
+      // Modal de mensaje en pantalla de inicio
+      const homeModal = document.getElementById("home-msg-modal");
+      const homeMsgInput = document.getElementById("home-msg-input");
+      const homeMsgStatus = document.getElementById("home-msg-status");
+
+      document.getElementById("btn-home-msg").addEventListener("click", () => {
+        homeMsgStatus.textContent = "";
+        homeModal.classList.add("open");
       });
 
-      document.getElementById("btn-toggle-logs").addEventListener("click", () => {
-        document.getElementById("logs-panel").classList.toggle("open");
+      document.getElementById("btn-home-msg-cancel").addEventListener("click", () => {
+        homeModal.classList.remove("open");
+      });
+
+      homeModal.addEventListener("click", e => {
+        if (e.target === homeModal) homeModal.classList.remove("open");
+      });
+
+      document.getElementById("btn-home-msg-send").addEventListener("click", () => {
+        const txt = homeMsgInput.value.trim();
+        if (!txt) return;
+        if (window.enviarMensajeAshly) window.enviarMensajeAshly("sugerencia_inicio", txt);
+        homeMsgInput.value = "";
+        homeMsgStatus.textContent = "Enviado con amor ♥";
+        setTimeout(() => homeModal.classList.remove("open"), 900);
+      });
+
+      // Panel "Por si me quieres decir algo mi vida" en el arbolito
+      document.getElementById("btn-toggle-talk").addEventListener("click", () => {
+        document.getElementById("talk-panel").classList.toggle("open");
+      });
+
+      document.getElementById("btn-send-talk").addEventListener("click", () => {
+        const talkInput = document.getElementById("talk-input");
+        const txt = talkInput.value.trim();
+        if (!txt) return;
+        if (window.enviarMensajeAshly) window.enviarMensajeAshly("navidad_arbolito", txt);
+        talkInput.value = "";
+        document.getElementById("talk-status").textContent = "Enviado con amor ♥";
       });
 
       const handleStarClick = () => {
         if (isDayUnlocked(CONFIG.days[14])) openDay(14);
       };
       document.getElementById("star-topper").addEventListener("click", handleStarClick);
-      document.getElementById("pill-day-7").addEventListener("click", handleStarClick);
+      document.getElementById("pill-day-15").addEventListener("click", handleStarClick);
 
       document.getElementById("btn-back-tree").addEventListener("click", () => {
         renderTree();
@@ -1585,8 +1684,12 @@
       document.getElementById("btn-save-note").addEventListener("click", () => {
         if (currentDayIndex === null) return;
         const dayObj = CONFIG.days[currentDayIndex];
-        state.notes[dayObj.day] = document.getElementById("ashly-note").value.trim();
+        const noteText = document.getElementById("ashly-note").value.trim();
+        state.notes[dayObj.num] = noteText;
         saveState();
+        if (noteText && window.enviarMensajeAshly) {
+          window.enviarMensajeAshly(`nota_dia_${dayObj.num}`, noteText);
+        }
         document.getElementById("save-status").textContent = "Guardado con amor ♥";
       });
     });
@@ -1616,11 +1719,11 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // Si abres el link con ?admin=1 al final, no te cuenta a ti
     const isMiguel = new URLSearchParams(window.location.search).get("admin") === "1";
 
     const statusRef = ref(db, "actividad/estado");
     const historyRef = ref(db, "actividad/historial");
+    const messagesRef = ref(db, "actividad/mensajes");
 
     function registrarVista(nombreVista) {
       if (isMiguel) return;
@@ -1635,6 +1738,14 @@
       });
     }
 
+    function enviarMensaje(origen, texto) {
+      push(messagesRef, {
+        origen,
+        texto,
+        fecha: new Date().toLocaleString("es-MX")
+      });
+    }
+
     if (!isMiguel) {
       onDisconnect(statusRef).update({
         enLinea: false,
@@ -1644,22 +1755,17 @@
     }
 
     window.registrarVistaAshly = registrarVista;
+    window.enviarMensajeAshly = enviarMensaje;
 
     if (isMiguel) {
       onValue(statusRef, (snap) => {
         const data = snap.val();
         if (!data) return;
-        const panel = document.getElementById("logs-content");
-        if (panel) {
+        const area = document.getElementById("admin-live-area");
+        if (area) {
           const fecha = data.ultimaVez ? new Date(data.ultimaVez).toLocaleString("es-MX") : "—";
           const estadoTexto = data.enLinea ? "🟢 En línea ahora" : "⚪ Desconectada";
-          const statusEl = document.getElementById("firebase-live-status");
-          const html = `<div id="firebase-live-status" class="log-item"><strong>${estadoTexto}</strong><br>Última vez: ${fecha}<br>Última pestaña: ${data.vistaActual || "—"}</div>`;
-          if (statusEl) {
-            statusEl.outerHTML = html;
-          } else {
-            panel.innerHTML = html + panel.innerHTML;
-          }
+          area.innerHTML = `<div class="log-item"><strong>${estadoTexto}</strong><br>Última vez: ${fecha}<br>Última pestaña: ${data.vistaActual || "—"}</div>`;
         }
       });
     }
