@@ -1,7 +1,8 @@
 {
   "name": "A&M",
   "short_name": "A&M",
-  "start_url": "./",
+  "start_url": "/AppAsh/",
+  "scope": "/AppAsh/",
   "display": "standalone",
   "background_color": "#07090e",
   "theme_color": "#07090e",
