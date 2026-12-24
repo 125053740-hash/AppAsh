@@ -103,7 +103,7 @@
     .meta {
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .meta strong { color: var(--text); }
@@ -167,6 +167,12 @@
       font-weight: 400;
     }
 
+    .item-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .empty {
       font-size: 13px;
       color: var(--muted);
@@ -192,6 +198,8 @@
       <div class="meta">
         <div>Última conexión: <strong id="status-time">—</strong></div>
         <div>Última pantalla que abrió: <strong id="status-view">—</strong></div>
+        <div>Dispositivo: <strong id="status-device">—</strong></div>
+        <div>Ubicación aprox.: <strong id="status-loc">—</strong></div>
       </div>
     </div>
 
@@ -246,6 +254,8 @@
     const statusText = document.getElementById("status-text");
     const statusTime = document.getElementById("status-time");
     const statusView = document.getElementById("status-view");
+    const statusDevice = document.getElementById("status-device");
+    const statusLoc = document.getElementById("status-loc");
     const messagesList = document.getElementById("messages-list");
     const historyList = document.getElementById("history-list");
     const msgCount = document.getElementById("msg-count");
@@ -284,6 +294,8 @@
         ? new Date(data.ultimaVez).toLocaleString("es-MX")
         : "—";
       statusView.textContent = data.vistaActual || "—";
+      statusDevice.textContent = data.dispositivo || "—";
+      statusLoc.textContent = data.ubicacion || "—";
     });
 
     onValue(ref(db, "actividad/mensajes"), (snap) => {
@@ -321,6 +333,7 @@
             <span>${escapeHtml(h.vista || "Vista")}</span>
             <span class="item-date">${escapeHtml(h.fecha || "")}</span>
           </div>
+          ${h.dispositivo ? `<div class="item-sub">${escapeHtml(h.dispositivo)}</div>` : ""}
         </div>
       `).join("");
     });
