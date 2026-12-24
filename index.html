@@ -1088,6 +1088,7 @@
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       const target = document.getElementById(id);
       if (target) target.classList.add("active");
+      if (window.registrarVistaAshly) window.registrarVistaAshly(`Vista: ${id}`);
     }
 
     /* ================================================================
@@ -1477,6 +1478,7 @@
     function openDay(index) {
       currentDayIndex = index;
       const dayObj = CONFIG.days[index];
+      if (window.registrarVistaAshly) window.registrarVistaAshly(`Abrió el día ${dayObj.label}`);
       if (!state.openedDays.includes(dayObj.day)) {
         state.openedDays.push(dayObj.day);
         saveState();
@@ -1589,9 +1591,77 @@
       });
     });
   </script>
+
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, push, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB722Ff__3c728rgGygTDN4bzhYXAXJPIU",
+      authDomain: "app-ashly-52f61.firebaseapp.com",
+      databaseURL: "https://app-ashly-52f61-default-rtdb.firebaseio.com",
+      projectId: "app-ashly-52f61",
+      storageBucket: "app-ashly-52f61.firebasestorage.app",
+      messagingSenderId: "903659971470",
+      appId: "1:903659971470:web:c66c3a2d8457cc9c10fadf",
+      measurementId: "G-VGZZ0D625K"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Si abres el link con ?admin=1 al final, no te cuenta a ti
+    const isMiguel = new URLSearchParams(window.location.search).get("admin") === "1";
+
+    const statusRef = ref(db, "actividad/estado");
+    const historyRef = ref(db, "actividad/historial");
+
+    function registrarVista(nombreVista) {
+      if (isMiguel) return;
+      set(statusRef, {
+        enLinea: true,
+        ultimaVez: serverTimestamp(),
+        vistaActual: nombreVista
+      });
+      push(historyRef, {
+        vista: nombreVista,
+        fecha: new Date().toLocaleString("es-MX")
+      });
+    }
+
+    if (!isMiguel) {
+      onDisconnect(statusRef).update({
+        enLinea: false,
+        ultimaVez: serverTimestamp()
+      });
+      registrarVista("Pantalla de inicio (Login)");
+    }
+
+    window.registrarVistaAshly = registrarVista;
+
+    if (isMiguel) {
+      onValue(statusRef, (snap) => {
+        const data = snap.val();
+        if (!data) return;
+        const panel = document.getElementById("logs-content");
+        if (panel) {
+          const fecha = data.ultimaVez ? new Date(data.ultimaVez).toLocaleString("es-MX") : "—";
+          const estadoTexto = data.enLinea ? "🟢 En línea ahora" : "⚪ Desconectada";
+          const statusEl = document.getElementById("firebase-live-status");
+          const html = `<div id="firebase-live-status" class="log-item"><strong>${estadoTexto}</strong><br>Última vez: ${fecha}<br>Última pestaña: ${data.vistaActual || "—"}</div>`;
+          if (statusEl) {
+            statusEl.outerHTML = html;
+          } else {
+            panel.innerHTML = html + panel.innerHTML;
+          }
+        }
+      });
     }
   </script>
 </body>
