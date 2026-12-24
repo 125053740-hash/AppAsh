@@ -103,6 +103,36 @@
       100% { transform: translate3d(var(--sway, 35px), 108vh, 0); opacity: 0; }
     }
 
+    /* Notificación bonita (Toast) */
+    #app-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(30px, env(safe-area-inset-bottom, 24px));
+      transform: translate(-50%, 18px) scale(0.96);
+      z-index: 1000;
+      max-width: min(90vw, 360px);
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(18, 28, 48, 0.94), rgba(10, 16, 30, 0.96));
+      border: 1px solid rgba(231, 197, 137, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(231, 197, 137, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--gold-bright);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #app-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
     /* LOGIN */
     #view-login {
       display: flex;
@@ -301,17 +331,19 @@
     .msg-modal-card { width: 100%; max-width: 390px; padding: 22px; border-radius: 22px; background: rgba(14, 20, 34, 0.96); border: 1px solid rgba(231, 197, 137, 0.35); }
     .msg-modal-title { font-family: var(--font-serif); font-size: 21px; color: var(--gold-bright); margin-bottom: 6px; }
     .msg-modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .msg-modal-card textarea, #talk-panel textarea, .note-box textarea {
+    .msg-modal-card textarea, .note-box textarea {
       width: 100%; min-height: 96px; padding: 12px 14px; border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(6, 10, 18, 0.9);
       color: var(--text); font-family: var(--font-sans); font-size: 14px; resize: vertical; outline: none; margin-bottom: 12px;
+    }
+    .msg-modal-card textarea:focus, .note-box textarea:focus {
+      border-color: rgba(231, 197, 137, 0.65);
     }
     .msg-modal-actions { display: flex; gap: 10px; }
 
     /* NAVIDAD */
     .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .icon-btn { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 12.5px; cursor: pointer; }
-    .icon-btn.gold { border-color: rgba(231, 197, 137, 0.45); background: rgba(231, 197, 137, 0.14); color: var(--gold-bright); }
     .tree-header { text-align: center; margin-bottom: 6px; }
     .tree-title { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: #fff; }
     .tree-subtitle { font-size: 13px; color: #b7c3d6; margin-top: 2px; }
@@ -319,9 +351,6 @@
     .tree-svg { width: 100%; height: auto; display: block; overflow: visible; }
     .bauble-group { cursor: pointer; }
     .tree-counter { text-align: center; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--gold-bright); }
-    .tree-tools { display: flex; justify-content: center; margin-top: 14px; }
-    #talk-panel { display: none; margin-top: 16px; padding: 18px; border-radius: 18px; background: rgba(10, 16, 30, 0.94); border: 1px solid rgba(231, 197, 137, 0.3); }
-    #talk-panel.open { display: block; }
     .log-item { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 12.5px; }
 
     /* DAY */
@@ -330,7 +359,8 @@
     .day-title { font-family: var(--font-serif); font-size: 27px; color: #fff; margin-bottom: 14px; }
     .day-body { font-size: 15px; line-height: 1.65; color: #e4e7ee; margin-bottom: 18px; white-space: pre-line; }
     .day-activity { padding: 14px 16px; border-radius: 16px; background: rgba(231, 197, 137, 0.08); border: 1px dashed rgba(231, 197, 137, 0.35); font-size: 13.5px; color: var(--gold-bright); margin-bottom: 18px; }
-    .note-box label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .note-box { margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .note-box label { display: block; font-size: 13px; color: var(--gold-bright); font-weight: 500; margin-bottom: 8px; }
     .save-status { font-size: 12px; color: #7ee7b7; min-height: 16px; margin-top: 6px; text-align: center; }
     .twinkle { animation: twinkleAnim 2.4s ease-in-out infinite alternate; }
     @keyframes twinkleAnim { 0% { opacity: 0.55; } 100% { opacity: 1; } }
@@ -339,6 +369,7 @@
 <body>
 
   <div id="snow-layer" aria-hidden="true"></div>
+  <div id="app-toast" role="status" aria-live="polite"></div>
 
   <!-- LOGIN -->
   <section id="view-login" class="view active">
@@ -384,7 +415,7 @@
       <header class="home-header">
         <div class="home-eyebrow">NUESTROS CAPÍTULOS</div>
         <h1 class="home-title">Para Ashly</h1>
-        <p class="home-sub">De Miguel, sin importar los ~120 km entre nosotros</p>
+        <p class="home-sub">De Miguel, sin importar los 120 km entre nosotros</p>
       </header>
       <div class="chapters-list" id="chapters-list"></div>
     </div>
@@ -496,18 +527,7 @@
       </div>
 
       <div class="tree-counter" id="tree-counter">0 / 15 días abiertos</div>
-
-      <div class="tree-tools">
-        <button type="button" class="icon-btn gold" id="btn-toggle-talk">Por si me quieres decir algo mi vida</button>
-      </div>
-
-      <div id="talk-panel">
-        <div style="font-weight:700; color:var(--gold-bright); font-size:14px;">Por si me quieres decir algo mi vida</div>
-        <textarea id="talk-input" placeholder="Escríbeme lo que quieras..."></textarea>
-        <button type="button" id="btn-send-talk" class="btn-primary">Enviar mensajito</button>
-        <div id="talk-status" class="save-status"></div>
-        <div id="admin-live-area" style="margin-top:12px;"></div>
-      </div>
+      <div id="admin-live-area" style="margin-top:16px;"></div>
     </div>
   </section>
 
@@ -526,9 +546,9 @@
         <div class="day-activity" id="day-activity-text"></div>
 
         <div class="note-box">
-          <label for="ashly-note">Tu respuesta o mensajito de hoy, Ashly:</label>
-          <textarea id="ashly-note" placeholder="Escribe aquí lo que sentiste hoy..."></textarea>
-          <button type="button" id="btn-save-note" class="btn-primary">Guardar mensajito</button>
+          <label for="ashly-note">Por si quieres decirme algo</label>
+          <textarea id="ashly-note" placeholder="Escribe aquí lo que quieras..."></textarea>
+          <button type="button" id="btn-save-note" class="btn-primary">Enviar mensaje</button>
           <div id="save-status" class="save-status"></div>
         </div>
       </div>
@@ -545,7 +565,7 @@
       loginSubtitle: "Solo tú puedes abrir este lugar",
       password: "130226",
       errorText: "De verdad que te pasas de lanza , mi vida",
-      distanceLabel: "~120 km",
+      distanceLabel: "120 km",
       origin: { name: "Querétaro, Querétaro", lat: 20.5568, lng: -100.3712 },
       destination: { name: "Ixmiquilpan, El Mandhó", lat: 20.4786, lng: -99.2175 },
       chapters: [
@@ -588,6 +608,18 @@
     let globeInstance = null;
     let mapInstance = null;
     let currentDayIndex = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("app-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2800);
+    }
 
     function loadState() {
       try {
@@ -853,7 +885,7 @@
 
         g.addEventListener("click", () => {
           if (unlocked) openDay(i);
-          else alert(`Este regalo se abre el ${dayObj.day} de ${mesCorto === "Dic" ? "diciembre" : "enero"} ✨`);
+          else showToast(`Este regalo se abre el ${dayObj.day} de ${mesCorto === "Dic" ? "diciembre" : "enero"} ✨`);
         });
 
         baublesGroup.appendChild(g);
@@ -921,18 +953,9 @@
         setTimeout(() => homeModal.classList.remove("open"), 900);
       });
 
-      document.getElementById("btn-toggle-talk").addEventListener("click", () => document.getElementById("talk-panel").classList.toggle("open"));
-      document.getElementById("btn-send-talk").addEventListener("click", () => {
-        const input = document.getElementById("talk-input");
-        const txt = input.value.trim();
-        if (!txt) return;
-        if (window.enviarMensajeAshly) window.enviarMensajeAshly("navidad_arbolito", txt);
-        input.value = ""; document.getElementById("talk-status").textContent = "Enviado con amor ♥";
-      });
-
       const handleStarClick = () => {
         if (isDayUnlocked(CONFIG.days[14])) openDay(14);
-        else alert("La estrella final se abre el 7 de enero ✨");
+        else showToast("La estrella final se abre el 7 de enero ✨");
       };
       document.getElementById("star-topper").addEventListener("click", handleStarClick);
       document.getElementById("pill-day-15").addEventListener("click", handleStarClick);
@@ -942,9 +965,14 @@
         if (currentDayIndex === null) return;
         const dayObj = CONFIG.days[currentDayIndex];
         const noteText = document.getElementById("ashly-note").value.trim();
+        if (!noteText) {
+          showToast("Escribe un mensajito antes de enviar ✨");
+          return;
+        }
         state.notes[dayObj.num] = noteText; saveState();
-        if (noteText && window.enviarMensajeAshly) window.enviarMensajeAshly(`nota_dia_${dayObj.num}`, noteText);
-        document.getElementById("save-status").textContent = "Guardado con amor ♥";
+        if (window.enviarMensajeAshly) window.enviarMensajeAshly(`nota_dia_${dayObj.num}`, noteText);
+        document.getElementById("save-status").textContent = "Enviado con amor ♥";
+        showToast("Tu mensaje fue enviado ✨");
       });
     });
   </script>
