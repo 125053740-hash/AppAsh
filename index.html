@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Para Ash</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
       --font-serif: 'Playfair Display', Georgia, serif;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       margin: 0;
@@ -904,7 +904,7 @@
       document.getElementById("day-date-text").textContent = dayObj.date;
       document.getElementById("day-title-text").textContent = dayObj.title;
       document.getElementById("day-body-text").textContent = dayObj.body;
-      document.getElementById("day-activity-text").textContent = dayObj.activity;
+      document.getElementById("day-activity-text").textContent = dayObj.activity || "";
       document.getElementById("ashly-note").value = state.notes[dayObj.num] || "";
       document.getElementById("save-status").textContent = "";
       showView("view-day");
@@ -978,8 +978,10 @@
   </script>
 
   <script>
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-</script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
