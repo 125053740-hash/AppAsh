@@ -426,7 +426,7 @@
       border-color: rgba(231, 197, 137, 0.35) !important;
     }
 
-    /* Offline SVG Fallback inside map layer */
+    /* Offline SVG fallback inside map layer */
     #map-fallback-svg {
       position: absolute;
       inset: 0;
@@ -1173,7 +1173,6 @@
 
       loginCard.classList.add("fade-out");
 
-      // Zoom en Globe.gl o SVG respaldo
       if (globeInstance) {
         const controls = globeInstance.controls();
         controls.autoRotate = false;
@@ -1195,7 +1194,6 @@
       const isMobile = window.innerWidth <= 600;
 
       if (typeof L === "undefined") {
-        // Respaldo SVG offline
         document.getElementById("leaflet-map").style.display = "none";
         const fbSvg = document.getElementById("map-fallback-svg");
         fbSvg.style.display = "block";
@@ -1239,12 +1237,11 @@
         [dest.lat, dest.lng]
       ]);
 
-      // Pines y etiquetas
-      const originPin = L.marker([origin.lat, origin.lng], {
+      L.marker([origin.lat, origin.lng], {
         icon: L.divIcon({ className: "", html: `<div class="pin-dot"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] })
       }).addTo(mapInstance);
 
-      const originLabel = L.marker([origin.lat, origin.lng], {
+      L.marker([origin.lat, origin.lng], {
         interactive: false,
         icon: L.divIcon({ className: "", html: `<div class="map-label-pill qro-offset">${origin.name}</div>`, iconSize: [0, 0] })
       }).addTo(mapInstance);
@@ -1254,18 +1251,17 @@
         icon: L.divIcon({ className: "", html: `<div class="pin-pulse"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] })
       }).addTo(mapInstance);
 
-      const destLabel = L.marker([dest.lat, dest.lng], {
+      L.marker([dest.lat, dest.lng], {
         interactive: false,
         icon: L.divIcon({ className: "", html: `<div id="lbl-dest" class="map-label-pill mandho-offset hidden">${dest.name}</div>`, iconSize: [0, 0] })
       }).addTo(mapInstance);
 
       const midPoint = [(origin.lat + dest.lat) / 2 + 0.14, (origin.lng + dest.lng) / 2];
-      const distBadge = L.marker(midPoint, {
+      L.marker(midPoint, {
         interactive: false,
         icon: L.divIcon({ className: "", html: `<div id="lbl-dist" class="dist-pill hidden">${CONFIG.distanceLabel}</div>`, iconSize: [0, 0] })
       }).addTo(mapInstance);
 
-      // Polilíneas vacías e invisibles al inicio (evita línea rara arriba)
       const glowLine = L.polyline([], {
         color: "#f7dfa9",
         weight: 8,
@@ -1287,7 +1283,6 @@
         icon: L.divIcon({ className: "", html: `<div class="lead-dot"></div>`, iconSize: [11, 11], iconAnchor: [5.5, 5.5] })
       }).addTo(mapInstance);
 
-      // Zoom secuencial
       setTimeout(() => {
         mapInstance.flyToBounds(bounds, {
           padding: isMobile ? [62, 46] : [80, 120],
@@ -1296,7 +1291,6 @@
         });
       }, 150);
 
-      // Dibujo progresivo de la línea punteada
       const curvePts = buildCurvePoints(origin, dest, 70);
       setTimeout(() => {
         glowLine.setStyle({ opacity: 0.22 });
@@ -1324,7 +1318,6 @@
             if (lblDest) lblDest.classList.remove("hidden");
             if (lblDist) lblDist.classList.remove("hidden");
 
-            // Habilitar zoom libre y pan + botón Continuar
             mapInstance.dragging.enable();
             mapInstance.touchZoom.enable();
             mapInstance.doubleClickZoom.enable();
@@ -1417,7 +1410,6 @@
         lightsGroup.appendChild(c);
       });
 
-      // Filas 1 - 2 - 3 - 4 - 4 (14 esferas: días 24 al 6)
       const positions = [
         [180, 152],
         [145, 208], [215, 208],
@@ -1435,7 +1427,6 @@
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
         g.setAttribute("class", "bauble-group");
 
-        // Cap
         const cap = document.createElementNS("http://www.w3.org/2000/svg", "rect");
         cap.setAttribute("x", x - 4);
         cap.setAttribute("y", y - 20);
@@ -1472,7 +1463,6 @@
         baublesGroup.appendChild(g);
       }
 
-      // Estrella (día 7)
       const day7 = CONFIG.days[14];
       const d7Unlocked = isDayUnlocked(day7);
       const pill7Text = document.getElementById("pill-day-7-text");
@@ -1538,7 +1528,6 @@
         const val = pwdInput.value.trim();
         if (val === CONFIG.password) {
           errEl.classList.remove("show");
-          // Cerrar teclado móvil inmediatamente
           pwdInput.blur();
           if (document.activeElement) document.activeElement.blur();
           pwdInput.readOnly = true;
