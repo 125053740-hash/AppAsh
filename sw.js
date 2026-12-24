@@ -1,4 +1,4 @@
-const CACHE_NAME = "app-ashly-v2";
+const CACHE_NAME = "app-ashly-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -14,7 +14,6 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = event.request.url;
-  // Nunca interceptar admin.html ni Firebase
   if (url.includes("admin.html") || url.includes("firebase") || url.includes("ipwho.is")) {
     return;
   }
