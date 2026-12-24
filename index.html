@@ -23,15 +23,12 @@
       --bg: #07090e;
       --bg-navidad: #091326;
       --surface: rgba(16, 20, 30, 0.86);
-      --surface-solid: #10141e;
       --border: rgba(255, 255, 255, 0.08);
       --gold: #e7c589;
       --gold-bright: #f7dfa9;
-      --gold-dim: rgba(231, 197, 137, 0.18);
       --text: #f3f1ed;
       --muted: #98a0b3;
       --danger: #ff7a8a;
-      --radius: 22px;
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
       --font-serif: 'Playfair Display', Georgia, serif;
     }
@@ -57,7 +54,6 @@
       background: radial-gradient(circle at 50% 0%, #162a4a 0%, #091326 55%, #050a14 100%);
     }
 
-    /* Views */
     .view {
       position: fixed;
       inset: 0;
@@ -79,7 +75,7 @@
       z-index: 5;
     }
 
-    /* Snow Layer */
+    /* Snow */
     #snow-layer {
       position: fixed;
       inset: 0;
@@ -98,7 +94,6 @@
       border-radius: 50%;
       box-shadow: 0 0 8px rgba(255, 248, 220, 0.75);
       animation: snowfall linear infinite;
-      will-change: transform;
     }
 
     @keyframes snowfall {
@@ -108,7 +103,7 @@
       100% { transform: translate3d(var(--sway, 35px), 108vh, 0); opacity: 0; }
     }
 
-    /* ================= VIEW: LOGIN ================= */
+    /* LOGIN */
     #view-login {
       display: flex;
       align-items: center;
@@ -136,33 +131,10 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .login-card.fade-out {
-      opacity: 0;
-      transform: scale(0.95);
-      pointer-events: none;
-    }
-
-    .login-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .login-title {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .login-subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
+    .login-card.fade-out { opacity: 0; transform: scale(0.95); pointer-events: none; }
+    .login-eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .login-title { font-family: var(--font-serif); font-size: 30px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .login-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
     .globe-wrap {
       position: relative;
@@ -174,27 +146,12 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at 35% 30%, rgba(74, 144, 226, 0.16), transparent 65%);
-      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
     }
 
-    #globe-container {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      overflow: hidden;
-    }
+    #globe-container { width: 220px; height: 220px; border-radius: 50%; overflow: hidden; }
+    #globe-fallback-svg { width: 210px; height: 210px; display: none; transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    #globe-fallback-svg {
-      width: 210px;
-      height: 210px;
-      display: none;
-      filter: drop-shadow(0 0 24px rgba(80, 150, 255, 0.25));
-      transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .input-row {
-      margin-bottom: 12px;
-    }
+    .input-row { margin-bottom: 12px; }
 
     #login-password {
       width: 100%;
@@ -208,28 +165,12 @@
       letter-spacing: 0.28em;
       text-align: center;
       outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    #login-password::placeholder {
-      letter-spacing: 0.04em;
-      font-size: 13px;
-      color: rgba(152, 160, 179, 0.65);
-    }
+    #login-password::placeholder { letter-spacing: 0.04em; font-size: 13px; color: rgba(152, 160, 179, 0.65); }
+    #login-password:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(231, 197, 137, 0.16); }
 
-    #login-password:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(231, 197, 137, 0.16);
-    }
-
-    .error-text {
-      min-height: 18px;
-      font-size: 12.5px;
-      color: var(--danger);
-      margin-bottom: 10px;
-      display: none;
-    }
-
+    .error-text { min-height: 18px; font-size: 12.5px; color: var(--danger); margin-bottom: 10px; display: none; }
     .error-text.show { display: block; }
 
     .btn-primary {
@@ -242,47 +183,15 @@
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(212, 166, 90, 0.25);
-      transition: transform 0.18s ease, opacity 0.2s ease;
     }
 
-    .btn-primary:active { transform: scale(0.98); }
-
-    /* ================= MAP ZOOM LAYER ================= */
-    #map-zoom-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 15;
-      background: #07090e;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.9s ease;
-    }
-
-    #map-zoom-layer.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    #leaflet-map {
-      width: 100%;
-      height: 100%;
-      background: #07090e;
-    }
-
-    .map-vignette {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 400;
-      box-shadow: inset 0 0 120px rgba(4, 6, 12, 0.72);
-    }
+    /* MAP */
+    #map-zoom-layer { position: fixed; inset: 0; z-index: 15; background: #07090e; opacity: 0; pointer-events: none; transition: opacity 0.9s ease; }
+    #map-zoom-layer.active { opacity: 1; pointer-events: auto; }
+    #leaflet-map { width: 100%; height: 100%; background: #07090e; }
+    .map-vignette { position: absolute; inset: 0; pointer-events: none; z-index: 400; box-shadow: inset 0 0 120px rgba(4, 6, 12, 0.72); }
 
     .map-label-pill {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
       background: rgba(10, 14, 24, 0.9);
@@ -291,16 +200,9 @@
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(8px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transition: opacity 0.5s ease;
     }
-
-    .map-label-pill.hidden {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
+    .map-label-pill.hidden { opacity: 0; }
     .qro-offset { transform: translate(-18%, 22px); }
     .mandho-offset { transform: translate(-82%, -42px); }
 
@@ -313,54 +215,15 @@
       font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
       transition: opacity 0.5s ease;
     }
-
     .dist-pill.hidden { opacity: 0; }
 
-    .pin-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      border: 2.5px solid #0b0f18;
-      box-shadow: 0 0 14px rgba(247, 223, 169, 0.95);
-    }
-
-    .pin-pulse {
-      position: relative;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--gold-bright);
-      border: 2.5px solid #0b0f18;
-      box-shadow: 0 0 14px rgba(247, 223, 169, 0.95);
-    }
-
-    .pin-pulse::after {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border-radius: 50%;
-      border: 2px solid var(--gold-bright);
-      animation: pulseRing 1.8s ease-out infinite;
-    }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.5); opacity: 0.95; }
-      100% { transform: scale(2.1); opacity: 0; }
-    }
-
-    .lead-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #fff6dc;
-      box-shadow: 0 0 14px 4px rgba(247, 223, 169, 0.9);
-      transition: opacity 0.25s ease;
-    }
+    .pin-dot, .pin-pulse { width: 14px; height: 14px; border-radius: 50%; background: var(--gold-bright); border: 2.5px solid #0b0f18; box-shadow: 0 0 14px rgba(247, 223, 169, 0.95); }
+    .pin-pulse { position: relative; }
+    .pin-pulse::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid var(--gold-bright); animation: pulseRing 1.8s ease-out infinite; }
+    @keyframes pulseRing { 0% { transform: scale(0.5); opacity: 0.95; } 100% { transform: scale(2.1); opacity: 0; } }
+    .lead-dot { width: 11px; height: 11px; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 14px 4px rgba(247, 223, 169, 0.9); }
 
     #btn-map-continue {
       position: fixed;
@@ -376,88 +239,22 @@
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
+    #btn-map-continue.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+    #map-fallback-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: none; background: radial-gradient(circle at 50% 50%, #162238 0%, #070b14 75%); }
 
-    #btn-map-continue.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate(-50%, 0);
-    }
+    /* HOME */
+    .page-shell { width: 100%; max-width: 520px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top, 24px)) 20px 92px; position: relative; z-index: 25; }
+    .home-header { text-align: center; margin-bottom: 24px; }
+    .home-eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .home-title { font-family: var(--font-serif); font-size: 30px; font-weight: 600; margin-bottom: 6px; }
+    .home-sub { font-size: 13.5px; color: var(--muted); }
 
-    .leaflet-control-zoom a {
-      background: rgba(12, 16, 26, 0.9) !important;
-      color: var(--gold-bright) !important;
-      border-color: rgba(231, 197, 137, 0.35) !important;
-    }
-
-    #map-fallback-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: none;
-      background: radial-gradient(circle at 50% 50%, #162238 0%, #070b14 75%);
-    }
-
-    .fb-arc-mask-path {
-      opacity: 0;
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      transition: stroke-dashoffset 2.1s ease-out, opacity 0.3s ease;
-    }
-
-    .fb-arc-mask-path.draw {
-      opacity: 1;
-      stroke-dashoffset: 0;
-    }
-
-    /* ================= VIEW: HOME ================= */
-    .page-shell {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: max(28px, env(safe-area-inset-top, 24px)) 20px 92px;
-      position: relative;
-      z-index: 25;
-    }
-
-    .home-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .home-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .home-title {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .home-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    .chapters-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .chapters-list { display: flex; flex-direction: column; gap: 14px; }
     .chapter-card {
-      position: relative;
       padding: 20px 22px;
       border-radius: 20px;
       background: var(--surface);
@@ -469,42 +266,17 @@
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.25s ease, background 0.3s ease;
     }
-
-    .chapter-card:active { transform: scale(0.985); }
-
-    .chapter-card.locked {
-      opacity: 0.56;
+    .chapter-card.locked { opacity: 0.56; }
+    .chapter-card.navidad-armed {
+      border-color: rgba(231, 197, 137, 0.78);
+      background: linear-gradient(135deg, rgba(22, 42, 74, 0.94), rgba(13, 25, 48, 0.94));
+      box-shadow: 0 0 28px rgba(100, 165, 255, 0.28);
     }
+    .chapter-card.navidad-armed .chapter-badge { background: rgba(231, 197, 137, 0.22); color: var(--gold-bright); }
+    .chapter-tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 4px; }
+    .chapter-name { font-family: var(--font-serif); font-size: 21px; color: var(--text); }
+    .chapter-badge { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.06); color: var(--muted); white-space: nowrap; }
 
-    .chapter-meta {
-      flex: 1;
-    }
-
-    .chapter-tag {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-
-    .chapter-name {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      color: var(--text);
-    }
-
-    .chapter-badge {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* Botón flotante de mensaje en inicio */
     #btn-home-msg {
       position: fixed;
       right: 22px;
@@ -521,281 +293,54 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       cursor: pointer;
       z-index: 40;
-      transition: transform 0.2s ease;
     }
 
-    #btn-home-msg:active { transform: scale(0.92); }
-
-    /* Modal genérico para mensajes */
-    .msg-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 7, 14, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
+    /* MODAL */
+    .msg-modal-backdrop { position: fixed; inset: 0; background: rgba(4, 7, 14, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
     .msg-modal-backdrop.open { display: flex; }
-
-    .msg-modal-card {
-      width: 100%;
-      max-width: 390px;
-      padding: 22px;
-      border-radius: 22px;
-      background: rgba(14, 20, 34, 0.96);
-      border: 1px solid rgba(231, 197, 137, 0.35);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    .msg-modal-card { width: 100%; max-width: 390px; padding: 22px; border-radius: 22px; background: rgba(14, 20, 34, 0.96); border: 1px solid rgba(231, 197, 137, 0.35); }
+    .msg-modal-title { font-family: var(--font-serif); font-size: 21px; color: var(--gold-bright); margin-bottom: 6px; }
+    .msg-modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .msg-modal-card textarea, #talk-panel textarea, .note-box textarea {
+      width: 100%; min-height: 96px; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(6, 10, 18, 0.9);
+      color: var(--text); font-family: var(--font-sans); font-size: 14px; resize: vertical; outline: none; margin-bottom: 12px;
     }
+    .msg-modal-actions { display: flex; gap: 10px; }
 
-    .msg-modal-title {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      color: var(--gold-bright);
-      margin-bottom: 6px;
-    }
-
-    .msg-modal-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .msg-modal-card textarea {
-      width: 100%;
-      min-height: 104px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(6, 10, 18, 0.9);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      resize: vertical;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .msg-modal-card textarea:focus { border-color: var(--gold); }
-
-    .msg-modal-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    /* ================= VIEW: NAVIDAD (TREE) ================= */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .icon-btn {
-      padding: 9px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .icon-btn.gold {
-      border-color: rgba(231, 197, 137, 0.45);
-      background: rgba(231, 197, 137, 0.14);
-      color: var(--gold-bright);
-    }
-
-    .tree-header {
-      text-align: center;
-      margin-bottom: 6px;
-    }
-
-    .tree-title {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 2px 16px rgba(247, 223, 169, 0.25);
-    }
-
-    .tree-subtitle {
-      font-size: 13px;
-      color: #b7c3d6;
-      margin-top: 2px;
-    }
-
-    .tree-stage {
-      position: relative;
-      width: 100%;
-      max-width: 390px;
-      margin: 0 auto;
-    }
-
-    .tree-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      overflow: visible;
-    }
-
-    .bauble-group {
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .bauble-group:hover { filter: brightness(1.18); }
-
-    .tree-counter {
-      text-align: center;
-      margin-top: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gold-bright);
-      letter-spacing: 0.04em;
-    }
-
-    .tree-tools {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    #talk-panel {
-      display: none;
-      margin-top: 16px;
-      padding: 18px;
-      border-radius: 18px;
-      background: rgba(10, 16, 30, 0.94);
-      border: 1px solid rgba(231, 197, 137, 0.3);
-    }
-
+    /* NAVIDAD */
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .icon-btn { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 12.5px; cursor: pointer; }
+    .icon-btn.gold { border-color: rgba(231, 197, 137, 0.45); background: rgba(231, 197, 137, 0.14); color: var(--gold-bright); }
+    .tree-header { text-align: center; margin-bottom: 6px; }
+    .tree-title { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: #fff; }
+    .tree-subtitle { font-size: 13px; color: #b7c3d6; margin-top: 2px; }
+    .tree-stage { width: 100%; max-width: 390px; margin: 0 auto; }
+    .tree-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .bauble-group { cursor: pointer; }
+    .tree-counter { text-align: center; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--gold-bright); }
+    .tree-tools { display: flex; justify-content: center; margin-top: 14px; }
+    #talk-panel { display: none; margin-top: 16px; padding: 18px; border-radius: 18px; background: rgba(10, 16, 30, 0.94); border: 1px solid rgba(231, 197, 137, 0.3); }
     #talk-panel.open { display: block; }
+    .log-item { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 12.5px; }
 
-    #talk-panel textarea {
-      width: 100%;
-      min-height: 92px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(6, 10, 18, 0.85);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      resize: vertical;
-      outline: none;
-      margin: 8px 0 10px;
-    }
-
-    #talk-panel textarea:focus { border-color: var(--gold); }
-
-    .log-item {
-      padding: 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 12.5px;
-    }
-
-    .log-item:last-child { border-bottom: none; }
-
-    /* ================= VIEW: DAY ================= */
-    .day-card {
-      padding: 24px 22px;
-      border-radius: 24px;
-      background: rgba(12, 18, 32, 0.9);
-      border: 1px solid rgba(231, 197, 137, 0.22);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .day-date {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .day-title {
-      font-family: var(--font-serif);
-      font-size: 27px;
-      color: #fff;
-      margin-bottom: 14px;
-    }
-
-    .day-body {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #e4e7ee;
-      margin-bottom: 18px;
-      white-space: pre-line;
-    }
-
-    .day-activity {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(231, 197, 137, 0.08);
-      border: 1px dashed rgba(231, 197, 137, 0.35);
-      font-size: 13.5px;
-      color: var(--gold-bright);
-      margin-bottom: 18px;
-    }
-
-    .note-box label {
-      display: block;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .note-box textarea {
-      width: 100%;
-      min-height: 92px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(6, 10, 18, 0.85);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      resize: vertical;
-      outline: none;
-      margin-bottom: 10px;
-    }
-
-    .note-box textarea:focus { border-color: var(--gold); }
-
-    .save-status {
-      font-size: 12px;
-      color: #7ee7b7;
-      min-height: 16px;
-      margin-top: 6px;
-      text-align: center;
-    }
-
-    .twinkle {
-      animation: twinkleAnim 2.4s ease-in-out infinite alternate;
-    }
-
-    @keyframes twinkleAnim {
-      0% { opacity: 0.55; }
-      100% { opacity: 1; }
-    }
+    /* DAY */
+    .day-card { padding: 24px 22px; border-radius: 24px; background: rgba(12, 18, 32, 0.9); border: 1px solid rgba(231, 197, 137, 0.22); }
+    .day-date { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .day-title { font-family: var(--font-serif); font-size: 27px; color: #fff; margin-bottom: 14px; }
+    .day-body { font-size: 15px; line-height: 1.65; color: #e4e7ee; margin-bottom: 18px; white-space: pre-line; }
+    .day-activity { padding: 14px 16px; border-radius: 16px; background: rgba(231, 197, 137, 0.08); border: 1px dashed rgba(231, 197, 137, 0.35); font-size: 13.5px; color: var(--gold-bright); margin-bottom: 18px; }
+    .note-box label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .save-status { font-size: 12px; color: #7ee7b7; min-height: 16px; margin-top: 6px; text-align: center; }
+    .twinkle { animation: twinkleAnim 2.4s ease-in-out infinite alternate; }
+    @keyframes twinkleAnim { 0% { opacity: 0.55; } 100% { opacity: 1; } }
   </style>
 </head>
 <body>
 
-  <!-- SNOW LAYER -->
   <div id="snow-layer" aria-hidden="true"></div>
 
-  <!-- VIEW 1: LOGIN -->
+  <!-- LOGIN -->
   <section id="view-login" class="view active">
     <div id="login-card" class="login-card">
       <div class="login-eyebrow" id="txt-eyebrow"></div>
@@ -804,68 +349,36 @@
 
       <div class="globe-wrap">
         <div id="globe-container"></div>
-        <svg id="globe-fallback-svg" viewBox="0 0 220 220" aria-label="Planeta Tierra">
-          <defs>
-            <radialGradient id="oceanGrad" cx="38%" cy="32%" r="68%">
-              <stop offset="0%" stop-color="#2c6eb5" />
-              <stop offset="65%" stop-color="#12315c" />
-              <stop offset="100%" stop-color="#071226" />
-            </radialGradient>
-            <clipPath id="globeClip">
-              <circle cx="110" cy="110" r="92" />
-            </clipPath>
-          </defs>
-          <circle cx="110" cy="110" r="92" fill="url(#oceanGrad)" stroke="rgba(231,197,137,0.35)" stroke-width="1.5" />
-          <g clip-path="url(#globeClip)">
-            <path d="M58,52 C74,44 96,46 112,60 C122,69 114,82 103,86 C94,90 95,101 102,108 C108,114 98,124 89,119 C80,113 70,104 64,90 C58,76 47,58 58,52 Z" fill="#2d7a4f" opacity="0.88" />
-            <path d="M110,122 C124,124 138,136 134,154 C130,170 116,184 106,178 C98,173 102,155 104,141 C105,131 104,121 110,122 Z" fill="#2a6e47" opacity="0.85" />
-            <circle cx="94" cy="108" r="3" fill="#f7dfa9" />
-            <circle cx="101" cy="110" r="3" fill="#f7dfa9" />
-          </g>
+        <svg id="globe-fallback-svg" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="92" fill="#12315c" stroke="rgba(231,197,137,0.35)" stroke-width="1.5" />
+          <circle cx="94" cy="108" r="3" fill="#f7dfa9" />
+          <circle cx="101" cy="110" r="3" fill="#f7dfa9" />
         </svg>
       </div>
 
       <div class="input-row">
         <input id="login-password" type="password" inputmode="numeric" autocomplete="off" placeholder="Escribe la contraseña" />
       </div>
-
       <div id="error-text" class="error-text"></div>
-
       <button type="button" id="btn-enter" class="btn-primary">Entrar</button>
     </div>
   </section>
 
-  <!-- MAP ZOOM TRANSITION LAYER -->
+  <!-- MAPA -->
   <div id="map-zoom-layer">
     <div id="leaflet-map"></div>
     <div class="map-vignette"></div>
-
-    <!-- Offline SVG fallback -->
     <svg id="map-fallback-svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <filter id="fbGlow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="3.5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <mask id="arcRevealMask">
-          <path id="fb-arc-mask-path" class="fb-arc-mask-path" d="M 92 330 Q 200 245 308 355" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" />
-        </mask>
-      </defs>
-      <path d="M 92 330 Q 200 245 308 355" fill="none" stroke="#f7dfa9" stroke-width="3.5" stroke-dasharray="9 9" stroke-linecap="round" filter="url(#fbGlow)" mask="url(#arcRevealMask)" />
+      <path d="M 92 330 Q 200 245 308 355" fill="none" stroke="#f7dfa9" stroke-width="3.5" stroke-dasharray="9 9" />
       <circle cx="92" cy="330" r="7" fill="#f7dfa9" />
-      <text x="92" y="362" text-anchor="middle" fill="#f3f1ed" font-size="13" font-family="Inter, sans-serif" font-weight="600" id="fb-origin-label"></text>
+      <text x="92" y="362" text-anchor="middle" fill="#f3f1ed" font-size="13" id="fb-origin-label"></text>
       <circle cx="308" cy="355" r="7" fill="#f7dfa9" />
-      <text x="308" y="387" text-anchor="middle" fill="#f3f1ed" font-size="13" font-family="Inter, sans-serif" font-weight="600" id="fb-dest-label"></text>
-      <text x="200" y="275" text-anchor="middle" fill="#f7dfa9" font-size="13" font-family="Inter, sans-serif" font-weight="700">~120 km</text>
+      <text x="308" y="387" text-anchor="middle" fill="#f3f1ed" font-size="13" id="fb-dest-label"></text>
     </svg>
-
     <button type="button" id="btn-map-continue">Continuar →</button>
   </div>
 
-  <!-- VIEW 2: HOME -->
+  <!-- HOME -->
   <section id="view-home" class="view">
     <div class="page-shell">
       <header class="home-header">
@@ -873,11 +386,9 @@
         <h1 class="home-title">Para Ashly</h1>
         <p class="home-sub">De Miguel, sin importar los ~120 km entre nosotros</p>
       </header>
-
       <div class="chapters-list" id="chapters-list"></div>
     </div>
 
-    <!-- Ícono flotante de mensaje para sugerencias -->
     <button type="button" id="btn-home-msg" aria-label="Escríbeme qué quieres que agregue">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -885,21 +396,21 @@
     </button>
   </section>
 
-  <!-- MODAL DE SUGERENCIAS (desde el ícono de mensaje en inicio) -->
+  <!-- MODAL MENSAJE INICIO -->
   <div id="home-msg-modal" class="msg-modal-backdrop" role="dialog" aria-modal="true">
     <div class="msg-modal-card">
       <div class="msg-modal-title">¿Qué quieres que agregue?</div>
       <div class="msg-modal-sub">Escríbeme alguna idea, fecha o momento que te gustaría ver aquí.</div>
       <textarea id="home-msg-input" placeholder="Escribe tu mensaje aquí..."></textarea>
       <div class="msg-modal-actions">
-        <button type="button" id="btn-home-msg-cancel" class="icon-btn" style="flex:0 0 auto;">Cerrar</button>
-        <button type="button" id="btn-home-msg-send" class="btn-primary" style="flex:1;">Enviar</button>
+        <button type="button" id="btn-home-msg-cancel" class="icon-btn">Cerrar</button>
+        <button type="button" id="btn-home-msg-send" class="btn-primary">Enviar</button>
       </div>
       <div id="home-msg-status" class="save-status"></div>
     </div>
   </div>
 
-  <!-- VIEW 3: NAVIDAD (TREE) -->
+  <!-- NAVIDAD -->
   <section id="view-navidad" class="view">
     <div class="page-shell">
       <div class="top-bar">
@@ -916,12 +427,10 @@
           <defs>
             <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="rgba(255, 224, 130, 0.55)" />
-              <stop offset="55%" stop-color="rgba(255, 200, 90, 0.18)" />
               <stop offset="100%" stop-color="rgba(255, 200, 90, 0)" />
             </radialGradient>
             <linearGradient id="starGold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#fff4b8" />
-              <stop offset="50%" stop-color="#f6c95c" />
               <stop offset="100%" stop-color="#c98e27" />
             </linearGradient>
             <linearGradient id="treeTier" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -937,32 +446,15 @@
             </filter>
           </defs>
 
-          <!-- Radiant concentric halos behind star -->
           <circle cx="180" cy="64" r="90" fill="url(#starHalo)" />
-          <circle cx="180" cy="64" r="64" fill="none" stroke="rgba(255,220,130,0.16)" stroke-width="1.5" />
-          <circle cx="180" cy="64" r="42" fill="none" stroke="rgba(255,220,130,0.22)" stroke-width="1.2" />
-
-          <!-- Tiny sparkles -->
-          <g fill="#ffe89c" opacity="0.85">
-            <circle cx="122" cy="48" r="1.5" class="twinkle" />
-            <circle cx="242" cy="44" r="1.8" class="twinkle" />
-            <circle cx="136" cy="96" r="1.4" class="twinkle" />
-            <circle cx="228" cy="94" r="1.6" class="twinkle" />
-          </g>
-
-          <!-- Ground shadow -->
           <ellipse cx="180" cy="422" rx="115" ry="18" fill="rgba(0,0,0,0.45)" />
-
-          <!-- Trunk -->
           <rect x="163" y="380" width="34" height="40" rx="5" fill="#5e3a24" />
 
-          <!-- 4-Tier Evergreen Tree -->
           <polygon points="180,112 110,202 250,202" fill="url(#treeTier)" stroke="#2b7e5b" stroke-width="1" />
           <polygon points="180,164 86,272 274,272" fill="url(#treeTier)" stroke="#2b7e5b" stroke-width="1" />
           <polygon points="180,222 60,338 300,338" fill="url(#treeTier)" stroke="#2b7e5b" stroke-width="1" />
           <polygon points="180,280 34,394 326,394" fill="url(#treeTier)" stroke="#2b7e5b" stroke-width="1" />
 
-          <!-- Garlands & Multicolored Lights -->
           <g fill="none" stroke="rgba(255,235,180,0.35)" stroke-width="1.8">
             <path d="M 134 184 Q 180 202 226 184" />
             <path d="M 106 254 Q 180 278 254 254" />
@@ -971,50 +463,34 @@
           </g>
           <g id="tree-lights" filter="url(#lightGlow)"></g>
 
-          <!-- 8-point Star Topper (Día 15) -->
           <g id="star-topper" style="cursor:pointer;">
             <polygon points="180,28 189,52 214,48 197,66 212,86 188,78 180,100 172,78 148,86 163,66 146,48 171,52" fill="url(#starGold)" filter="url(#lightGlow)" />
-            <polygon points="180,40 185,57 202,64 185,71 180,88 175,71 158,64 175,57" fill="#fff7cc" opacity="0.8" />
           </g>
 
-          <!-- Pill 15 right under star -->
           <g id="pill-day-15" style="cursor:pointer;">
-            <rect x="153" y="96" width="54" height="22" rx="11" fill="#182235" stroke="rgba(231,197,137,0.78)" stroke-width="1.2" />
-            <text id="pill-day-15-text" x="180" y="111" text-anchor="middle" fill="#f7dfa9" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">★ 15</text>
+            <rect x="145" y="96" width="70" height="22" rx="11" fill="#182235" stroke="rgba(231,197,137,0.78)" stroke-width="1.2" />
+            <text id="pill-day-15-text" x="180" y="111" text-anchor="middle" fill="#f7dfa9" font-size="11" font-weight="700" font-family="Inter, sans-serif">🔒 7 Ene</text>
           </g>
 
-          <!-- 14 Baubles rendered by JS -->
           <g id="tree-baubles"></g>
 
-          <!-- 4 Gift Boxes at Base -->
+          <!-- Regalos -->
           <g transform="translate(82, 382)">
             <rect x="0" y="10" width="44" height="36" rx="3" fill="#b8323e" />
             <rect x="-3" y="4" width="50" height="9" rx="2" fill="#d13e4b" />
             <rect x="19" y="4" width="6" height="42" fill="#f4cf7a" />
-            <circle cx="9" cy="24" r="2" fill="#f9e3ad" />
-            <circle cx="35" cy="30" r="2" fill="#f9e3ad" />
-            <circle cx="11" cy="36" r="1.8" fill="#f9e3ad" />
-            <path d="M 22 4 C 14 -6 10 2 22 4 C 34 2 30 -6 22 4" fill="none" stroke="#f4cf7a" stroke-width="3" />
           </g>
           <g transform="translate(124, 396)">
             <rect x="0" y="8" width="32" height="26" rx="3" fill="#237a57" />
-            <rect x="-2" y="3" width="36" height="7" rx="2" fill="#2e966c" />
             <rect x="14" y="3" width="4" height="31" fill="#d94c57" />
-            <path d="M 16 3 C 10 -4 8 2 16 3 C 24 2 22 -4 16 3" fill="none" stroke="#d94c57" stroke-width="2.5" />
           </g>
           <g transform="translate(178, 394)">
             <rect x="0" y="8" width="40" height="28" rx="3" fill="#d4a34c" />
-            <rect x="-2" y="3" width="44" height="7" rx="2" fill="#e8ba62" />
             <rect x="18" y="3" width="5" height="33" fill="#c93b4b" />
-            <circle cx="9" cy="20" r="1.8" fill="#fff0c4" />
-            <circle cx="31" cy="24" r="1.8" fill="#fff0c4" />
-            <path d="M 20 3 C 14 -4 11 2 20 3 C 29 2 26 -4 20 3" fill="none" stroke="#c93b4b" stroke-width="2.5" />
           </g>
           <g transform="translate(226, 378)">
             <rect x="0" y="10" width="46" height="39" rx="3" fill="#205f75" />
-            <rect x="-3" y="4" width="52" height="9" rx="2" fill="#2a7994" />
             <rect x="20" y="4" width="6" height="45" fill="#f0c869" />
-            <path d="M 23 4 C 15 -6 11 2 23 4 C 35 2 31 -6 23 4" fill="none" stroke="#f0c869" stroke-width="3" />
           </g>
         </svg>
       </div>
@@ -1035,7 +511,7 @@
     </div>
   </section>
 
-  <!-- VIEW 4: DAY DETAIL -->
+  <!-- DAY -->
   <section id="view-day" class="view">
     <div class="page-shell">
       <div class="top-bar">
@@ -1059,14 +535,10 @@
     </div>
   </section>
 
-  <!-- Libraries -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/globe.gl"></script>
 
   <script>
-    /* ================================================================
-       CONFIGURACIÓN FÁCIL DE EDITAR
-    ================================================================ */
     const CONFIG = {
       eyebrow: "PARA ASHLY · DE MIGUEL",
       loginTitle: "Hola, mi vida",
@@ -1074,16 +546,8 @@
       password: "130226",
       errorText: "De verdad que te pasas de lanza , mi vida",
       distanceLabel: "~120 km",
-      origin: {
-        name: "Querétaro, Querétaro",
-        lat: 20.5568,
-        lng: -100.3712
-      },
-      destination: {
-        name: "Ixmiquilpan, El Mandhó",
-        lat: 20.4786,
-        lng: -99.2175
-      },
+      origin: { name: "Querétaro, Querétaro", lat: 20.5568, lng: -100.3712 },
+      destination: { name: "Ixmiquilpan, El Mandhó", lat: 20.4786, lng: -99.2175 },
       chapters: [
         { id: "navidad", tag: "Capítulo 1 · Especial", name: "Navidad 2026", status: "Activo", locked: false },
         { id: "aniversario", tag: "Capítulo 2 · 13 de febrero", name: "Nuestro Aniversario", status: "Pronto", locked: true },
@@ -1111,28 +575,16 @@
     };
 
     const BAUBLE_COLORS = [
-      ["#e95b6a", "#8f1f2c"], // 1 Rojo
-      ["#3cb371", "#185c38"], // 2 Verde
-      ["#f5c962", "#a8741e"], // 3 Dorado
-      ["#4aa8ff", "#1c5091"], // 4 Azul
-      ["#d870ff", "#6b228c"], // 5 Morado
-      ["#ff8a4c", "#a34014"], // 6 Naranja
-      ["#e95b6a", "#8f1f2c"], // 7 Rojo
-      ["#42d4c8", "#176964"], // 8 Turquesa
-      ["#f5c962", "#a8741e"], // 9 Dorado
-      ["#ff6b9d", "#99244d"], // 10 Rosa
-      ["#3cb371", "#185c38"], // 11 Verde
-      ["#4aa8ff", "#1c5091"], // 12 Azul
-      ["#ff8a4c", "#a34014"], // 13 Naranja
-      ["#d870ff", "#6b228c"]  // 14 Morado
+      ["#e95b6a", "#8f1f2c"], ["#3cb371", "#185c38"], ["#f5c962", "#a8741e"], ["#4aa8ff", "#1c5091"],
+      ["#d870ff", "#6b228c"], ["#ff8a4c", "#a34014"], ["#e95b6a", "#8f1f2c"], ["#42d4c8", "#176964"],
+      ["#f5c962", "#a8741e"], ["#ff6b9d", "#99244d"], ["#3cb371", "#185c38"], ["#4aa8ff", "#1c5091"],
+      ["#ff8a4c", "#a34014"], ["#d870ff", "#6b228c"]
     ];
 
-    /* ================================================================
-       ESTADO Y UTILIDADES
-    ================================================================ */
     const STORAGE_KEY = "ashly_navidad_2026_state";
     const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
     let state = loadState();
+    let navidadArmed = false;
     let globeInstance = null;
     let mapInstance = null;
     let currentDayIndex = null;
@@ -1146,9 +598,7 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function showView(id) {
@@ -1158,9 +608,6 @@
       if (window.registrarVistaAshly) window.registrarVistaAshly(`Vista: ${id}`);
     }
 
-    /* ================================================================
-       NIEVE
-    ================================================================ */
     function initSnow() {
       const layer = document.getElementById("snow-layer");
       if (!layer || layer.children.length > 0) return;
@@ -1183,14 +630,9 @@
       if (!layer) return;
       if (active) initSnow();
       layer.style.display = active ? "block" : "none";
-      requestAnimationFrame(() => {
-        layer.style.opacity = active ? "1" : "0";
-      });
+      requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
     }
 
-    /* ================================================================
-       GLOBE 3D CON RESPALDO SVG
-    ================================================================ */
     function initGlobe() {
       const container = document.getElementById("globe-container");
       const fallback = document.getElementById("globe-fallback-svg");
@@ -1201,18 +643,12 @@
       }
       try {
         globeInstance = Globe()(container)
-          .width(220)
-          .height(220)
+          .width(220).height(220)
           .backgroundColor("rgba(0,0,0,0)")
           .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
-          .atmosphereColor("#6ea8ff")
-          .atmosphereAltitude(0.18)
-          .arcsData([]);
-
+          .atmosphereColor("#6ea8ff").atmosphereAltitude(0.18).arcsData([]);
         const controls = globeInstance.controls();
-        controls.enableZoom = false;
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = 0.85;
+        controls.enableZoom = false; controls.autoRotate = true; controls.autoRotateSpeed = 0.85;
         globeInstance.pointOfView({ lat: 20.5, lng: -99.8, altitude: 2.15 }, 0);
       } catch (e) {
         container.style.display = "none";
@@ -1220,18 +656,16 @@
       }
     }
 
-    /* ================================================================
-       MAPA LEAFLET + LÍNEA PUNTEADA PROGRESIVA
-    ================================================================ */
     function buildCurvePoints(start, end, segments = 60) {
       const pts = [];
       const midLat = (start.lat + end.lat) / 2 + 0.16;
       const midLng = (start.lng + end.lng) / 2;
       for (let i = 0; i <= segments; i++) {
         const t = i / segments;
-        const lat = (1 - t) * (1 - t) * start.lat + 2 * (1 - t) * t * midLat + t * t * end.lat;
-        const lng = (1 - t) * (1 - t) * start.lng + 2 * (1 - t) * t * midLng + t * t * end.lng;
-        pts.push([lat, lng]);
+        pts.push([
+          (1 - t) * (1 - t) * start.lat + 2 * (1 - t) * t * midLat + t * t * end.lat,
+          (1 - t) * (1 - t) * start.lng + 2 * (1 - t) * t * midLng + t * t * end.lng
+        ]);
       }
       return pts;
     }
@@ -1240,18 +674,11 @@
       const loginCard = document.getElementById("login-card");
       const mapLayer = document.getElementById("map-zoom-layer");
       const btnContinue = document.getElementById("btn-map-continue");
-
       loginCard.classList.add("fade-out");
-
       if (globeInstance) {
-        const controls = globeInstance.controls();
-        controls.autoRotate = false;
+        globeInstance.controls().autoRotate = false;
         globeInstance.pointOfView({ lat: 20.52, lng: -99.8, altitude: 0.32 }, 1700);
-      } else {
-        const fb = document.getElementById("globe-fallback-svg");
-        if (fb) fb.style.transform = "scale(3.6)";
       }
-
       setTimeout(() => {
         mapLayer.classList.add("active");
         initLeafletSequence(btnContinue);
@@ -1262,140 +689,48 @@
       const origin = CONFIG.origin;
       const dest = CONFIG.destination;
       const isMobile = window.innerWidth <= 600;
-
       if (typeof L === "undefined") {
         document.getElementById("leaflet-map").style.display = "none";
-        const fbSvg = document.getElementById("map-fallback-svg");
-        fbSvg.style.display = "block";
+        document.getElementById("map-fallback-svg").style.display = "block";
         document.getElementById("fb-origin-label").textContent = origin.name;
         document.getElementById("fb-dest-label").textContent = dest.name;
-        setTimeout(() => {
-          document.getElementById("fb-arc-mask-path").classList.add("draw");
-        }, 400);
-        setTimeout(() => {
-          btnContinue.classList.add("show");
-        }, 2600);
+        setTimeout(() => btnContinue.classList.add("show"), 1600);
         return;
       }
-
-      if (mapInstance) {
-        mapInstance.remove();
-        mapInstance = null;
-      }
-
+      if (mapInstance) { mapInstance.remove(); mapInstance = null; }
       mapInstance = L.map("leaflet-map", {
-        center: [21.5, -100.5],
-        zoom: isMobile ? 5 : 6,
-        minZoom: 5,
-        maxZoom: 18,
-        zoomControl: false,
-        dragging: false,
-        touchZoom: false,
-        scrollWheelZoom: false,
-        doubleClickZoom: false,
-        boxZoom: false,
-        keyboard: false,
-        attributionControl: false
+        center: [21.5, -100.5], zoom: isMobile ? 5 : 6, minZoom: 5, maxZoom: 18,
+        zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false,
+        doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: false
       });
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18 }).addTo(mapInstance);
+      const bounds = L.latLngBounds([[origin.lat, origin.lng], [dest.lat, dest.lng]]);
+      L.marker([origin.lat, origin.lng], { icon: L.divIcon({ className: "", html: `<div class="pin-dot"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] }) }).addTo(mapInstance);
+      L.marker([origin.lat, origin.lng], { interactive: false, icon: L.divIcon({ className: "", html: `<div class="map-label-pill qro-offset">${origin.name}</div>`, iconSize: [0, 0] }) }).addTo(mapInstance);
+      const destMarker = L.marker([dest.lat, dest.lng], { opacity: 0, icon: L.divIcon({ className: "", html: `<div class="pin-pulse"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] }) }).addTo(mapInstance);
+      L.marker([dest.lat, dest.lng], { interactive: false, icon: L.divIcon({ className: "", html: `<div id="lbl-dest" class="map-label-pill mandho-offset hidden">${dest.name}</div>`, iconSize: [0, 0] }) }).addTo(mapInstance);
+      L.marker([(origin.lat + dest.lat) / 2 + 0.14, (origin.lng + dest.lng) / 2], { interactive: false, icon: L.divIcon({ className: "", html: `<div id="lbl-dist" class="dist-pill hidden">${CONFIG.distanceLabel}</div>`, iconSize: [0, 0] }) }).addTo(mapInstance);
+      const glowLine = L.polyline([], { color: "#f7dfa9", weight: 8, opacity: 0, lineCap: "round" }).addTo(mapInstance);
+      const dashLine = L.polyline([], { color: "#f7dfa9", weight: 3, dashArray: "9, 9", opacity: 0, lineCap: "round" }).addTo(mapInstance);
+      const leadMarker = L.marker([origin.lat, origin.lng], { opacity: 0, interactive: false, icon: L.divIcon({ className: "", html: `<div class="lead-dot"></div>`, iconSize: [11, 11], iconAnchor: [5.5, 5.5] }) }).addTo(mapInstance);
 
-      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 18
-      }).addTo(mapInstance);
-
-      const bounds = L.latLngBounds([
-        [origin.lat, origin.lng],
-        [dest.lat, dest.lng]
-      ]);
-
-      L.marker([origin.lat, origin.lng], {
-        icon: L.divIcon({ className: "", html: `<div class="pin-dot"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] })
-      }).addTo(mapInstance);
-
-      L.marker([origin.lat, origin.lng], {
-        interactive: false,
-        icon: L.divIcon({ className: "", html: `<div class="map-label-pill qro-offset">${origin.name}</div>`, iconSize: [0, 0] })
-      }).addTo(mapInstance);
-
-      const destMarker = L.marker([dest.lat, dest.lng], {
-        opacity: 0,
-        icon: L.divIcon({ className: "", html: `<div class="pin-pulse"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] })
-      }).addTo(mapInstance);
-
-      L.marker([dest.lat, dest.lng], {
-        interactive: false,
-        icon: L.divIcon({ className: "", html: `<div id="lbl-dest" class="map-label-pill mandho-offset hidden">${dest.name}</div>`, iconSize: [0, 0] })
-      }).addTo(mapInstance);
-
-      const midPoint = [(origin.lat + dest.lat) / 2 + 0.14, (origin.lng + dest.lng) / 2];
-      L.marker(midPoint, {
-        interactive: false,
-        icon: L.divIcon({ className: "", html: `<div id="lbl-dist" class="dist-pill hidden">${CONFIG.distanceLabel}</div>`, iconSize: [0, 0] })
-      }).addTo(mapInstance);
-
-      const glowLine = L.polyline([], {
-        color: "#f7dfa9",
-        weight: 8,
-        opacity: 0,
-        lineCap: "round"
-      }).addTo(mapInstance);
-
-      const dashLine = L.polyline([], {
-        color: "#f7dfa9",
-        weight: 3,
-        dashArray: "9, 9",
-        opacity: 0,
-        lineCap: "round"
-      }).addTo(mapInstance);
-
-      const leadMarker = L.marker([origin.lat, origin.lng], {
-        opacity: 0,
-        interactive: false,
-        icon: L.divIcon({ className: "", html: `<div class="lead-dot"></div>`, iconSize: [11, 11], iconAnchor: [5.5, 5.5] })
-      }).addTo(mapInstance);
-
-      setTimeout(() => {
-        mapInstance.flyToBounds(bounds, {
-          padding: isMobile ? [62, 46] : [80, 120],
-          maxZoom: isMobile ? 9.5 : 10,
-          duration: 1.6
-        });
-      }, 150);
-
+      setTimeout(() => { mapInstance.flyToBounds(bounds, { padding: isMobile ? [62, 46] : [80, 120], maxZoom: isMobile ? 9.5 : 10, duration: 1.6 }); }, 150);
       const curvePts = buildCurvePoints(origin, dest, 70);
       setTimeout(() => {
-        glowLine.setStyle({ opacity: 0.22 });
-        dashLine.setStyle({ opacity: 0.96 });
-        leadMarker.setOpacity(1);
-
-        const duration = 2200;
+        glowLine.setStyle({ opacity: 0.22 }); dashLine.setStyle({ opacity: 0.96 }); leadMarker.setOpacity(1);
         const startTime = performance.now();
-
         function step(now) {
-          const progress = Math.min((now - startTime) / duration, 1);
-          const count = Math.max(2, Math.floor(progress * curvePts.length));
-          const slice = curvePts.slice(0, count);
-          glowLine.setLatLngs(slice);
-          dashLine.setLatLngs(slice);
-          leadMarker.setLatLng(slice[slice.length - 1]);
-
-          if (progress < 1) {
-            requestAnimationFrame(step);
-          } else {
-            leadMarker.setOpacity(0);
-            destMarker.setOpacity(1);
-            const lblDest = document.getElementById("lbl-dest");
-            const lblDist = document.getElementById("lbl-dist");
-            if (lblDest) lblDest.classList.remove("hidden");
-            if (lblDist) lblDist.classList.remove("hidden");
-
-            mapInstance.dragging.enable();
-            mapInstance.touchZoom.enable();
-            mapInstance.doubleClickZoom.enable();
-            mapInstance.scrollWheelZoom.enable();
-            mapInstance.boxZoom.enable();
-            mapInstance.keyboard.enable();
+          const progress = Math.min((now - startTime) / 2200, 1);
+          const slice = curvePts.slice(0, Math.max(2, Math.floor(progress * curvePts.length)));
+          glowLine.setLatLngs(slice); dashLine.setLatLngs(slice); leadMarker.setLatLng(slice[slice.length - 1]);
+          if (progress < 1) requestAnimationFrame(step);
+          else {
+            leadMarker.setOpacity(0); destMarker.setOpacity(1);
+            document.getElementById("lbl-dest")?.classList.remove("hidden");
+            document.getElementById("lbl-dist")?.classList.remove("hidden");
+            mapInstance.dragging.enable(); mapInstance.touchZoom.enable(); mapInstance.doubleClickZoom.enable();
+            mapInstance.scrollWheelZoom.enable(); mapInstance.boxZoom.enable(); mapInstance.keyboard.enable();
             L.control.zoom({ position: "bottomright" }).addTo(mapInstance);
-
             btnContinue.classList.add("show");
           }
         }
@@ -1403,16 +738,13 @@
       }, 1650);
     }
 
-    /* ================================================================
-       HOME & CAPÍTULOS
-    ================================================================ */
     function renderChapters() {
       const container = document.getElementById("chapters-list");
       container.innerHTML = "";
       CONFIG.chapters.forEach(ch => {
         const card = document.createElement("div");
         card.className = "chapter-card" + (ch.locked ? " locked" : "");
-
+        if (ch.id === "navidad" && navidadArmed) card.classList.add("navidad-armed");
         card.innerHTML = `
           <div class="chapter-meta">
             <div class="chapter-tag">${ch.tag}</div>
@@ -1420,15 +752,20 @@
           </div>
           <div class="chapter-badge">${ch.status}</div>
         `;
-
         card.addEventListener("click", () => {
           if (ch.id === "navidad") {
-            openNavidad();
+            if (!navidadArmed) {
+              navidadArmed = true;
+              document.body.classList.add("navidad-theme");
+              showSnow(true);
+              renderChapters();
+            } else {
+              openNavidad();
+            }
           } else if (ch.id === "mas-momentos") {
             document.getElementById("home-msg-modal").classList.add("open");
           }
         });
-
         container.appendChild(card);
       });
     }
@@ -1440,14 +777,9 @@
       showView("view-navidad");
     }
 
-    /* ================================================================
-       ARBOLITO (14 ESFERAS DE COLORES 1–14 + ESTRELLA 15)
-    ================================================================ */
     function isDayUnlocked(dayObj) {
       if (isAdminMode) return true;
-      const now = new Date();
-      const unlockDate = new Date(dayObj.date + "T00:00:00");
-      return now >= unlockDate;
+      return new Date() >= new Date(dayObj.date + "T00:00:00");
     }
 
     function renderTree() {
@@ -1460,19 +792,10 @@
       if (!document.getElementById("bGrad-0")) {
         BAUBLE_COLORS.forEach(([c1, c2], idx) => {
           const grad = document.createElementNS("http://www.w3.org/2000/svg", "radialGradient");
-          grad.setAttribute("id", `bGrad-${idx}`);
-          grad.setAttribute("cx", "32%");
-          grad.setAttribute("cy", "26%");
-          grad.setAttribute("r", "75%");
-          const s1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
-          s1.setAttribute("offset", "0%");
-          s1.setAttribute("stop-color", c1);
-          const s2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
-          s2.setAttribute("offset", "100%");
-          s2.setAttribute("stop-color", c2);
-          grad.appendChild(s1);
-          grad.appendChild(s2);
-          svgDefs.appendChild(grad);
+          grad.setAttribute("id", `bGrad-${idx}`); grad.setAttribute("cx", "32%"); grad.setAttribute("cy", "26%"); grad.setAttribute("r", "75%");
+          const s1 = document.createElementNS("http://www.w3.org/2000/svg", "stop"); s1.setAttribute("offset", "0%"); s1.setAttribute("stop-color", c1);
+          const s2 = document.createElementNS("http://www.w3.org/2000/svg", "stop"); s2.setAttribute("offset", "100%"); s2.setAttribute("stop-color", c2);
+          grad.appendChild(s1); grad.appendChild(s2); svgDefs.appendChild(grad);
         });
       }
 
@@ -1484,21 +807,14 @@
       ];
       lightCoords.forEach(([x, y, color]) => {
         const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("cx", x);
-        c.setAttribute("cy", y);
-        c.setAttribute("r", "4.2");
-        c.setAttribute("fill", color);
-        c.setAttribute("class", "twinkle");
+        c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "4.2"); c.setAttribute("fill", color); c.setAttribute("class", "twinkle");
         c.style.animationDelay = (Math.random() * 1.8).toFixed(2) + "s";
         lightsGroup.appendChild(c);
       });
 
       const positions = [
-        [180, 152],
-        [145, 208], [215, 208],
-        [114, 262], [180, 262], [246, 262],
-        [92, 316], [150, 316], [210, 316], [268, 316],
-        [76, 368], [145, 368], [215, 368], [284, 368]
+        [180, 152], [145, 208], [215, 208], [114, 262], [180, 262], [246, 262],
+        [92, 316], [150, 316], [210, 316], [268, 316], [76, 368], [145, 368], [215, 368], [284, 368]
       ];
 
       for (let i = 0; i < 14; i++) {
@@ -1511,55 +827,39 @@
         g.setAttribute("class", "bauble-group");
 
         const cap = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-        cap.setAttribute("x", x - 4);
-        cap.setAttribute("y", y - 20);
-        cap.setAttribute("width", "8");
-        cap.setAttribute("height", "5");
-        cap.setAttribute("rx", "1");
-        cap.setAttribute("fill", "#d8b268");
+        cap.setAttribute("x", x - 4); cap.setAttribute("y", y - 21); cap.setAttribute("width", "8"); cap.setAttribute("height", "5"); cap.setAttribute("rx", "1"); cap.setAttribute("fill", "#d8b268");
         g.appendChild(cap);
 
         const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("cx", x);
-        circle.setAttribute("cy", y);
-        circle.setAttribute("r", "16");
-        circle.setAttribute("fill", `url(#bGrad-${i})`);
-        circle.setAttribute("opacity", unlocked ? "1" : "0.78");
-        circle.setAttribute("stroke", opened ? "#fff4c2" : "rgba(255,255,255,0.45)");
-        circle.setAttribute("stroke-width", opened ? "2.2" : "1.3");
+        circle.setAttribute("cx", x); circle.setAttribute("cy", y); circle.setAttribute("r", "17");
+        circle.setAttribute("fill", `url(#bGrad-${i})`); circle.setAttribute("opacity", unlocked ? "1" : "0.62");
+        circle.setAttribute("stroke", opened ? "#fff4c2" : "rgba(255,255,255,0.45)"); circle.setAttribute("stroke-width", opened ? "2.2" : "1.3");
         g.appendChild(circle);
 
-        const shine = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        shine.setAttribute("cx", x - 5);
-        shine.setAttribute("cy", y - 6);
-        shine.setAttribute("r", "3.2");
-        shine.setAttribute("fill", "rgba(255,255,255,0.38)");
-        g.appendChild(shine);
+        const mesCorto = dayObj.date.slice(5, 7) === "12" ? "Dic" : "Ene";
+        const numLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        numLabel.setAttribute("x", x); numLabel.setAttribute("y", unlocked ? y + 2 : y + 1);
+        numLabel.setAttribute("text-anchor", "middle"); numLabel.setAttribute("font-family", "Inter, sans-serif");
+        numLabel.setAttribute("font-size", "11"); numLabel.setAttribute("font-weight", "800"); numLabel.setAttribute("fill", "#ffffff");
+        numLabel.textContent = unlocked ? String(dayObj.day) : `🔒${dayObj.day}`;
+        g.appendChild(numLabel);
 
-        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        label.setAttribute("x", x);
-        label.setAttribute("y", y + 4.5);
-        label.setAttribute("text-anchor", "middle");
-        label.setAttribute("font-family", "Inter, sans-serif");
-        label.setAttribute("font-size", "12.5");
-        label.setAttribute("font-weight", "800");
-        label.setAttribute("fill", "#ffffff");
-        label.setAttribute("style", "text-shadow: 0 1px 3px rgba(0,0,0,0.65);");
-        label.textContent = String(dayObj.num);
-        g.appendChild(label);
+        const mesLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        mesLabel.setAttribute("x", x); mesLabel.setAttribute("y", y + 11.5);
+        mesLabel.setAttribute("text-anchor", "middle"); mesLabel.setAttribute("font-family", "Inter, sans-serif");
+        mesLabel.setAttribute("font-size", "7.5"); mesLabel.setAttribute("font-weight", "700"); mesLabel.setAttribute("fill", "rgba(255,255,255,0.92)");
+        mesLabel.textContent = mesCorto;
+        g.appendChild(mesLabel);
 
-        if (unlocked) {
-          g.addEventListener("click", () => openDay(i));
-        }
+        g.addEventListener("click", () => {
+          if (unlocked) openDay(i);
+          else alert(`Este regalo se abre el ${dayObj.day} de ${mesCorto === "Dic" ? "diciembre" : "enero"} ✨`);
+        });
 
         baublesGroup.appendChild(g);
       }
 
-      const day15 = CONFIG.days[14];
-      const d15Unlocked = isDayUnlocked(day15);
-      const pill15Text = document.getElementById("pill-day-15-text");
-      pill15Text.textContent = d15Unlocked ? "★ 15" : "🔒 15";
-
+      document.getElementById("pill-day-15-text").textContent = isDayUnlocked(CONFIG.days[14]) ? "★ 7 Ene" : "🔒 7 Ene";
       document.getElementById("tree-counter").textContent = `${state.openedDays.length} / 15 días abiertos`;
     }
 
@@ -1567,10 +867,7 @@
       currentDayIndex = index;
       const dayObj = CONFIG.days[index];
       if (window.registrarVistaAshly) window.registrarVistaAshly(`Abrió el día ${dayObj.label}`);
-      if (!state.openedDays.includes(dayObj.num)) {
-        state.openedDays.push(dayObj.num);
-        saveState();
-      }
+      if (!state.openedDays.includes(dayObj.num)) { state.openedDays.push(dayObj.num); saveState(); }
       document.getElementById("day-badge-label").textContent = dayObj.label;
       document.getElementById("day-date-text").textContent = dayObj.date;
       document.getElementById("day-title-text").textContent = dayObj.title;
@@ -1581,41 +878,24 @@
       showView("view-day");
     }
 
-    /* ================================================================
-       INICIALIZACIÓN Y EVENTOS
-    ================================================================ */
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("txt-eyebrow").textContent = CONFIG.eyebrow;
       document.getElementById("txt-login-title").textContent = CONFIG.loginTitle;
       document.getElementById("txt-login-sub").textContent = CONFIG.loginSubtitle;
       document.getElementById("error-text").textContent = CONFIG.errorText;
 
-      initSnow();
-      initGlobe();
-      renderChapters();
+      initSnow(); initGlobe(); renderChapters();
 
       const pwdInput = document.getElementById("login-password");
-      const btnEnter = document.getElementById("btn-enter");
       const errEl = document.getElementById("error-text");
-
       function attemptLogin() {
-        const val = pwdInput.value.trim();
-        if (val === CONFIG.password) {
-          errEl.classList.remove("show");
-          pwdInput.blur();
-          if (document.activeElement) document.activeElement.blur();
-          pwdInput.readOnly = true;
-          pwdInput.disabled = true;
+        if (pwdInput.value.trim() === CONFIG.password) {
+          errEl.classList.remove("show"); pwdInput.blur(); pwdInput.readOnly = true; pwdInput.disabled = true;
           runMapTransition();
-        } else {
-          errEl.classList.add("show");
-        }
+        } else errEl.classList.add("show");
       }
-
-      btnEnter.addEventListener("click", attemptLogin);
-      pwdInput.addEventListener("keydown", e => {
-        if (e.key === "Enter") attemptLogin();
-      });
+      document.getElementById("btn-enter").addEventListener("click", attemptLogin);
+      pwdInput.addEventListener("keydown", e => { if (e.key === "Enter") attemptLogin(); });
 
       document.getElementById("btn-map-continue").addEventListener("click", () => {
         document.getElementById("map-zoom-layer").classList.remove("active");
@@ -1623,82 +903,54 @@
       });
 
       document.getElementById("btn-back-home").addEventListener("click", () => {
+        navidadArmed = false;
         document.body.classList.remove("navidad-theme");
-        showSnow(false);
-        renderChapters();
-        showView("view-home");
+        showSnow(false); renderChapters(); showView("view-home");
       });
 
-      // Modal de mensaje en pantalla de inicio
       const homeModal = document.getElementById("home-msg-modal");
-      const homeMsgInput = document.getElementById("home-msg-input");
-      const homeMsgStatus = document.getElementById("home-msg-status");
-
-      document.getElementById("btn-home-msg").addEventListener("click", () => {
-        homeMsgStatus.textContent = "";
-        homeModal.classList.add("open");
-      });
-
-      document.getElementById("btn-home-msg-cancel").addEventListener("click", () => {
-        homeModal.classList.remove("open");
-      });
-
-      homeModal.addEventListener("click", e => {
-        if (e.target === homeModal) homeModal.classList.remove("open");
-      });
-
+      document.getElementById("btn-home-msg").addEventListener("click", () => { document.getElementById("home-msg-status").textContent = ""; homeModal.classList.add("open"); });
+      document.getElementById("btn-home-msg-cancel").addEventListener("click", () => homeModal.classList.remove("open"));
+      homeModal.addEventListener("click", e => { if (e.target === homeModal) homeModal.classList.remove("open"); });
       document.getElementById("btn-home-msg-send").addEventListener("click", () => {
-        const txt = homeMsgInput.value.trim();
+        const input = document.getElementById("home-msg-input");
+        const txt = input.value.trim();
         if (!txt) return;
         if (window.enviarMensajeAshly) window.enviarMensajeAshly("sugerencia_inicio", txt);
-        homeMsgInput.value = "";
-        homeMsgStatus.textContent = "Enviado con amor ♥";
+        input.value = ""; document.getElementById("home-msg-status").textContent = "Enviado con amor ♥";
         setTimeout(() => homeModal.classList.remove("open"), 900);
       });
 
-      // Panel "Por si me quieres decir algo mi vida" en el arbolito
-      document.getElementById("btn-toggle-talk").addEventListener("click", () => {
-        document.getElementById("talk-panel").classList.toggle("open");
-      });
-
+      document.getElementById("btn-toggle-talk").addEventListener("click", () => document.getElementById("talk-panel").classList.toggle("open"));
       document.getElementById("btn-send-talk").addEventListener("click", () => {
-        const talkInput = document.getElementById("talk-input");
-        const txt = talkInput.value.trim();
+        const input = document.getElementById("talk-input");
+        const txt = input.value.trim();
         if (!txt) return;
         if (window.enviarMensajeAshly) window.enviarMensajeAshly("navidad_arbolito", txt);
-        talkInput.value = "";
-        document.getElementById("talk-status").textContent = "Enviado con amor ♥";
+        input.value = ""; document.getElementById("talk-status").textContent = "Enviado con amor ♥";
       });
 
       const handleStarClick = () => {
         if (isDayUnlocked(CONFIG.days[14])) openDay(14);
+        else alert("La estrella final se abre el 7 de enero ✨");
       };
       document.getElementById("star-topper").addEventListener("click", handleStarClick);
       document.getElementById("pill-day-15").addEventListener("click", handleStarClick);
 
-      document.getElementById("btn-back-tree").addEventListener("click", () => {
-        renderTree();
-        showView("view-navidad");
-      });
-
+      document.getElementById("btn-back-tree").addEventListener("click", () => { renderTree(); showView("view-navidad"); });
       document.getElementById("btn-save-note").addEventListener("click", () => {
         if (currentDayIndex === null) return;
         const dayObj = CONFIG.days[currentDayIndex];
         const noteText = document.getElementById("ashly-note").value.trim();
-        state.notes[dayObj.num] = noteText;
-        saveState();
-        if (noteText && window.enviarMensajeAshly) {
-          window.enviarMensajeAshly(`nota_dia_${dayObj.num}`, noteText);
-        }
+        state.notes[dayObj.num] = noteText; saveState();
+        if (noteText && window.enviarMensajeAshly) window.enviarMensajeAshly(`nota_dia_${dayObj.num}`, noteText);
         document.getElementById("save-status").textContent = "Guardado con amor ♥";
       });
     });
   </script>
 
   <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
   </script>
 
   <script type="module">
@@ -1718,7 +970,6 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-
     const isMiguel = new URLSearchParams(window.location.search).get("admin") === "1";
 
     const statusRef = ref(db, "actividad/estado");
@@ -1727,30 +978,16 @@
 
     function registrarVista(nombreVista) {
       if (isMiguel) return;
-      set(statusRef, {
-        enLinea: true,
-        ultimaVez: serverTimestamp(),
-        vistaActual: nombreVista
-      });
-      push(historyRef, {
-        vista: nombreVista,
-        fecha: new Date().toLocaleString("es-MX")
-      });
+      set(statusRef, { enLinea: true, ultimaVez: serverTimestamp(), vistaActual: nombreVista });
+      push(historyRef, { vista: nombreVista, fecha: new Date().toLocaleString("es-MX") });
     }
 
     function enviarMensaje(origen, texto) {
-      push(messagesRef, {
-        origen,
-        texto,
-        fecha: new Date().toLocaleString("es-MX")
-      });
+      push(messagesRef, { origen, texto, fecha: new Date().toLocaleString("es-MX") });
     }
 
     if (!isMiguel) {
-      onDisconnect(statusRef).update({
-        enLinea: false,
-        ultimaVez: serverTimestamp()
-      });
+      onDisconnect(statusRef).update({ enLinea: false, ultimaVez: serverTimestamp() });
       registrarVista("Pantalla de inicio (Login)");
     }
 
@@ -1760,13 +997,11 @@
     if (isMiguel) {
       onValue(statusRef, (snap) => {
         const data = snap.val();
-        if (!data) return;
         const area = document.getElementById("admin-live-area");
-        if (area) {
-          const fecha = data.ultimaVez ? new Date(data.ultimaVez).toLocaleString("es-MX") : "—";
-          const estadoTexto = data.enLinea ? "🟢 En línea ahora" : "⚪ Desconectada";
-          area.innerHTML = `<div class="log-item"><strong>${estadoTexto}</strong><br>Última vez: ${fecha}<br>Última pestaña: ${data.vistaActual || "—"}</div>`;
-        }
+        if (!data || !area) return;
+        const fecha = data.ultimaVez ? new Date(data.ultimaVez).toLocaleString("es-MX") : "—";
+        const estadoTexto = data.enLinea ? "🟢 En línea ahora" : "⚪ Desconectada";
+        area.innerHTML = `<div class="log-item"><strong>${estadoTexto}</strong><br>Última vez: ${fecha}<br>Última pestaña: ${data.vistaActual || "—"}</div>`;
       });
     }
   </script>
