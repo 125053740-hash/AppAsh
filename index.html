@@ -352,6 +352,76 @@
     .save-status { font-size: 12px; color: #7ee7b7; min-height: 16px; margin-top: 6px; text-align: center; }
     .twinkle { animation: twinkleAnim 2.4s ease-in-out infinite alternate; }
     @keyframes twinkleAnim { 0% { opacity: 0.55; } 100% { opacity: 1; } }
+
+    /* Estilos para la sección compartida de nombres */
+    .name-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .name-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 10, 18, 0.9);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      outline: none;
+    }
+    .name-input:focus { border-color: rgba(231, 197, 137, 0.65); }
+    .name-category-row { display: flex; gap: 8px; }
+    .cat-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-btn.active {
+      background: rgba(231, 197, 137, 0.18);
+      border-color: rgba(231, 197, 137, 0.72);
+      color: var(--gold-bright);
+    }
+    .names-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .name-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .name-item-main { display: flex; flex-direction: column; gap: 3px; }
+    .name-item-title { font-family: var(--font-serif); font-size: 19px; color: #fff; }
+    .name-item-meta { font-size: 11.5px; color: var(--muted); }
+    .name-item-right { display: flex; align-items: center; gap: 8px; }
+    .name-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(231, 197, 137, 0.14);
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+    .btn-del-name {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 122, 138, 0.35);
+      background: rgba(255, 122, 138, 0.1);
+      color: var(--danger);
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .empty-names { text-align: center; padding: 22px 10px; font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -537,6 +607,39 @@
     </div>
   </section>
 
+  <!-- Vista compartida: Ideas de nombres para nuestros hijos -->
+  <section id="view-nombres" class="view">
+    <div class="page-shell">
+      <div class="top-bar">
+        <button type="button" class="icon-btn" id="btn-back-home-nombres">← Inicio</button>
+        <span style="font-size:12px; color:var(--muted);" id="nombres-autor-badge"></span>
+      </div>
+
+      <div class="day-card">
+        <div class="day-date">LISTA COMPARTIDA</div>
+        <h2 class="day-title">Ideas de nombres para nuestros hijos</h2>
+        <div class="day-body">Aquí los dos podemos escribir los nombres que nos gusten y ver en tiempo real lo que agregue el otro.</div>
+
+        <div class="name-form">
+          <input id="nombre-input" class="name-input" type="text" placeholder="Escribe un nombre bonito..." maxlength="45" />
+          <div class="name-category-row">
+            <button type="button" class="cat-btn active" data-cat="Niño">Niño</button>
+            <button type="button" class="cat-btn" data-cat="Niña">Niña</button>
+            <button type="button" class="cat-btn" data-cat="Unisex">Unisex</button>
+          </div>
+          <button type="button" id="btn-add-nombre" class="btn-primary">Agregar nombre</button>
+        </div>
+
+        <div class="note-box">
+          <label>Nombres que hemos guardado</label>
+          <div id="nombres-list" class="names-list">
+            <div class="empty-names">Todavía no hay nombres. ¡Agrega el primero!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/globe.gl"></script>
 
@@ -554,7 +657,10 @@
         { id: "navidad", tag: "Capítulo 1 · Especial", name: "Navidad 2026", status: "Activo", locked: false },
         { id: "aniversario", tag: "Capítulo 2 · 13 de febrero", name: "Nuestro Aniversario", status: "Pronto", locked: true },
         { id: "san-valentin", tag: "Capítulo 3 · 14 de febrero", name: "Día de San Valentín", status: "Pronto", locked: true },
-        { id: "navidad-2027", tag: "Capítulo 4", name: "Navidad 2027", status: "Pronto", locked: true },
+        { id: "cumpleanos", tag: "Capítulo 4 · 10 de septiembre", name: "Tu cumpleaños", status: "Pronto", locked: true },
+        { id: "navidad-2027", tag: "Capítulo 5 · Diciembre 2027", name: "Navidad 2027", status: "Pronto", locked: true },
+        { id: "boda", tag: "Capítulo 6 · Algún día", name: "Nuestra Boda", status: "Pronto", locked: true },
+        { id: "nombres", tag: "Lista compartida · Abierta", name: "Ideas de nombres para nuestros hijos", status: "Activo", locked: false },
         { id: "mas-momentos", tag: "Próximamente", name: "＋ Más momentos", status: "＋", locked: true }
       ],
       days: [
@@ -609,6 +715,7 @@
     let mapInstance = null;
     let currentDayIndex = null;
     let toastTimer = null;
+    let selectedNameCat = "Niño";
 
     function showToast(msg) {
       const el = document.getElementById("app-toast");
@@ -792,6 +899,8 @@
             } else {
               openNavidad();
             }
+          } else if (ch.id === "nombres") {
+            openNombres();
           } else if (ch.id === "mas-momentos") {
             document.getElementById("home-msg-modal").classList.add("open");
           }
@@ -805,6 +914,13 @@
       showSnow(true);
       renderTree();
       showView("view-navidad");
+    }
+
+    function openNombres() {
+      document.body.classList.remove("navidad-theme");
+      showSnow(false);
+      document.getElementById("nombres-autor-badge").textContent = isAdminMode ? "Escribiendo como Miguel" : "Escribiendo como Ashly";
+      showView("view-nombres");
     }
 
     function isDayUnlocked(dayObj) {
@@ -957,6 +1073,35 @@
         showSnow(false); renderChapters(); showView("view-home");
       });
 
+      document.getElementById("btn-back-home-nombres").addEventListener("click", () => {
+        renderChapters();
+        showView("view-home");
+      });
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedNameCat = btn.getAttribute("data-cat");
+        });
+      });
+
+      const nombreInput = document.getElementById("nombre-input");
+      function handleAddNombre() {
+        const nombre = nombreInput.value.trim();
+        if (!nombre) {
+          showToast("Escribe un nombre antes de agregar ✨");
+          return;
+        }
+        if (window.agregarNombreBebe) {
+          window.agregarNombreBebe(nombre, selectedNameCat, isAdminMode ? "Miguel" : "Ashly");
+          nombreInput.value = "";
+          showToast("Nombre agregado a la lista ♥");
+        }
+      }
+      document.getElementById("btn-add-nombre").addEventListener("click", handleAddNombre);
+      nombreInput.addEventListener("keydown", e => { if (e.key === "Enter") handleAddNombre(); });
+
       const homeModal = document.getElementById("home-msg-modal");
       document.getElementById("btn-home-msg").addEventListener("click", () => { document.getElementById("home-msg-status").textContent = ""; homeModal.classList.add("open"); });
       document.getElementById("btn-home-msg-cancel").addEventListener("click", () => homeModal.classList.remove("open"));
@@ -1002,7 +1147,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, set, push, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, set, push, remove, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB722Ff__3c728rgGygTDN4bzhYXAXJPIU",
@@ -1023,6 +1168,7 @@
     const historyRef = ref(db, "actividad/historial");
     const messagesRef = ref(db, "actividad/mensajes");
     const diasRef = ref(db, "contenido/dias");
+    const nombresRef = ref(db, "compartido/nombresHijos");
 
     // Lee en tiempo real lo que edites desde admin.html
     onValue(diasRef, (snap) => {
@@ -1052,6 +1198,67 @@
       }
     });
 
+    // Escucha en tiempo real la lista compartida de nombres
+    onValue(nombresRef, (snap) => {
+      const listEl = document.getElementById("nombres-list");
+      if (!listEl) return;
+      const data = snap.val();
+      if (!data) {
+        listEl.innerHTML = `<div class="empty-names">Todavía no hay nombres. ¡Agrega el primero!</div>`;
+        return;
+      }
+
+      const items = Object.entries(data).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+      listEl.innerHTML = "";
+      items.forEach(([key, item]) => {
+        const row = document.createElement("div");
+        row.className = "name-item";
+
+        const main = document.createElement("div");
+        main.className = "name-item-main";
+        const title = document.createElement("div");
+        title.className = "name-item-title";
+        title.textContent = item.nombre || "";
+        const meta = document.createElement("div");
+        meta.className = "name-item-meta";
+        meta.textContent = `Por ${item.autor || "Alguien"} · ${item.fecha || ""}`;
+        main.appendChild(title);
+        main.appendChild(meta);
+
+        const right = document.createElement("div");
+        right.className = "name-item-right";
+        const pill = document.createElement("span");
+        pill.className = "name-pill";
+        pill.textContent = item.categoria || "Unisex";
+        right.appendChild(pill);
+
+        if (isMiguel) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del-name";
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => {
+            remove(ref(db, `compartido/nombresHijos/${key}`));
+          });
+          right.appendChild(delBtn);
+        }
+
+        row.appendChild(main);
+        row.appendChild(right);
+        listEl.appendChild(row);
+      });
+    });
+
+    function agregarNombreBebe(nombre, categoria, autor) {
+      push(nombresRef, {
+        nombre,
+        categoria,
+        autor,
+        fecha: new Date().toLocaleDateString("es-MX"),
+        ts: Date.now()
+      });
+    }
+
     function registrarVista(nombreVista) {
       if (isMiguel) return;
       set(statusRef, { enLinea: true, ultimaVez: serverTimestamp(), vistaActual: nombreVista });
@@ -1069,6 +1276,7 @@
 
     window.registrarVistaAshly = registrarVista;
     window.enviarMensajeAshly = enviarMensaje;
+    window.agregarNombreBebe = agregarNombreBebe;
 
     if (isMiguel) {
       onValue(statusRef, (snap) => {
