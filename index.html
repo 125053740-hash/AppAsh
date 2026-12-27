@@ -54,6 +54,10 @@
       background: radial-gradient(circle at 50% 0%, #162a4a 0%, #091326 55%, #050a14 100%);
     }
 
+    body.nombres-theme {
+      background: radial-gradient(circle at 50% 0%, #2d1f44 0%, #141930 52%, #080b16 100%);
+    }
+
     .view {
       position: fixed;
       inset: 0;
@@ -100,6 +104,34 @@
       10% { opacity: 1; }
       90% { opacity: 0.9; }
       100% { transform: translate3d(var(--sway, 35px), 108vh, 0); opacity: 0; }
+    }
+
+    /* Capa animada para el capítulo de Nombres (estrellitas y corazones suaves) */
+    #baby-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .baby-float {
+      position: absolute;
+      bottom: -24px;
+      font-size: 16px;
+      opacity: 0;
+      filter: drop-shadow(0 0 8px rgba(247, 223, 169, 0.45));
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.78; }
+      85% { opacity: 0.65; }
+      100% { transform: translate3d(var(--sway, 25px), -110vh, 0) scale(1.1); opacity: 0; }
     }
 
     #app-toast {
@@ -294,6 +326,12 @@
       box-shadow: 0 0 28px rgba(100, 165, 255, 0.28);
     }
     .chapter-card.navidad-armed .chapter-badge { background: rgba(231, 197, 137, 0.22); color: var(--gold-bright); }
+    .chapter-card.nombres-armed {
+      border-color: rgba(244, 182, 210, 0.78);
+      background: linear-gradient(135deg, rgba(64, 39, 92, 0.94), rgba(29, 34, 68, 0.94));
+      box-shadow: 0 0 28px rgba(244, 182, 210, 0.24);
+    }
+    .chapter-card.nombres-armed .chapter-badge { background: rgba(244, 182, 210, 0.22); color: #ffd9ea; }
     .chapter-tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 4px; }
     .chapter-name { font-family: var(--font-serif); font-size: 21px; color: var(--text); }
     .chapter-badge { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.06); color: var(--muted); white-space: nowrap; }
@@ -344,8 +382,49 @@
     .day-date { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .day-title { font-family: var(--font-serif); font-size: 27px; color: #fff; margin-bottom: 14px; }
     .day-body { font-size: 15px; line-height: 1.65; color: #e4e7ee; margin-bottom: 18px; white-space: pre-line; }
-    .day-songs { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
-    .day-songs iframe { width: 100%; height: 152px; border: none; border-radius: 12px; display: block; background: rgba(0, 0, 0, 0.2); }
+
+    /* Estilos para los reproductores de YouTube del día 28 */
+    .day-songs { display: flex; flex-direction: column; gap: 16px; margin-bottom: 18px; }
+    .yt-song-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .yt-song-card.featured {
+      border-color: rgba(231, 197, 137, 0.65);
+      box-shadow: 0 0 24px rgba(231, 197, 137, 0.16);
+    }
+    .yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .yt-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .yt-song-note {
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(231, 197, 137, 0.12), rgba(231, 197, 137, 0.04));
+      border-top: 1px solid rgba(231, 197, 137, 0.25);
+    }
+    .yt-song-note strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
     .day-activity { padding: 14px 16px; border-radius: 16px; background: rgba(231, 197, 137, 0.08); border: 1px dashed rgba(231, 197, 137, 0.35); font-size: 13.5px; color: var(--gold-bright); margin-bottom: 18px; }
     .note-box { margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .note-box label { display: block; font-size: 13px; color: var(--gold-bright); font-weight: 500; margin-bottom: 8px; }
@@ -367,9 +446,9 @@
       font-size: 14.5px;
       outline: none;
     }
-    .name-input:focus { border-color: rgba(231, 197, 137, 0.65); }
+    .name-input:focus { border-color: rgba(244, 182, 210, 0.7); }
     .name-category-row { display: flex; gap: 8px; }
-    .cat-btn {
+    .cat-btn, .filter-btn {
       flex: 1;
       height: 38px;
       border-radius: 999px;
@@ -381,7 +460,19 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .cat-btn.active {
+    .cat-btn.active[data-cat="Niño"] {
+      background: rgba(110, 182, 255, 0.2);
+      border-color: rgba(110, 182, 255, 0.78);
+      color: #a9d4ff;
+    }
+    .cat-btn.active[data-cat="Niña"] {
+      background: rgba(244, 160, 198, 0.2);
+      border-color: rgba(244, 160, 198, 0.78);
+      color: #ffc5df;
+    }
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .filter-btn { height: 34px; font-size: 12px; }
+    .filter-btn.active {
       background: rgba(231, 197, 137, 0.18);
       border-color: rgba(231, 197, 137, 0.72);
       color: var(--gold-bright);
@@ -394,8 +485,8 @@
       gap: 10px;
       padding: 13px 15px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
     .name-item-main { display: flex; flex-direction: column; gap: 3px; }
     .name-item-title { font-family: var(--font-serif); font-size: 19px; color: #fff; }
@@ -406,10 +497,10 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      background: rgba(231, 197, 137, 0.14);
-      color: var(--gold-bright);
       white-space: nowrap;
     }
+    .name-pill.nino { background: rgba(110, 182, 255, 0.18); color: #a9d4ff; }
+    .name-pill.nina { background: rgba(244, 160, 198, 0.18); color: #ffc5df; }
     .btn-del-name {
       width: 26px;
       height: 26px;
@@ -427,6 +518,7 @@
 <body>
 
   <div id="snow-layer" aria-hidden="true"></div>
+  <div id="baby-layer" aria-hidden="true"></div>
   <div id="app-toast" role="status" aria-live="polite"></div>
 
   <section id="view-login" class="view active">
@@ -625,13 +717,17 @@
           <div class="name-category-row">
             <button type="button" class="cat-btn active" data-cat="Niño">Niño</button>
             <button type="button" class="cat-btn" data-cat="Niña">Niña</button>
-            <button type="button" class="cat-btn" data-cat="Unisex">Unisex</button>
           </div>
           <button type="button" id="btn-add-nombre" class="btn-primary">Agregar nombre</button>
         </div>
 
         <div class="note-box">
           <label>Nombres que hemos guardado</label>
+          <div class="filter-row">
+            <button type="button" class="filter-btn active" data-filter="Todos">Todos</button>
+            <button type="button" class="filter-btn" data-filter="Miguel">De Miguel</button>
+            <button type="button" class="filter-btn" data-filter="Ashly">De Ashly</button>
+          </div>
           <div id="nombres-list" class="names-list">
             <div class="empty-names">Todavía no hay nombres. ¡Agrega el primero!</div>
           </div>
@@ -674,17 +770,21 @@
           date: "2026-12-28",
           label: "Día 5 · 28 Dic",
           title: "Canciones que me recuerdan a ti",
-          body: "Hoy quise dejarte estas canciones porque en cada una hay algo que me lleva directo a ti. Solo dales play para escucharlas aquí mismo.",
+          body: "Hoy quise dejarte estas canciones porque en cada una hay algo que me lleva directo a ti. Solo dales play para escucharlas completas desde el principio.",
           activity: "Dinámica: Cuéntame cuál fue tu favorita de esta lista o mándame una que te recuerde a mí.",
           songs: [
-            "6Qyc6fS4DsZjB2mRW9DsQs",
-            "7GyB9SbHoiWnU1RgdvL6Kr",
-            "7bywjHOc0wSjGGbj04XbVi",
-            "2AWY8422GKdGpGw6ejB1Ys",
-            "18m5dJOPB2geFwOymXNaWg",
-            "1LbGorB0xOfpiXQJFKB2Nd",
-            "1O18MtSAMUk7JfAVB8gGzs",
-            "6MbR83TqwZTJvZ3xuShoxU"
+            { yt: "NdYWuo9OFAw", start: 0 },
+            { yt: "18CSXiFXlRY", start: 0 },
+            { yt: "3RDdVdKZZdI", start: 0 },
+            { yt: "ozr3qQRzYl8", start: 0 },
+            { yt: "S5UEoLeza-o", start: 0 },
+            { yt: "Ke9FD21vFrQ", start: 0 },
+            {
+              yt: "KIK3azN4w34",
+              start: 0,
+              noteTitle: "Especialmente para ti ♥",
+              note: "Esta canción te la dedico completa, desde el inicio. Cada palabra de esta letra es exactamente lo que pasa en mi mente cada día."
+            }
           ]
         },
         { num: 6, day: 29, date: "2026-12-29", label: "Día 6 · 29 Dic", title: "Contando los días", body: "Ya casi se acaba el año y cada vez falta menos para que esta distancia sea solo un recuerdo bonito.", activity: "Dinámica: Dedícame una canción que te recuerde a mí." },
@@ -711,11 +811,14 @@
     const isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
     let state = loadState();
     let navidadArmed = false;
+    let nombresArmed = false;
     let globeInstance = null;
     let mapInstance = null;
     let currentDayIndex = null;
     let toastTimer = null;
     let selectedNameCat = "Niño";
+    let selectedAuthorFilter = "Todos";
+    let cachedNombres = [];
 
     function showToast(msg) {
       const el = document.getElementById("app-toast");
@@ -766,6 +869,33 @@
       const layer = document.getElementById("snow-layer");
       if (!layer) return;
       if (active) initSnow();
+      layer.style.display = active ? "block" : "none";
+      requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
+    }
+
+    function initBabyLayer() {
+      const layer = document.getElementById("baby-layer");
+      if (!layer || layer.children.length > 0) return;
+      const symbols = ["✦", "♡", "·", "★", "♡", "✦"];
+      const colors = ["#ffc5df", "#a9d4ff", "#f7dfa9"];
+      for (let i = 0; i < 34; i++) {
+        const el = document.createElement("div");
+        el.className = "baby-float";
+        el.textContent = symbols[i % symbols.length];
+        el.style.color = colors[i % colors.length];
+        el.style.fontSize = (Math.random() * 12 + 11).toFixed(0) + "px";
+        el.style.left = (Math.random() * 98).toFixed(2) + "vw";
+        el.style.setProperty("--sway", ((Math.random() * 50) - 25).toFixed(0) + "px");
+        el.style.animationDuration = (Math.random() * 7 + 8).toFixed(2) + "s";
+        el.style.animationDelay = (-Math.random() * 12).toFixed(2) + "s";
+        layer.appendChild(el);
+      }
+    }
+
+    function showBabyLayer(active) {
+      const layer = document.getElementById("baby-layer");
+      if (!layer) return;
+      if (active) initBabyLayer();
       layer.style.display = active ? "block" : "none";
       requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
     }
@@ -882,6 +1012,7 @@
         const card = document.createElement("div");
         card.className = "chapter-card" + (ch.locked ? " locked" : "");
         if (ch.id === "navidad" && navidadArmed) card.classList.add("navidad-armed");
+        if (ch.id === "nombres" && nombresArmed) card.classList.add("nombres-armed");
         card.innerHTML = `
           <div class="chapter-meta">
             <div class="chapter-tag">${ch.tag}</div>
@@ -893,6 +1024,9 @@
           if (ch.id === "navidad") {
             if (!navidadArmed) {
               navidadArmed = true;
+              nombresArmed = false;
+              document.body.classList.remove("nombres-theme");
+              showBabyLayer(false);
               document.body.classList.add("navidad-theme");
               showSnow(true);
               renderChapters();
@@ -900,7 +1034,17 @@
               openNavidad();
             }
           } else if (ch.id === "nombres") {
-            openNombres();
+            if (!nombresArmed) {
+              nombresArmed = true;
+              navidadArmed = false;
+              document.body.classList.remove("navidad-theme");
+              showSnow(false);
+              document.body.classList.add("nombres-theme");
+              showBabyLayer(true);
+              renderChapters();
+            } else {
+              openNombres();
+            }
           } else if (ch.id === "mas-momentos") {
             document.getElementById("home-msg-modal").classList.add("open");
           }
@@ -910,6 +1054,8 @@
     }
 
     function openNavidad() {
+      document.body.classList.remove("nombres-theme");
+      showBabyLayer(false);
       document.body.classList.add("navidad-theme");
       showSnow(true);
       renderTree();
@@ -919,8 +1065,69 @@
     function openNombres() {
       document.body.classList.remove("navidad-theme");
       showSnow(false);
+      document.body.classList.add("nombres-theme");
+      showBabyLayer(true);
       document.getElementById("nombres-autor-badge").textContent = isAdminMode ? "Escribiendo como Miguel" : "Escribiendo como Ashly";
+      renderNombresList();
       showView("view-nombres");
+    }
+
+    function renderNombresList() {
+      const listEl = document.getElementById("nombres-list");
+      if (!listEl) return;
+
+      const filtered = cachedNombres.filter(([, item]) => {
+        if (selectedAuthorFilter === "Todos") return true;
+        return (item.autor || "") === selectedAuthorFilter;
+      });
+
+      if (filtered.length === 0) {
+        const msg = selectedAuthorFilter === "Todos"
+          ? "Todavía no hay nombres. ¡Agrega el primero!"
+          : `Todavía no hay nombres agregados por ${selectedAuthorFilter}.`;
+        listEl.innerHTML = `<div class="empty-names">${msg}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach(([key, item]) => {
+        const row = document.createElement("div");
+        row.className = "name-item";
+
+        const main = document.createElement("div");
+        main.className = "name-item-main";
+        const title = document.createElement("div");
+        title.className = "name-item-title";
+        title.textContent = item.nombre || "";
+        const meta = document.createElement("div");
+        meta.className = "name-item-meta";
+        meta.textContent = `Por ${item.autor || "Alguien"} · ${item.fecha || ""}`;
+        main.appendChild(title);
+        main.appendChild(meta);
+
+        const right = document.createElement("div");
+        right.className = "name-item-right";
+        const pill = document.createElement("span");
+        const isNina = item.categoria === "Niña";
+        pill.className = "name-pill " + (isNina ? "nina" : "nino");
+        pill.textContent = isNina ? "Niña" : "Niño";
+        right.appendChild(pill);
+
+        if (isAdminMode) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del-name";
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => {
+            if (window.borrarNombreBebe) window.borrarNombreBebe(key);
+          });
+          right.appendChild(delBtn);
+        }
+
+        row.appendChild(main);
+        row.appendChild(right);
+        listEl.appendChild(row);
+      });
     }
 
     function isDayUnlocked(dayObj) {
@@ -1018,13 +1225,26 @@
         return;
       }
       container.style.display = "flex";
-      container.innerHTML = songs.map(id => `
-        <iframe
-          src="https://open.spotify.com/embed/track/${id}?utm_source=generator"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-      `).join("");
+      container.innerHTML = songs.map(song => {
+        const startParam = song.start ? `?start=${song.start}&rel=0` : "?rel=0";
+        const noteHtml = song.note
+          ? `<div class="yt-song-note"><strong>${song.noteTitle || "Nota"}</strong>${song.note}</div>`
+          : "";
+        return `
+          <div class="yt-song-card ${song.note ? "featured" : ""}">
+            <div class="yt-frame-wrap">
+              <iframe
+                src="https://www.youtube.com/embed/${song.yt}${startParam}"
+                title="Canción"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+            ${noteHtml}
+          </div>
+        `;
+      }).join("");
     }
 
     function openDay(index) {
@@ -1049,7 +1269,7 @@
       document.getElementById("txt-login-sub").textContent = CONFIG.loginSubtitle;
       document.getElementById("error-text").textContent = CONFIG.errorText;
 
-      initSnow(); initGlobe(); renderChapters();
+      initSnow(); initBabyLayer(); initGlobe(); renderChapters();
 
       const pwdInput = document.getElementById("login-password");
       const errEl = document.getElementById("error-text");
@@ -1074,6 +1294,9 @@
       });
 
       document.getElementById("btn-back-home-nombres").addEventListener("click", () => {
+        nombresArmed = false;
+        document.body.classList.remove("nombres-theme");
+        showBabyLayer(false);
         renderChapters();
         showView("view-home");
       });
@@ -1083,6 +1306,15 @@
           document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           selectedNameCat = btn.getAttribute("data-cat");
+        });
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedAuthorFilter = btn.getAttribute("data-filter");
+          renderNombresList();
         });
       });
 
@@ -1200,53 +1432,13 @@
 
     // Escucha en tiempo real la lista compartida de nombres
     onValue(nombresRef, (snap) => {
-      const listEl = document.getElementById("nombres-list");
-      if (!listEl) return;
       const data = snap.val();
       if (!data) {
-        listEl.innerHTML = `<div class="empty-names">Todavía no hay nombres. ¡Agrega el primero!</div>`;
-        return;
+        cachedNombres = [];
+      } else {
+        cachedNombres = Object.entries(data).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
       }
-
-      const items = Object.entries(data).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
-      listEl.innerHTML = "";
-      items.forEach(([key, item]) => {
-        const row = document.createElement("div");
-        row.className = "name-item";
-
-        const main = document.createElement("div");
-        main.className = "name-item-main";
-        const title = document.createElement("div");
-        title.className = "name-item-title";
-        title.textContent = item.nombre || "";
-        const meta = document.createElement("div");
-        meta.className = "name-item-meta";
-        meta.textContent = `Por ${item.autor || "Alguien"} · ${item.fecha || ""}`;
-        main.appendChild(title);
-        main.appendChild(meta);
-
-        const right = document.createElement("div");
-        right.className = "name-item-right";
-        const pill = document.createElement("span");
-        pill.className = "name-pill";
-        pill.textContent = item.categoria || "Unisex";
-        right.appendChild(pill);
-
-        if (isMiguel) {
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn-del-name";
-          delBtn.textContent = "×";
-          delBtn.addEventListener("click", () => {
-            remove(ref(db, `compartido/nombresHijos/${key}`));
-          });
-          right.appendChild(delBtn);
-        }
-
-        row.appendChild(main);
-        row.appendChild(right);
-        listEl.appendChild(row);
-      });
+      renderNombresList();
     });
 
     function agregarNombreBebe(nombre, categoria, autor) {
@@ -1257,6 +1449,10 @@
         fecha: new Date().toLocaleDateString("es-MX"),
         ts: Date.now()
       });
+    }
+
+    function borrarNombreBebe(key) {
+      remove(ref(db, `compartido/nombresHijos/${key}`));
     }
 
     function registrarVista(nombreVista) {
@@ -1277,6 +1473,7 @@
     window.registrarVistaAshly = registrarVista;
     window.enviarMensajeAshly = enviarMensaje;
     window.agregarNombreBebe = agregarNombreBebe;
+    window.borrarNombreBebe = borrarNombreBebe;
 
     if (isMiguel) {
       onValue(statusRef, (snap) => {
