@@ -344,6 +344,8 @@
     .day-date { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .day-title { font-family: var(--font-serif); font-size: 27px; color: #fff; margin-bottom: 14px; }
     .day-body { font-size: 15px; line-height: 1.65; color: #e4e7ee; margin-bottom: 18px; white-space: pre-line; }
+    .day-songs { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+    .day-songs iframe { width: 100%; height: 152px; border: none; border-radius: 12px; display: block; background: rgba(0, 0, 0, 0.2); }
     .day-activity { padding: 14px 16px; border-radius: 16px; background: rgba(231, 197, 137, 0.08); border: 1px dashed rgba(231, 197, 137, 0.35); font-size: 13.5px; color: var(--gold-bright); margin-bottom: 18px; }
     .note-box { margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .note-box label { display: block; font-size: 13px; color: var(--gold-bright); font-weight: 500; margin-bottom: 8px; }
@@ -522,6 +524,7 @@
         <div class="day-date" id="day-date-text"></div>
         <h2 class="day-title" id="day-title-text"></h2>
         <div class="day-body" id="day-body-text"></div>
+        <div id="day-songs-container" class="day-songs" style="display:none;"></div>
         <div class="day-activity" id="day-activity-text"></div>
 
         <div class="note-box">
@@ -559,7 +562,25 @@
         { num: 2, day: 25, date: "2026-12-25", label: "Día 2 · 25 Dic", title: "Feliz Navidad, Ashly", body: "Mi regalo favorito este año sigues siendo tú. Gracias por hacerme tan feliz incluso desde lejos.", activity: "Dinámica: Escríbeme 3 cosas que te hicieron sonreír hoy." },
         { num: 3, day: 26, date: "2026-12-26", label: "Día 3 · 26 Dic", title: "Lo que más amo de ti", body: "Me encanta tu risa, cómo me escuchas y cómo haces que hasta un día normal se vuelva especial.", activity: "Dinámica: ¿Cuál ha sido tu momento favorito juntos este año?" },
         { num: 4, day: 27, date: "2026-12-27", label: "Día 4 · 27 Dic", title: "Un abrazo pendiente", body: "Guarda este vale por un abrazo larguísimo sin prisa la próxima vez que te tenga enfrente.", activity: "Dinámica: Dime qué plan se te antoja cuando nos veamos." },
-        { num: 5, day: 28, date: "2026-12-28", label: "Día 5 · 28 Dic", title: "Día de sonrisas", body: "Hoy ni se te ocurra caer en bromas... bueno, solo en las mías porque me encanta hacerte reír.", activity: "Dinámica: Cuéntame una anécdota chistosa que te acuerdes de nosotros." },
+        {
+          num: 5,
+          day: 28,
+          date: "2026-12-28",
+          label: "Día 5 · 28 Dic",
+          title: "Canciones que me recuerdan a ti",
+          body: "Hoy quise dejarte estas canciones porque en cada una hay algo que me lleva directo a ti. Solo dales play para escucharlas aquí mismo.",
+          activity: "Dinámica: Cuéntame cuál fue tu favorita de esta lista o mándame una que te recuerde a mí.",
+          songs: [
+            "6Qyc6fS4DsZjB2mRW9DsQs",
+            "7GyB9SbHoiWnU1RgdvL6Kr",
+            "7bywjHOc0wSjGGbj04XbVi",
+            "2AWY8422GKdGpGw6ejB1Ys",
+            "18m5dJOPB2geFwOymXNaWg",
+            "1LbGorB0xOfpiXQJFKB2Nd",
+            "1O18MtSAMUk7JfAVB8gGzs",
+            "6MbR83TqwZTJvZ3xuShoxU"
+          ]
+        },
         { num: 6, day: 29, date: "2026-12-29", label: "Día 6 · 29 Dic", title: "Contando los días", body: "Ya casi se acaba el año y cada vez falta menos para que esta distancia sea solo un recuerdo bonito.", activity: "Dinámica: Dedícame una canción que te recuerde a mí." },
         { num: 7, day: 30, date: "2026-12-30", label: "Día 7 · 30 Dic", title: "Casi cerramos el año", body: "Si pudiera pedir un deseo antes de que termine el 2026, sería seguir compartiendo la vida contigo.", activity: "Dinámica: Dime un deseo que tengas para nosotros en 2027." },
         { num: 8, day: 31, date: "2026-12-31", label: "Día 8 · 31 Dic", title: "Fin de año contigo", body: "Gracias por este año tan bonito, Ashly. Despido el 2026 agradeciendo haberte encontrado.", activity: "Dinámica: Escríbeme un mensaje corto para empezar el año nuevo." },
@@ -872,6 +893,24 @@
       document.getElementById("tree-counter").textContent = `${state.openedDays.length} / 15 días abiertos`;
     }
 
+    function renderDaySongs(songs) {
+      const container = document.getElementById("day-songs-container");
+      if (!container) return;
+      if (!songs || !songs.length) {
+        container.innerHTML = "";
+        container.style.display = "none";
+        return;
+      }
+      container.style.display = "flex";
+      container.innerHTML = songs.map(id => `
+        <iframe
+          src="https://open.spotify.com/embed/track/${id}?utm_source=generator"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      `).join("");
+    }
+
     function openDay(index) {
       currentDayIndex = index;
       const dayObj = CONFIG.days[index];
@@ -881,6 +920,7 @@
       document.getElementById("day-date-text").textContent = dayObj.date;
       document.getElementById("day-title-text").textContent = dayObj.title;
       document.getElementById("day-body-text").textContent = dayObj.body;
+      renderDaySongs(dayObj.songs);
       document.getElementById("day-activity-text").textContent = dayObj.activity || "";
       document.getElementById("ashly-note").value = state.notes[dayObj.num] || "";
       document.getElementById("save-status").textContent = "";
@@ -1007,6 +1047,7 @@
         document.getElementById("day-date-text").textContent = d.date;
         document.getElementById("day-title-text").textContent = d.title;
         document.getElementById("day-body-text").textContent = d.body;
+        renderDaySongs(d.songs);
         document.getElementById("day-activity-text").textContent = d.activity || "";
       }
     });
