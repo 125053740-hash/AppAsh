@@ -47,7 +47,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      transition: background 0.6s ease;
+      transition: background 0.8s ease;
     }
 
     body.navidad-theme {
@@ -55,7 +55,15 @@
     }
 
     body.nombres-theme {
-      background: radial-gradient(circle at 50% 0%, #2d1f44 0%, #141930 52%, #080b16 100%);
+      background: #090c18;
+    }
+
+    body.nombres-theme.aura-nino {
+      background: radial-gradient(circle at 25% 20%, #112447 0%, #090c18 65%);
+    }
+
+    body.nombres-theme.aura-nina {
+      background: radial-gradient(circle at 75% 20%, #3a1932 0%, #090c18 65%);
     }
 
     .view {
@@ -106,7 +114,79 @@
       100% { transform: translate3d(var(--sway, 35px), 108vh, 0); opacity: 0; }
     }
 
-    /* Capa animada para el capítulo de Nombres (estrellitas y corazones suaves) */
+    /* === OPCIÓN 3: Doble aura azul pastel + rosa palo que reaccionan === */
+    #aura-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    .aura-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      -webkit-filter: blur(88px);
+      transition: opacity 0.9s ease, transform 1.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .aura-orb-blue {
+      width: 78vw;
+      height: 78vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: -14%;
+      left: -24%;
+      background: radial-gradient(circle, rgba(110, 182, 255, 0.65) 0%, rgba(74, 144, 226, 0.25) 48%, transparent 72%);
+      opacity: 0.6;
+      animation: auraBreathBlue 9s ease-in-out infinite alternate;
+    }
+
+    .aura-orb-pink {
+      width: 78vw;
+      height: 78vw;
+      max-width: 540px;
+      max-height: 540px;
+      bottom: -10%;
+      right: -24%;
+      background: radial-gradient(circle, rgba(244, 160, 198, 0.62) 0%, rgba(214, 120, 168, 0.22) 48%, transparent 72%);
+      opacity: 0.55;
+      animation: auraBreathPink 10.5s ease-in-out infinite alternate;
+    }
+
+    body.nombres-theme.aura-nino .aura-orb-blue {
+      opacity: 0.88;
+      transform: scale(1.16) translate(6%, 8%);
+    }
+    body.nombres-theme.aura-nino .aura-orb-pink {
+      opacity: 0.26;
+      transform: scale(0.92);
+    }
+
+    body.nombres-theme.aura-nina .aura-orb-pink {
+      opacity: 0.88;
+      transform: scale(1.16) translate(-6%, -8%);
+    }
+    body.nombres-theme.aura-nina .aura-orb-blue {
+      opacity: 0.26;
+      transform: scale(0.92);
+    }
+
+    @keyframes auraBreathBlue {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(18px, 24px, 0) scale(1.1); }
+    }
+
+    @keyframes auraBreathPink {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-18px, -24px, 0) scale(1.1); }
+    }
+
     #baby-layer {
       position: fixed;
       inset: 0;
@@ -121,17 +201,17 @@
     .baby-float {
       position: absolute;
       bottom: -24px;
-      font-size: 16px;
+      font-size: 14px;
       opacity: 0;
-      filter: drop-shadow(0 0 8px rgba(247, 223, 169, 0.45));
+      filter: drop-shadow(0 0 6px rgba(247, 223, 169, 0.35));
       animation: floatUp linear infinite;
     }
 
     @keyframes floatUp {
       0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
-      15% { opacity: 0.78; }
-      85% { opacity: 0.65; }
-      100% { transform: translate3d(var(--sway, 25px), -110vh, 0) scale(1.1); opacity: 0; }
+      15% { opacity: 0.62; }
+      85% { opacity: 0.5; }
+      100% { transform: translate3d(var(--sway, 25px), -110vh, 0) scale(1.05); opacity: 0; }
     }
 
     #app-toast {
@@ -327,9 +407,9 @@
     }
     .chapter-card.navidad-armed .chapter-badge { background: rgba(231, 197, 137, 0.22); color: var(--gold-bright); }
     .chapter-card.nombres-armed {
-      border-color: rgba(244, 182, 210, 0.78);
-      background: linear-gradient(135deg, rgba(64, 39, 92, 0.94), rgba(29, 34, 68, 0.94));
-      box-shadow: 0 0 28px rgba(244, 182, 210, 0.24);
+      border-color: rgba(244, 182, 210, 0.72);
+      background: linear-gradient(135deg, rgba(30, 56, 98, 0.9), rgba(82, 38, 72, 0.9));
+      box-shadow: 0 0 28px rgba(244, 182, 210, 0.22), 0 0 20px rgba(110, 182, 255, 0.18);
     }
     .chapter-card.nombres-armed .chapter-badge { background: rgba(244, 182, 210, 0.22); color: #ffd9ea; }
     .chapter-tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 4px; }
@@ -378,7 +458,7 @@
     .tree-counter { text-align: center; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--gold-bright); }
     .log-item { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 12.5px; }
 
-    .day-card { padding: 24px 22px; border-radius: 24px; background: rgba(12, 18, 32, 0.9); border: 1px solid rgba(231, 197, 137, 0.22); }
+    .day-card { padding: 24px 22px; border-radius: 24px; background: rgba(12, 18, 32, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(231, 197, 137, 0.22); }
     .day-date { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .day-title { font-family: var(--font-serif); font-size: 27px; color: #fff; margin-bottom: 14px; }
     .day-body { font-size: 15px; line-height: 1.65; color: #e4e7ee; margin-bottom: 18px; white-space: pre-line; }
@@ -440,7 +520,7 @@
       padding: 0 14px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(6, 10, 18, 0.9);
+      background: rgba(6, 10, 18, 0.85);
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14.5px;
@@ -453,7 +533,7 @@
       height: 38px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--muted);
       font-size: 12.5px;
       font-weight: 600;
@@ -461,14 +541,16 @@
       transition: all 0.2s ease;
     }
     .cat-btn.active[data-cat="Niño"] {
-      background: rgba(110, 182, 255, 0.2);
-      border-color: rgba(110, 182, 255, 0.78);
-      color: #a9d4ff;
+      background: rgba(110, 182, 255, 0.24);
+      border-color: rgba(110, 182, 255, 0.85);
+      color: #c2e0ff;
+      box-shadow: 0 0 16px rgba(110, 182, 255, 0.28);
     }
     .cat-btn.active[data-cat="Niña"] {
-      background: rgba(244, 160, 198, 0.2);
-      border-color: rgba(244, 160, 198, 0.78);
-      color: #ffc5df;
+      background: rgba(244, 160, 198, 0.24);
+      border-color: rgba(244, 160, 198, 0.85);
+      color: #ffd1e6;
+      box-shadow: 0 0 16px rgba(244, 160, 198, 0.28);
     }
     .filter-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .filter-btn { height: 34px; font-size: 12px; }
@@ -518,6 +600,10 @@
 <body>
 
   <div id="snow-layer" aria-hidden="true"></div>
+  <div id="aura-layer" aria-hidden="true">
+    <div class="aura-orb aura-orb-blue"></div>
+    <div class="aura-orb aura-orb-pink"></div>
+  </div>
   <div id="baby-layer" aria-hidden="true"></div>
   <div id="app-toast" role="status" aria-live="polite"></div>
 
@@ -876,20 +962,34 @@
     function initBabyLayer() {
       const layer = document.getElementById("baby-layer");
       if (!layer || layer.children.length > 0) return;
-      const symbols = ["✦", "♡", "·", "★", "♡", "✦"];
-      const colors = ["#ffc5df", "#a9d4ff", "#f7dfa9"];
-      for (let i = 0; i < 34; i++) {
+      const symbols = ["✦", "·", "♡", "✦", "·"];
+      const colors = ["#a9d4ff", "#ffc5df", "#f7dfa9"];
+      for (let i = 0; i < 20; i++) {
         const el = document.createElement("div");
         el.className = "baby-float";
         el.textContent = symbols[i % symbols.length];
         el.style.color = colors[i % colors.length];
-        el.style.fontSize = (Math.random() * 12 + 11).toFixed(0) + "px";
+        el.style.fontSize = (Math.random() * 9 + 10).toFixed(0) + "px";
         el.style.left = (Math.random() * 98).toFixed(2) + "vw";
-        el.style.setProperty("--sway", ((Math.random() * 50) - 25).toFixed(0) + "px");
-        el.style.animationDuration = (Math.random() * 7 + 8).toFixed(2) + "s";
-        el.style.animationDelay = (-Math.random() * 12).toFixed(2) + "s";
+        el.style.setProperty("--sway", ((Math.random() * 44) - 22).toFixed(0) + "px");
+        el.style.animationDuration = (Math.random() * 8 + 10).toFixed(2) + "s";
+        el.style.animationDelay = (-Math.random() * 14).toFixed(2) + "s";
         layer.appendChild(el);
       }
+    }
+
+    function showAura(active) {
+      const aura = document.getElementById("aura-layer");
+      if (!aura) return;
+      aura.style.display = active ? "block" : "none";
+      requestAnimationFrame(() => { aura.style.opacity = active ? "1" : "0"; });
+    }
+
+    function updateAuraMood(cat) {
+      if (!document.body.classList.contains("nombres-theme")) return;
+      document.body.classList.remove("aura-nino", "aura-nina");
+      if (cat === "Niño") document.body.classList.add("aura-nino");
+      else if (cat === "Niña") document.body.classList.add("aura-nina");
     }
 
     function showBabyLayer(active) {
@@ -898,6 +998,10 @@
       if (active) initBabyLayer();
       layer.style.display = active ? "block" : "none";
       requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
+      showAura(active);
+      if (!active) {
+        document.body.classList.remove("aura-nino", "aura-nina");
+      }
     }
 
     function initGlobe() {
@@ -1067,6 +1171,7 @@
       showSnow(false);
       document.body.classList.add("nombres-theme");
       showBabyLayer(true);
+      updateAuraMood(selectedNameCat);
       document.getElementById("nombres-autor-badge").textContent = isAdminMode ? "Escribiendo como Miguel" : "Escribiendo como Ashly";
       renderNombresList();
       showView("view-nombres");
@@ -1295,7 +1400,7 @@
 
       document.getElementById("btn-back-home-nombres").addEventListener("click", () => {
         nombresArmed = false;
-        document.body.classList.remove("nombres-theme");
+        document.body.classList.remove("nombres-theme", "aura-nino", "aura-nina");
         showBabyLayer(false);
         renderChapters();
         showView("view-home");
@@ -1306,6 +1411,7 @@
           document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           selectedNameCat = btn.getAttribute("data-cat");
+          updateAuraMood(selectedNameCat);
         });
       });
 
