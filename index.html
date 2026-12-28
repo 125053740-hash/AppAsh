@@ -47,15 +47,40 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      transition: background 0.8s ease;
+      transition: background 0.6s ease;
     }
 
     body.navidad-theme {
       background: radial-gradient(circle at 50% 0%, #162a4a 0%, #091326 55%, #050a14 100%);
     }
 
+    /* === FONDO TOY STORY (Cuarto de Andy - Estático, sin animación) === */
     body.nombres-theme {
-      background: radial-gradient(circle at 50% 100%, #1f1728 0%, #0d1124 48%, #060812 100%);
+      background-color: #3da0e3;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Crect width='220' height='220' fill='%233da0e3'/%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M32 62h54a16 16 0 0 0 2-32 22 22 0 0 0-41-6 15 15 0 0 0-15 38z'/%3E%3Cpath d='M138 172h58a16 16 0 0 0 2-32 23 23 0 0 0-43-6 15 15 0 0 0-17 38z'/%3E%3Cpath d='M-18 172h42a12 12 0 0 0 1-24 17 17 0 0 0-31-4 12 12 0 0 0-12 28z'/%3E%3Cpath d='M202 172h42a12 12 0 0 0 1-24 17 17 0 0 0-31-4 12 12 0 0 0-12 28z'/%3E%3Cpath d='M134 62h38a11 11 0 0 0 1-22 15 15 0 0 0-28-4 11 11 0 0 0-11 26z' opacity='0.96'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      transition: none;
+    }
+
+    #view-nombres .day-card {
+      background: rgba(12, 26, 52, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    #view-nombres .top-bar .icon-btn {
+      background: rgba(12, 26, 52, 0.82);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #fff;
+    }
+
+    #view-nombres #nombres-autor-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(12, 26, 52, 0.78);
+      color: #fff;
+      font-weight: 500;
     }
 
     .view {
@@ -104,63 +129,6 @@
       10% { opacity: 1; }
       90% { opacity: 0.9; }
       100% { transform: translate3d(var(--sway, 35px), 108vh, 0); opacity: 0; }
-    }
-
-    /* === FAROLITOS FLOTANTES (Estilo Enredados) === */
-    #lantern-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      overflow: hidden;
-      display: none;
-      opacity: 0;
-      transition: opacity 0.7s ease;
-    }
-
-    .lantern {
-      position: absolute;
-      bottom: -48px;
-      border-radius: 6px 6px 4px 4px;
-      background: radial-gradient(circle at 50% 62%, #fff6cc 0%, #ffbe5c 45%, #c96f24 92%);
-      box-shadow:
-        0 0 14px 4px rgba(255, 194, 92, 0.55),
-        0 0 32px 10px rgba(255, 152, 56, 0.25),
-        inset 0 -6px 10px rgba(255, 244, 196, 0.65);
-      animation: lanternRise linear infinite;
-      will-change: transform, opacity;
-    }
-
-    .lantern::before {
-      content: "";
-      position: absolute;
-      top: -2px;
-      left: 18%;
-      right: 18%;
-      height: 3px;
-      border-radius: 2px;
-      background: rgba(90, 48, 18, 0.75);
-    }
-
-    .lantern::after {
-      content: "";
-      position: absolute;
-      bottom: 2px;
-      left: 50%;
-      width: 45%;
-      height: 4px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: rgba(255, 250, 220, 0.9);
-      filter: blur(1px);
-    }
-
-    @keyframes lanternRise {
-      0% { transform: translate3d(0, 0, 0) rotate(-3deg); opacity: 0; }
-      12% { opacity: 0.92; }
-      50% { transform: translate3d(var(--sway, 28px), -55vh, 0) rotate(3deg); opacity: 0.88; }
-      88% { opacity: 0.78; }
-      100% { transform: translate3d(calc(var(--sway, 28px) * -0.6), -114vh, 0) rotate(-2deg); opacity: 0; }
     }
 
     #app-toast {
@@ -360,11 +328,11 @@
     }
     .chapter-card.navidad-armed .chapter-badge { background: rgba(231, 197, 137, 0.22); color: var(--gold-bright); }
     .chapter-card.nombres-armed {
-      border-color: rgba(255, 194, 92, 0.78);
-      background: linear-gradient(135deg, rgba(64, 42, 26, 0.92), rgba(24, 18, 36, 0.94));
-      box-shadow: 0 0 28px rgba(255, 186, 78, 0.28);
+      border-color: rgba(255, 255, 255, 0.78);
+      background: linear-gradient(135deg, rgba(24, 96, 168, 0.94), rgba(16, 62, 118, 0.96));
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
     }
-    .chapter-card.nombres-armed .chapter-badge { background: rgba(255, 194, 92, 0.22); color: #ffe5a3; }
+    .chapter-card.nombres-armed .chapter-badge { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
     .chapter-card.add-chapter-card {
       border-style: dashed;
       border-color: rgba(231, 197, 137, 0.42);
@@ -475,6 +443,38 @@
     .twinkle { animation: twinkleAnim 2.4s ease-in-out infinite alternate; }
     @keyframes twinkleAnim { 0% { opacity: 0.55; } 100% { opacity: 1; } }
 
+    /* Estilos para notas compartidas en cada día del arbolito */
+    .shared-notes-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .shared-note-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .shared-note-item.from-miguel {
+      border-color: rgba(231, 197, 137, 0.35);
+      background: rgba(231, 197, 137, 0.08);
+    }
+    .shared-note-item.from-ashly {
+      border-color: rgba(244, 160, 198, 0.35);
+      background: rgba(244, 160, 198, 0.08);
+    }
+    .shared-note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .shared-note-author {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .shared-note-item.from-ashly .shared-note-author { color: #ffd1e6; }
+    .shared-note-date { font-size: 10.5px; color: var(--muted); }
+    .shared-note-text { font-size: 14px; line-height: 1.5; color: #f0f2f7; white-space: pre-line; }
+
     /* Estilos para la sección compartida de nombres */
     .name-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     .name-input {
@@ -489,7 +489,7 @@
       font-size: 14.5px;
       outline: none;
     }
-    .name-input:focus { border-color: rgba(255, 194, 92, 0.7); }
+    .name-input:focus { border-color: rgba(255, 214, 102, 0.8); }
     .name-category-row { display: flex; gap: 8px; }
     .cat-btn, .filter-btn, .tab-btn {
       flex: 1;
@@ -658,7 +658,6 @@
 <body>
 
   <div id="snow-layer" aria-hidden="true"></div>
-  <div id="lantern-layer" aria-hidden="true"></div>
   <div id="app-toast" role="status" aria-live="polite"></div>
 
   <section id="view-login" class="view active">
@@ -714,7 +713,7 @@
     </button>
   </section>
 
-  <!-- Modal sugerencia rápida (botón flotante) -->
+  <!-- Modal sugerencia rápida / comentarios (PRIVADO: solo lo ves tú) -->
   <div id="home-msg-modal" class="msg-modal-backdrop" role="dialog" aria-modal="true">
     <div class="msg-modal-card">
       <div class="msg-modal-title">¿Qué quieres que agregue?</div>
@@ -848,21 +847,24 @@
         <div class="day-activity" id="day-activity-text"></div>
 
         <div class="note-box">
-          <label for="ashly-note">Por si quieres decirme algo</label>
+          <label for="ashly-note">Nuestro espacio para escribirnos hoy</label>
           <textarea id="ashly-note" placeholder="Escribe aquí lo que quieras..."></textarea>
           <button type="button" id="btn-save-note" class="btn-primary">Enviar mensaje</button>
           <div id="save-status" class="save-status"></div>
+
+          <!-- Notas compartidas del día (visible para ambos en tiempo real) -->
+          <div id="day-shared-notes" class="shared-notes-list"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Vista compartida: Ideas de nombres para nuestros hijos (Farolitos flotantes) -->
+  <!-- Vista compartida: Ideas de nombres para nuestros hijos (Fondo Toy Story estático) -->
   <section id="view-nombres" class="view">
     <div class="page-shell">
       <div class="top-bar">
         <button type="button" class="icon-btn" id="btn-back-home-nombres">← Inicio</button>
-        <span style="font-size:12px; color:var(--muted);" id="nombres-autor-badge"></span>
+        <span style="font-size:12px;" id="nombres-autor-badge"></span>
       </div>
 
       <div class="day-card">
@@ -1129,32 +1131,6 @@
       requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
     }
 
-    function initLanterns() {
-      const layer = document.getElementById("lantern-layer");
-      if (!layer || layer.children.length > 0) return;
-      for (let i = 0; i < 20; i++) {
-        const el = document.createElement("div");
-        el.className = "lantern";
-        const w = (Math.random() * 12 + 12).toFixed(0);
-        const h = (w * 1.28).toFixed(0);
-        el.style.width = w + "px";
-        el.style.height = h + "px";
-        el.style.left = (Math.random() * 94 + 2).toFixed(2) + "vw";
-        el.style.setProperty("--sway", ((Math.random() * 52) - 26).toFixed(0) + "px");
-        el.style.animationDuration = (Math.random() * 9 + 11).toFixed(2) + "s";
-        el.style.animationDelay = (-Math.random() * 18).toFixed(2) + "s";
-        layer.appendChild(el);
-      }
-    }
-
-    function showLanterns(active) {
-      const layer = document.getElementById("lantern-layer");
-      if (!layer) return;
-      if (active) initLanterns();
-      layer.style.display = active ? "block" : "none";
-      requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
-    }
-
     function initGlobe() {
       const container = document.getElementById("globe-container");
       const fallback = document.getElementById("globe-fallback-svg");
@@ -1283,7 +1259,6 @@
               navidadArmed = true;
               nombresArmed = false;
               document.body.classList.remove("nombres-theme");
-              showLanterns(false);
               document.body.classList.add("navidad-theme");
               showSnow(true);
               renderChapters();
@@ -1297,7 +1272,6 @@
               document.body.classList.remove("navidad-theme");
               showSnow(false);
               document.body.classList.add("nombres-theme");
-              showLanterns(true);
               renderChapters();
             } else {
               openNombres();
@@ -1343,7 +1317,6 @@
 
     function openNavidad() {
       document.body.classList.remove("nombres-theme");
-      showLanterns(false);
       document.body.classList.add("navidad-theme");
       showSnow(true);
       renderTree();
@@ -1354,7 +1327,6 @@
       document.body.classList.remove("navidad-theme");
       showSnow(false);
       document.body.classList.add("nombres-theme");
-      showLanterns(true);
       document.getElementById("nombres-autor-badge").textContent = isAdminMode ? "Escribiendo como Miguel" : "Escribiendo como Ashly";
       renderNombresList();
       showView("view-nombres");
@@ -1364,7 +1336,6 @@
       currentCustomChapterId = chapId;
       document.body.classList.remove("navidad-theme", "nombres-theme");
       showSnow(false);
-      showLanterns(false);
       document.getElementById("custom-chap-date").textContent = `${chapData.fecha || "Capítulo especial"} · Creado por ${chapData.autor || "Alguien"}`;
       document.getElementById("custom-chap-title").textContent = chapData.titulo || "Capítulo";
       document.getElementById("btn-del-custom-chapter").style.display = isAdminMode ? "inline-block" : "none";
@@ -1459,6 +1430,40 @@
         card.appendChild(meta);
 
         listEl.appendChild(card);
+      });
+    }
+
+    function renderDaySharedNotes(items) {
+      const listEl = document.getElementById("day-shared-notes");
+      if (!listEl) return;
+      if (!items || items.length === 0) {
+        listEl.innerHTML = "";
+        return;
+      }
+      listEl.innerHTML = "";
+      items.forEach(([, n]) => {
+        const isMiguelNote = (n.autor || "") === "Miguel";
+        const item = document.createElement("div");
+        item.className = "shared-note-item " + (isMiguelNote ? "from-miguel" : "from-ashly");
+
+        const head = document.createElement("div");
+        head.className = "shared-note-head";
+        const author = document.createElement("span");
+        author.className = "shared-note-author";
+        author.textContent = n.autor || "Alguien";
+        const date = document.createElement("span");
+        date.className = "shared-note-date";
+        date.textContent = n.fecha || "";
+        head.appendChild(author);
+        head.appendChild(date);
+
+        const body = document.createElement("div");
+        body.className = "shared-note-text";
+        body.textContent = n.texto || "";
+
+        item.appendChild(head);
+        item.appendChild(body);
+        listEl.appendChild(item);
       });
     }
 
@@ -1648,8 +1653,9 @@
       document.getElementById("day-body-text").textContent = dayObj.body;
       renderDaySongs(dayObj.songs);
       document.getElementById("day-activity-text").textContent = dayObj.activity || "";
-      document.getElementById("ashly-note").value = state.notes[dayObj.num] || "";
+      document.getElementById("ashly-note").value = "";
       document.getElementById("save-status").textContent = "";
+      if (window.escucharNotasDia) window.escucharNotasDia(dayObj.num);
       showView("view-day");
     }
 
@@ -1678,7 +1684,7 @@
       document.getElementById("txt-login-sub").textContent = CONFIG.loginSubtitle;
       document.getElementById("error-text").textContent = CONFIG.errorText;
 
-      initSnow(); initLanterns(); initGlobe(); renderChapters();
+      initSnow(); initGlobe(); renderChapters();
 
       const pwdInput = document.getElementById("login-password");
       const errEl = document.getElementById("error-text");
@@ -1705,7 +1711,6 @@
       document.getElementById("btn-back-home-nombres").addEventListener("click", () => {
         nombresArmed = false;
         document.body.classList.remove("nombres-theme");
-        showLanterns(false);
         renderChapters();
         showView("view-home");
       });
@@ -1867,7 +1872,7 @@
       document.getElementById("btn-add-nombre").addEventListener("click", handleAddNombre);
       nombreInput.addEventListener("keydown", e => { if (e.key === "Enter") handleAddNombre(); });
 
-      // Modal sugerencia flotante
+      // Modal sugerencia flotante / comentarios (PRIVADO)
       const homeModal = document.getElementById("home-msg-modal");
       document.getElementById("btn-home-msg").addEventListener("click", () => { document.getElementById("home-msg-status").textContent = ""; homeModal.classList.add("open"); });
       document.getElementById("btn-home-msg-cancel").addEventListener("click", () => homeModal.classList.remove("open"));
@@ -1892,15 +1897,19 @@
       document.getElementById("btn-save-note").addEventListener("click", () => {
         if (currentDayIndex === null) return;
         const dayObj = CONFIG.days[currentDayIndex];
-        const noteText = document.getElementById("ashly-note").value.trim();
+        const noteEl = document.getElementById("ashly-note");
+        const noteText = noteEl.value.trim();
         if (!noteText) {
           showToast("Escribe un mensajito antes de enviar ✨");
           return;
         }
-        state.notes[dayObj.num] = noteText; saveState();
-        if (window.enviarMensajeAshly) window.enviarMensajeAshly(`nota_dia_${dayObj.num}`, noteText);
-        document.getElementById("save-status").textContent = "Enviado con amor ♥";
-        showToast("Tu mensaje fue enviado ✨");
+        const autor = isAdminMode ? "Miguel" : "Ashly";
+        if (window.guardarNotaDiaCompartida) {
+          window.guardarNotaDiaCompartida(dayObj.num, noteText, autor);
+        }
+        noteEl.value = "";
+        document.getElementById("save-status").textContent = "Guardado para ambos ♥";
+        showToast("Tu mensaje ya se ve para los dos ✨");
       });
     });
   </script>
@@ -1937,6 +1946,7 @@
     const nombresRef = ref(db, "compartido/nombresHijos");
     const capitulosRef = ref(db, "compartido/capitulos");
     let unsubRecuerdos = null;
+    let unsubNotasDia = null;
 
     // Lee en tiempo real lo que edites desde admin.html
     onValue(diasRef, (snap) => {
@@ -1979,6 +1989,29 @@
       cachedCustomChapters = data ? Object.entries(data).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0)) : [];
       renderChapters();
     });
+
+    function escucharNotasDia(dayNum) {
+      if (typeof unsubNotasDia === "function") {
+        unsubNotasDia();
+        unsubNotasDia = null;
+      }
+      const nRef = ref(db, `compartido/notasDias/${dayNum}`);
+      unsubNotasDia = onValue(nRef, (snap) => {
+        const data = snap.val();
+        const items = data ? Object.entries(data).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0)) : [];
+        renderDaySharedNotes(items);
+      });
+    }
+
+    function guardarNotaDiaCompartida(dayNum, texto, autor) {
+      const nRef = ref(db, `compartido/notasDias/${dayNum}`);
+      push(nRef, {
+        texto,
+        autor,
+        fecha: new Date().toLocaleString("es-MX"),
+        ts: Date.now()
+      });
+    }
 
     function crearCapituloCustom(titulo, fecha, autor) {
       push(capitulosRef, {
@@ -2051,6 +2084,7 @@
       push(historyRef, { vista: nombreVista, fecha: new Date().toLocaleString("es-MX") });
     }
 
+    // Sección de comentarios/sugerencias (PRIVADO: solo para ti)
     function enviarMensaje(origen, texto) {
       push(messagesRef, { origen, texto, fecha: new Date().toLocaleString("es-MX") });
     }
@@ -2069,6 +2103,8 @@
     window.escucharRecuerdosCapitulo = escucharRecuerdosCapitulo;
     window.guardarRecuerdoCapitulo = guardarRecuerdoCapitulo;
     window.borrarRecuerdoCapitulo = borrarRecuerdoCapitulo;
+    window.escucharNotasDia = escucharNotasDia;
+    window.guardarNotaDiaCompartida = guardarNotaDiaCompartida;
 
     if (isMiguel) {
       onValue(statusRef, (snap) => {
