@@ -55,15 +55,7 @@
     }
 
     body.nombres-theme {
-      background: #090c18;
-    }
-
-    body.nombres-theme.aura-nino {
-      background: radial-gradient(circle at 25% 20%, #112447 0%, #090c18 65%);
-    }
-
-    body.nombres-theme.aura-nina {
-      background: radial-gradient(circle at 75% 20%, #3a1932 0%, #090c18 65%);
+      background: radial-gradient(circle at 50% 100%, #1f1728 0%, #0d1124 48%, #060812 100%);
     }
 
     .view {
@@ -114,80 +106,8 @@
       100% { transform: translate3d(var(--sway, 35px), 108vh, 0); opacity: 0; }
     }
 
-    /* === OPCIÓN 3: Doble aura azul pastel + rosa palo que reaccionan === */
-    #aura-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      overflow: hidden;
-      display: none;
-      opacity: 0;
-      transition: opacity 0.7s ease;
-    }
-
-    .aura-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(88px);
-      -webkit-filter: blur(88px);
-      transition: opacity 0.9s ease, transform 1.2s ease;
-      will-change: transform, opacity;
-    }
-
-    .aura-orb-blue {
-      width: 78vw;
-      height: 78vw;
-      max-width: 540px;
-      max-height: 540px;
-      top: -14%;
-      left: -24%;
-      background: radial-gradient(circle, rgba(110, 182, 255, 0.65) 0%, rgba(74, 144, 226, 0.25) 48%, transparent 72%);
-      opacity: 0.6;
-      animation: auraBreathBlue 9s ease-in-out infinite alternate;
-    }
-
-    .aura-orb-pink {
-      width: 78vw;
-      height: 78vw;
-      max-width: 540px;
-      max-height: 540px;
-      bottom: -10%;
-      right: -24%;
-      background: radial-gradient(circle, rgba(244, 160, 198, 0.62) 0%, rgba(214, 120, 168, 0.22) 48%, transparent 72%);
-      opacity: 0.55;
-      animation: auraBreathPink 10.5s ease-in-out infinite alternate;
-    }
-
-    body.nombres-theme.aura-nino .aura-orb-blue {
-      opacity: 0.88;
-      transform: scale(1.16) translate(6%, 8%);
-    }
-    body.nombres-theme.aura-nino .aura-orb-pink {
-      opacity: 0.26;
-      transform: scale(0.92);
-    }
-
-    body.nombres-theme.aura-nina .aura-orb-pink {
-      opacity: 0.88;
-      transform: scale(1.16) translate(-6%, -8%);
-    }
-    body.nombres-theme.aura-nina .aura-orb-blue {
-      opacity: 0.26;
-      transform: scale(0.92);
-    }
-
-    @keyframes auraBreathBlue {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(18px, 24px, 0) scale(1.1); }
-    }
-
-    @keyframes auraBreathPink {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-18px, -24px, 0) scale(1.1); }
-    }
-
-    #baby-layer {
+    /* === FAROLITOS FLOTANTES (Estilo Enredados) === */
+    #lantern-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -195,23 +115,52 @@
       overflow: hidden;
       display: none;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.7s ease;
     }
 
-    .baby-float {
+    .lantern {
       position: absolute;
-      bottom: -24px;
-      font-size: 14px;
-      opacity: 0;
-      filter: drop-shadow(0 0 6px rgba(247, 223, 169, 0.35));
-      animation: floatUp linear infinite;
+      bottom: -48px;
+      border-radius: 6px 6px 4px 4px;
+      background: radial-gradient(circle at 50% 62%, #fff6cc 0%, #ffbe5c 45%, #c96f24 92%);
+      box-shadow:
+        0 0 14px 4px rgba(255, 194, 92, 0.55),
+        0 0 32px 10px rgba(255, 152, 56, 0.25),
+        inset 0 -6px 10px rgba(255, 244, 196, 0.65);
+      animation: lanternRise linear infinite;
+      will-change: transform, opacity;
     }
 
-    @keyframes floatUp {
-      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
-      15% { opacity: 0.62; }
-      85% { opacity: 0.5; }
-      100% { transform: translate3d(var(--sway, 25px), -110vh, 0) scale(1.05); opacity: 0; }
+    .lantern::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 18%;
+      right: 18%;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(90, 48, 18, 0.75);
+    }
+
+    .lantern::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      width: 45%;
+      height: 4px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: rgba(255, 250, 220, 0.9);
+      filter: blur(1px);
+    }
+
+    @keyframes lanternRise {
+      0% { transform: translate3d(0, 0, 0) rotate(-3deg); opacity: 0; }
+      12% { opacity: 0.92; }
+      50% { transform: translate3d(var(--sway, 28px), -55vh, 0) rotate(3deg); opacity: 0.88; }
+      88% { opacity: 0.78; }
+      100% { transform: translate3d(calc(var(--sway, 28px) * -0.6), -114vh, 0) rotate(-2deg); opacity: 0; }
     }
 
     #app-toast {
@@ -319,6 +268,10 @@
       font-size: 15px;
       cursor: pointer;
     }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     #map-zoom-layer { position: fixed; inset: 0; z-index: 15; background: #07090e; opacity: 0; pointer-events: none; transition: opacity 0.9s ease; }
     #map-zoom-layer.active { opacity: 1; pointer-events: auto; }
@@ -407,11 +360,20 @@
     }
     .chapter-card.navidad-armed .chapter-badge { background: rgba(231, 197, 137, 0.22); color: var(--gold-bright); }
     .chapter-card.nombres-armed {
-      border-color: rgba(244, 182, 210, 0.72);
-      background: linear-gradient(135deg, rgba(30, 56, 98, 0.9), rgba(82, 38, 72, 0.9));
-      box-shadow: 0 0 28px rgba(244, 182, 210, 0.22), 0 0 20px rgba(110, 182, 255, 0.18);
+      border-color: rgba(255, 194, 92, 0.78);
+      background: linear-gradient(135deg, rgba(64, 42, 26, 0.92), rgba(24, 18, 36, 0.94));
+      box-shadow: 0 0 28px rgba(255, 186, 78, 0.28);
     }
-    .chapter-card.nombres-armed .chapter-badge { background: rgba(244, 182, 210, 0.22); color: #ffd9ea; }
+    .chapter-card.nombres-armed .chapter-badge { background: rgba(255, 194, 92, 0.22); color: #ffe5a3; }
+    .chapter-card.add-chapter-card {
+      border-style: dashed;
+      border-color: rgba(231, 197, 137, 0.42);
+      background: rgba(231, 197, 137, 0.06);
+    }
+    .chapter-card.add-chapter-card .chapter-badge {
+      background: rgba(231, 197, 137, 0.16);
+      color: var(--gold-bright);
+    }
     .chapter-tag { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 4px; }
     .chapter-name { font-family: var(--font-serif); font-size: 21px; color: var(--text); }
     .chapter-badge { padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(255, 255, 255, 0.06); color: var(--muted); white-space: nowrap; }
@@ -434,9 +396,9 @@
       z-index: 40;
     }
 
-    .msg-modal-backdrop { position: fixed; inset: 0; background: rgba(4, 7, 14, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .msg-modal-backdrop { position: fixed; inset: 0; background: rgba(4, 7, 14, 0.78); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 120; }
     .msg-modal-backdrop.open { display: flex; }
-    .msg-modal-card { width: 100%; max-width: 390px; padding: 22px; border-radius: 22px; background: rgba(14, 20, 34, 0.96); border: 1px solid rgba(231, 197, 137, 0.35); }
+    .msg-modal-card { width: 100%; max-width: 410px; max-height: 90vh; overflow-y: auto; padding: 22px; border-radius: 22px; background: rgba(14, 20, 34, 0.96); border: 1px solid rgba(231, 197, 137, 0.35); }
     .msg-modal-title { font-family: var(--font-serif); font-size: 21px; color: var(--gold-bright); margin-bottom: 6px; }
     .msg-modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .msg-modal-card textarea, .note-box textarea {
@@ -447,8 +409,9 @@
     .msg-modal-card textarea:focus, .note-box textarea:focus { border-color: rgba(231, 197, 137, 0.65); }
     .msg-modal-actions { display: flex; gap: 10px; }
 
-    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
     .icon-btn { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 12.5px; cursor: pointer; }
+    .icon-btn.danger { border-color: rgba(255, 122, 138, 0.35); color: var(--danger); background: rgba(255, 122, 138, 0.08); }
     .tree-header { text-align: center; margin-bottom: 6px; }
     .tree-title { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: #fff; }
     .tree-subtitle { font-size: 13px; color: #b7c3d6; margin-top: 2px; }
@@ -526,9 +489,9 @@
       font-size: 14.5px;
       outline: none;
     }
-    .name-input:focus { border-color: rgba(244, 182, 210, 0.7); }
+    .name-input:focus { border-color: rgba(255, 194, 92, 0.7); }
     .name-category-row { display: flex; gap: 8px; }
-    .cat-btn, .filter-btn {
+    .cat-btn, .filter-btn, .tab-btn {
       flex: 1;
       height: 38px;
       border-radius: 999px;
@@ -544,13 +507,16 @@
       background: rgba(110, 182, 255, 0.24);
       border-color: rgba(110, 182, 255, 0.85);
       color: #c2e0ff;
-      box-shadow: 0 0 16px rgba(110, 182, 255, 0.28);
     }
     .cat-btn.active[data-cat="Niña"] {
       background: rgba(244, 160, 198, 0.24);
       border-color: rgba(244, 160, 198, 0.85);
       color: #ffd1e6;
-      box-shadow: 0 0 16px rgba(244, 160, 198, 0.28);
+    }
+    .tab-btn.active {
+      background: rgba(231, 197, 137, 0.22);
+      border-color: rgba(231, 197, 137, 0.8);
+      color: var(--gold-bright);
     }
     .filter-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .filter-btn { height: 34px; font-size: 12px; }
@@ -595,16 +561,104 @@
       cursor: pointer;
     }
     .empty-names { text-align: center; padding: 22px 10px; font-size: 13px; color: var(--muted); }
+
+    /* === ESTILOS PARA CAPÍTULOS PERSONALIZADOS (Opción A: Realtime Database) === */
+    .memories-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+    .memory-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(231, 197, 137, 0.18);
+    }
+    .memory-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .memory-type {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .memory-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: #fff;
+    }
+    .memory-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #e4e7ee;
+      white-space: pre-line;
+      margin-top: 6px;
+    }
+    .memory-media {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 10px;
+      display: block;
+      background: #000;
+      max-height: 460px;
+      object-fit: cover;
+    }
+    .memory-video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(231, 197, 137, 0.14);
+      border: 1px solid rgba(231, 197, 137, 0.45);
+      color: var(--gold-bright);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .memory-meta {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .file-drop {
+      display: block;
+      width: 100%;
+      padding: 16px 12px;
+      border-radius: 14px;
+      border: 1px dashed rgba(231, 197, 137, 0.45);
+      background: rgba(231, 197, 137, 0.06);
+      color: var(--gold-bright);
+      text-align: center;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .file-drop input { display: none; }
+    .mem-preview-img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: none;
+      border: 1px solid rgba(231, 197, 137, 0.3);
+    }
+    .upload-status-text {
+      font-size: 12px;
+      color: var(--gold-bright);
+      text-align: center;
+      min-height: 16px;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
 
   <div id="snow-layer" aria-hidden="true"></div>
-  <div id="aura-layer" aria-hidden="true">
-    <div class="aura-orb aura-orb-blue"></div>
-    <div class="aura-orb aura-orb-pink"></div>
-  </div>
-  <div id="baby-layer" aria-hidden="true"></div>
+  <div id="lantern-layer" aria-hidden="true"></div>
   <div id="app-toast" role="status" aria-live="polite"></div>
 
   <section id="view-login" class="view active">
@@ -660,6 +714,7 @@
     </button>
   </section>
 
+  <!-- Modal sugerencia rápida (botón flotante) -->
   <div id="home-msg-modal" class="msg-modal-backdrop" role="dialog" aria-modal="true">
     <div class="msg-modal-card">
       <div class="msg-modal-title">¿Qué quieres que agregue?</div>
@@ -670,6 +725,23 @@
         <button type="button" id="btn-home-msg-send" class="btn-primary">Enviar</button>
       </div>
       <div id="home-msg-status" class="save-status"></div>
+    </div>
+  </div>
+
+  <!-- Modal crear nuevo capítulo -->
+  <div id="create-chapter-modal" class="msg-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="msg-modal-card">
+      <div class="msg-modal-title">Crear nuevo capítulo</div>
+      <div class="msg-modal-sub">Agrega un momento especial para guardar cartas, fotos y videos juntos.</div>
+      <div class="name-form" style="margin-bottom:12px;">
+        <input id="new-chap-title" class="name-input" type="text" placeholder="Nombre (ej. Nuestro viaje, Día especial...)" maxlength="50" />
+        <input id="new-chap-date" class="name-input" type="text" placeholder="Fecha o subtítulo (ej. 14 de marzo 2027)" maxlength="40" />
+      </div>
+      <div class="msg-modal-actions">
+        <button type="button" id="btn-create-chap-cancel" class="icon-btn">Cancelar</button>
+        <button type="button" id="btn-create-chap-save" class="btn-primary">Crear capítulo</button>
+      </div>
+      <div id="create-chap-status" class="save-status"></div>
     </div>
   </div>
 
@@ -785,7 +857,7 @@
     </div>
   </section>
 
-  <!-- Vista compartida: Ideas de nombres para nuestros hijos -->
+  <!-- Vista compartida: Ideas de nombres para nuestros hijos (Farolitos flotantes) -->
   <section id="view-nombres" class="view">
     <div class="page-shell">
       <div class="top-bar">
@@ -822,6 +894,67 @@
     </div>
   </section>
 
+  <!-- Vista de capítulo personalizado (Opción A: Cartas, fotos comprimidas y videos por link) -->
+  <section id="view-custom-chapter" class="view">
+    <div class="page-shell">
+      <div class="top-bar">
+        <button type="button" class="icon-btn" id="btn-back-home-custom">← Inicio</button>
+        <button type="button" class="icon-btn danger" id="btn-del-custom-chapter" style="display:none;">Eliminar capítulo</button>
+      </div>
+
+      <div class="day-card">
+        <div class="day-date" id="custom-chap-date"></div>
+        <h2 class="day-title" id="custom-chap-title"></h2>
+        <div class="day-body" id="custom-chap-sub">Guarda cartas, fotos o videos aquí. Todo se actualiza al instante para los dos.</div>
+
+        <button type="button" id="btn-open-add-memory" class="btn-primary" style="margin-bottom: 10px;">＋ Agregar recuerdo</button>
+
+        <div id="custom-memories-list" class="memories-list">
+          <div class="empty-names">Todavía no hay recuerdos en este capítulo. ¡Agrega el primero!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal para agregar recuerdo (Carta / Foto / Video) -->
+  <div id="add-memory-modal" class="msg-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="msg-modal-card">
+      <div class="msg-modal-title">Agregar recuerdo</div>
+      <div class="msg-modal-sub">Elige si quieres agregar una carta, una foto o un link de video.</div>
+
+      <div class="name-category-row" style="margin-bottom: 12px;">
+        <button type="button" class="tab-btn active" data-mem-type="carta">Carta</button>
+        <button type="button" class="tab-btn" data-mem-type="foto">Foto</button>
+        <button type="button" class="tab-btn" data-mem-type="video">Video</button>
+      </div>
+
+      <input id="mem-title-input" class="name-input" type="text" placeholder="Título (opcional)" maxlength="60" style="margin-bottom: 10px;" />
+
+      <!-- Sección Foto (comprimida directo a Realtime Database) -->
+      <div id="mem-photo-section" style="display:none;">
+        <label class="file-drop" id="mem-file-label">
+          <span id="mem-file-text">📷 Toca aquí para elegir una foto de tu galería</span>
+          <input id="mem-file-input" type="file" accept="image/*" />
+        </label>
+        <img id="mem-photo-preview" class="mem-preview-img" alt="Vista previa" />
+      </div>
+
+      <!-- Sección Video (link de YouTube / otro enlace) -->
+      <div id="mem-video-section" style="display:none; margin-bottom: 10px;">
+        <input id="mem-video-url" class="name-input" type="url" placeholder="Pega el link de YouTube (o video)..." />
+      </div>
+
+      <textarea id="mem-text-input" placeholder="Escribe tu carta o una nota para este recuerdo..."></textarea>
+
+      <div class="upload-status-text" id="mem-upload-status"></div>
+
+      <div class="msg-modal-actions">
+        <button type="button" id="btn-mem-cancel" class="icon-btn">Cerrar</button>
+        <button type="button" id="btn-mem-save" class="btn-primary">Guardar</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/globe.gl"></script>
 
@@ -842,8 +975,7 @@
         { id: "cumpleanos", tag: "Capítulo 4 · 10 de septiembre", name: "Tu cumpleaños", status: "Pronto", locked: true },
         { id: "navidad-2027", tag: "Capítulo 5 · Diciembre 2027", name: "Navidad 2027", status: "Pronto", locked: true },
         { id: "boda", tag: "Capítulo 6 · Algún día", name: "Nuestra Boda", status: "Pronto", locked: true },
-        { id: "nombres", tag: "Lista compartida · Abierta", name: "Ideas de nombres para nuestros hijos", status: "Activo", locked: false },
-        { id: "mas-momentos", tag: "Próximamente", name: "＋ Más momentos", status: "＋", locked: true }
+        { id: "nombres", tag: "Lista compartida · Abierta", name: "Ideas de nombres para nuestros hijos", status: "Activo", locked: false }
       ],
       days: [
         { num: 1, day: 24, date: "2026-12-24", label: "Día 1 · 24 Dic", title: "Nochebuena a distancia", body: "Mi vida,\n\nAunque hoy estemos a unos 120 km de distancia , quiero que sepas que te siento cerquita en cada pensamiento. Me hace falta abrazarte y ver cómo te ríes, pero incluso lejos, estás presente en cada cosa que hago y en cada momento de mi día.\n\nEn esta Nochebuena, mientras celebramos cada quien con nuestras familias, mi corazón y mis ganas de abrazarte están allá contigo. Gracias por todo lo que hemos compartido, por tu cariño, tu paciencia y por ser mi persona favorita. No hay distancia ni kilómetros que cambien lo mucho que te quiero y lo feliz que me haces.\n\nEste arbolito te lo dejo con mucho amor, para que cada día que lo veas te acuerdes de lo mucho que te amo y de que, aunque a veces nos separen algunos kilómetros, siempre estoy contigo y pensando en ti.\n\nOjalá que esta noche la pases increíble, rodeada de tu familia y de cosas bonitas. Te mando una bendicion hasta alla , de esas que nos damos cada noche despues de despedirnos, te extraño como no te imaginas\n\nFeliz Nochebuena, mi amor. Te amo mas que cualquier cosa en este planeta cochi.\n\nCon todo mi amor , Miguel Angel" },
@@ -905,6 +1037,10 @@
     let selectedNameCat = "Niño";
     let selectedAuthorFilter = "Todos";
     let cachedNombres = [];
+    let cachedCustomChapters = [];
+    let currentCustomChapterId = null;
+    let selectedMemoryType = "carta";
+    let compressedPhotoDataUrl = "";
 
     function showToast(msg) {
       const el = document.getElementById("app-toast");
@@ -934,6 +1070,40 @@
       if (window.registrarVistaAshly) window.registrarVistaAshly(`Vista: ${id}`);
     }
 
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const clean = url.trim();
+      const match = clean.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("No se pudo leer la imagen."));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error("No se pudo abrir el archivo."));
+        reader.readAsDataURL(file);
+      });
+    }
+
     function initSnow() {
       const layer = document.getElementById("snow-layer");
       if (!layer || layer.children.length > 0) return;
@@ -959,49 +1129,30 @@
       requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
     }
 
-    function initBabyLayer() {
-      const layer = document.getElementById("baby-layer");
+    function initLanterns() {
+      const layer = document.getElementById("lantern-layer");
       if (!layer || layer.children.length > 0) return;
-      const symbols = ["✦", "·", "♡", "✦", "·"];
-      const colors = ["#a9d4ff", "#ffc5df", "#f7dfa9"];
       for (let i = 0; i < 20; i++) {
         const el = document.createElement("div");
-        el.className = "baby-float";
-        el.textContent = symbols[i % symbols.length];
-        el.style.color = colors[i % colors.length];
-        el.style.fontSize = (Math.random() * 9 + 10).toFixed(0) + "px";
-        el.style.left = (Math.random() * 98).toFixed(2) + "vw";
-        el.style.setProperty("--sway", ((Math.random() * 44) - 22).toFixed(0) + "px");
-        el.style.animationDuration = (Math.random() * 8 + 10).toFixed(2) + "s";
-        el.style.animationDelay = (-Math.random() * 14).toFixed(2) + "s";
+        el.className = "lantern";
+        const w = (Math.random() * 12 + 12).toFixed(0);
+        const h = (w * 1.28).toFixed(0);
+        el.style.width = w + "px";
+        el.style.height = h + "px";
+        el.style.left = (Math.random() * 94 + 2).toFixed(2) + "vw";
+        el.style.setProperty("--sway", ((Math.random() * 52) - 26).toFixed(0) + "px");
+        el.style.animationDuration = (Math.random() * 9 + 11).toFixed(2) + "s";
+        el.style.animationDelay = (-Math.random() * 18).toFixed(2) + "s";
         layer.appendChild(el);
       }
     }
 
-    function showAura(active) {
-      const aura = document.getElementById("aura-layer");
-      if (!aura) return;
-      aura.style.display = active ? "block" : "none";
-      requestAnimationFrame(() => { aura.style.opacity = active ? "1" : "0"; });
-    }
-
-    function updateAuraMood(cat) {
-      if (!document.body.classList.contains("nombres-theme")) return;
-      document.body.classList.remove("aura-nino", "aura-nina");
-      if (cat === "Niño") document.body.classList.add("aura-nino");
-      else if (cat === "Niña") document.body.classList.add("aura-nina");
-    }
-
-    function showBabyLayer(active) {
-      const layer = document.getElementById("baby-layer");
+    function showLanterns(active) {
+      const layer = document.getElementById("lantern-layer");
       if (!layer) return;
-      if (active) initBabyLayer();
+      if (active) initLanterns();
       layer.style.display = active ? "block" : "none";
       requestAnimationFrame(() => { layer.style.opacity = active ? "1" : "0"; });
-      showAura(active);
-      if (!active) {
-        document.body.classList.remove("aura-nino", "aura-nina");
-      }
     }
 
     function initGlobe() {
@@ -1111,7 +1262,9 @@
 
     function renderChapters() {
       const container = document.getElementById("chapters-list");
+      if (!container) return;
       container.innerHTML = "";
+
       CONFIG.chapters.forEach(ch => {
         const card = document.createElement("div");
         card.className = "chapter-card" + (ch.locked ? " locked" : "");
@@ -1130,7 +1283,7 @@
               navidadArmed = true;
               nombresArmed = false;
               document.body.classList.remove("nombres-theme");
-              showBabyLayer(false);
+              showLanterns(false);
               document.body.classList.add("navidad-theme");
               showSnow(true);
               renderChapters();
@@ -1144,22 +1297,53 @@
               document.body.classList.remove("navidad-theme");
               showSnow(false);
               document.body.classList.add("nombres-theme");
-              showBabyLayer(true);
+              showLanterns(true);
               renderChapters();
             } else {
               openNombres();
             }
-          } else if (ch.id === "mas-momentos") {
-            document.getElementById("home-msg-modal").classList.add("open");
           }
         });
         container.appendChild(card);
       });
+
+      // Capítulos personalizados creados por Ashly o Miguel
+      cachedCustomChapters.forEach(([chapId, chap]) => {
+        const card = document.createElement("div");
+        card.className = "chapter-card";
+        card.innerHTML = `
+          <div class="chapter-meta">
+            <div class="chapter-tag">${chap.fecha || "Capítulo especial"} · Por ${chap.autor || "Alguien"}</div>
+            <div class="chapter-name">${chap.titulo || "Sin título"}</div>
+          </div>
+          <div class="chapter-badge">Abrir</div>
+        `;
+        card.addEventListener("click", () => openCustomChapter(chapId, chap));
+        container.appendChild(card);
+      });
+
+      // Tarjeta para agregar nuevo capítulo
+      const addCard = document.createElement("div");
+      addCard.className = "chapter-card add-chapter-card";
+      addCard.innerHTML = `
+        <div class="chapter-meta">
+          <div class="chapter-tag">Nuevo recuerdo</div>
+          <div class="chapter-name">＋ Más momentos</div>
+        </div>
+        <div class="chapter-badge">Crear</div>
+      `;
+      addCard.addEventListener("click", () => {
+        document.getElementById("create-chap-status").textContent = "";
+        document.getElementById("new-chap-title").value = "";
+        document.getElementById("new-chap-date").value = "";
+        document.getElementById("create-chapter-modal").classList.add("open");
+      });
+      container.appendChild(addCard);
     }
 
     function openNavidad() {
       document.body.classList.remove("nombres-theme");
-      showBabyLayer(false);
+      showLanterns(false);
       document.body.classList.add("navidad-theme");
       showSnow(true);
       renderTree();
@@ -1170,11 +1354,112 @@
       document.body.classList.remove("navidad-theme");
       showSnow(false);
       document.body.classList.add("nombres-theme");
-      showBabyLayer(true);
-      updateAuraMood(selectedNameCat);
+      showLanterns(true);
       document.getElementById("nombres-autor-badge").textContent = isAdminMode ? "Escribiendo como Miguel" : "Escribiendo como Ashly";
       renderNombresList();
       showView("view-nombres");
+    }
+
+    function openCustomChapter(chapId, chapData) {
+      currentCustomChapterId = chapId;
+      document.body.classList.remove("navidad-theme", "nombres-theme");
+      showSnow(false);
+      showLanterns(false);
+      document.getElementById("custom-chap-date").textContent = `${chapData.fecha || "Capítulo especial"} · Creado por ${chapData.autor || "Alguien"}`;
+      document.getElementById("custom-chap-title").textContent = chapData.titulo || "Capítulo";
+      document.getElementById("btn-del-custom-chapter").style.display = isAdminMode ? "inline-block" : "none";
+      if (window.escucharRecuerdosCapitulo) {
+        window.escucharRecuerdosCapitulo(chapId);
+      }
+      showView("view-custom-chapter");
+    }
+
+    function renderCustomMemories(items) {
+      const listEl = document.getElementById("custom-memories-list");
+      if (!listEl) return;
+      if (!items || items.length === 0) {
+        listEl.innerHTML = `<div class="empty-names">Todavía no hay recuerdos en este capítulo. ¡Agrega el primero!</div>`;
+        return;
+      }
+      listEl.innerHTML = "";
+      items.forEach(([key, m]) => {
+        const card = document.createElement("div");
+        card.className = "memory-card";
+
+        const head = document.createElement("div");
+        head.className = "memory-head";
+
+        const headLeft = document.createElement("div");
+        const typeEl = document.createElement("div");
+        typeEl.className = "memory-type";
+        typeEl.textContent = m.tipo === "foto" ? "📷 Foto" : (m.tipo === "video" ? "🎥 Video" : "💌 Carta");
+        headLeft.appendChild(typeEl);
+
+        if (m.titulo) {
+          const titleEl = document.createElement("div");
+          titleEl.className = "memory-title";
+          titleEl.textContent = m.titulo;
+          headLeft.appendChild(titleEl);
+        }
+        head.appendChild(headLeft);
+
+        if (isAdminMode) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-del-name";
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => {
+            if (window.borrarRecuerdoCapitulo && currentCustomChapterId) {
+              window.borrarRecuerdoCapitulo(currentCustomChapterId, key);
+            }
+          });
+          head.appendChild(delBtn);
+        }
+
+        card.appendChild(head);
+
+        if (m.tipo === "foto" && m.fotoData) {
+          const img = document.createElement("img");
+          img.className = "memory-media";
+          img.src = m.fotoData;
+          img.loading = "lazy";
+          img.alt = m.titulo || "Foto";
+          card.appendChild(img);
+        } else if (m.tipo === "video" && m.videoUrl) {
+          const ytId = extractYouTubeId(m.videoUrl);
+          if (ytId) {
+            const wrap = document.createElement("div");
+            wrap.className = "yt-frame-wrap";
+            wrap.style.borderRadius = "12px";
+            wrap.style.overflow = "hidden";
+            wrap.style.marginTop = "10px";
+            wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+            card.appendChild(wrap);
+          } else {
+            const link = document.createElement("a");
+            link.className = "memory-video-link";
+            link.href = m.videoUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "▶ Ver video";
+            card.appendChild(link);
+          }
+        }
+
+        if (m.texto) {
+          const txt = document.createElement("div");
+          txt.className = "memory-text";
+          txt.textContent = m.texto;
+          card.appendChild(txt);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "memory-meta";
+        meta.textContent = `Subido por ${m.autor || "Alguien"} · ${m.fecha || ""}`;
+        card.appendChild(meta);
+
+        listEl.appendChild(card);
+      });
     }
 
     function renderNombresList() {
@@ -1368,13 +1653,32 @@
       showView("view-day");
     }
 
+    function updateMemoryModalUI() {
+      const photoSection = document.getElementById("mem-photo-section");
+      const videoSection = document.getElementById("mem-video-section");
+      const textArea = document.getElementById("mem-text-input");
+      if (selectedMemoryType === "carta") {
+        photoSection.style.display = "none";
+        videoSection.style.display = "none";
+        textArea.placeholder = "Escribe aquí tu carta o mensaje...";
+      } else if (selectedMemoryType === "foto") {
+        photoSection.style.display = "block";
+        videoSection.style.display = "none";
+        textArea.placeholder = "Agrega una notita para esta foto (opcional)...";
+      } else {
+        photoSection.style.display = "none";
+        videoSection.style.display = "block";
+        textArea.placeholder = "Agrega una notita para este video (opcional)...";
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("txt-eyebrow").textContent = CONFIG.eyebrow;
       document.getElementById("txt-login-title").textContent = CONFIG.loginTitle;
       document.getElementById("txt-login-sub").textContent = CONFIG.loginSubtitle;
       document.getElementById("error-text").textContent = CONFIG.errorText;
 
-      initSnow(); initBabyLayer(); initGlobe(); renderChapters();
+      initSnow(); initLanterns(); initGlobe(); renderChapters();
 
       const pwdInput = document.getElementById("login-password");
       const errEl = document.getElementById("error-text");
@@ -1400,18 +1704,141 @@
 
       document.getElementById("btn-back-home-nombres").addEventListener("click", () => {
         nombresArmed = false;
-        document.body.classList.remove("nombres-theme", "aura-nino", "aura-nina");
-        showBabyLayer(false);
+        document.body.classList.remove("nombres-theme");
+        showLanterns(false);
         renderChapters();
         showView("view-home");
       });
 
+      document.getElementById("btn-back-home-custom").addEventListener("click", () => {
+        currentCustomChapterId = null;
+        renderChapters();
+        showView("view-home");
+      });
+
+      document.getElementById("btn-del-custom-chapter").addEventListener("click", () => {
+        if (!currentCustomChapterId || !window.borrarCapituloCustom) return;
+        window.borrarCapituloCustom(currentCustomChapterId);
+        currentCustomChapterId = null;
+        showToast("Capítulo eliminado");
+        showView("view-home");
+      });
+
+      // Modal crear capítulo
+      const createChapModal = document.getElementById("create-chapter-modal");
+      document.getElementById("btn-create-chap-cancel").addEventListener("click", () => createChapModal.classList.remove("open"));
+      createChapModal.addEventListener("click", e => { if (e.target === createChapModal) createChapModal.classList.remove("open"); });
+      document.getElementById("btn-create-chap-save").addEventListener("click", () => {
+        const titulo = document.getElementById("new-chap-title").value.trim();
+        const fecha = document.getElementById("new-chap-date").value.trim() || new Date().toLocaleDateString("es-MX");
+        if (!titulo) {
+          showToast("Escribe un nombre para el capítulo ✨");
+          return;
+        }
+        if (window.crearCapituloCustom) {
+          window.crearCapituloCustom(titulo, fecha, isAdminMode ? "Miguel" : "Ashly");
+          document.getElementById("create-chap-status").textContent = "¡Capítulo creado! ♥";
+          setTimeout(() => createChapModal.classList.remove("open"), 600);
+        }
+      });
+
+      // Modal agregar recuerdo
+      const addMemModal = document.getElementById("add-memory-modal");
+      document.getElementById("btn-open-add-memory").addEventListener("click", () => {
+        selectedMemoryType = "carta";
+        compressedPhotoDataUrl = "";
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-mem-type") === "carta"));
+        document.getElementById("mem-title-input").value = "";
+        document.getElementById("mem-text-input").value = "";
+        document.getElementById("mem-video-url").value = "";
+        document.getElementById("mem-file-input").value = "";
+        document.getElementById("mem-file-text").textContent = "📷 Toca aquí para elegir una foto de tu galería";
+        const preview = document.getElementById("mem-photo-preview");
+        preview.style.display = "none";
+        preview.src = "";
+        document.getElementById("mem-upload-status").textContent = "";
+        document.getElementById("btn-mem-save").disabled = false;
+        updateMemoryModalUI();
+        addMemModal.classList.add("open");
+      });
+      document.getElementById("btn-mem-cancel").addEventListener("click", () => addMemModal.classList.remove("open"));
+      addMemModal.addEventListener("click", e => { if (e.target === addMemModal) addMemModal.classList.remove("open"); });
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedMemoryType = btn.getAttribute("data-mem-type");
+          updateMemoryModalUI();
+        });
+      });
+
+      document.getElementById("mem-file-input").addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        document.getElementById("mem-file-text").textContent = "Comprimiendo foto...";
+        try {
+          compressedPhotoDataUrl = await compressImageFile(file, 900, 0.72);
+          document.getElementById("mem-file-text").textContent = `Lista: ${file.name}`;
+          const preview = document.getElementById("mem-photo-preview");
+          preview.src = compressedPhotoDataUrl;
+          preview.style.display = "block";
+        } catch (err) {
+          compressedPhotoDataUrl = "";
+          document.getElementById("mem-file-text").textContent = "No se pudo cargar la foto. Intenta otra.";
+        }
+      });
+
+      document.getElementById("btn-mem-save").addEventListener("click", () => {
+        if (!currentCustomChapterId || !window.guardarRecuerdoCapitulo) return;
+        const titulo = document.getElementById("mem-title-input").value.trim();
+        const texto = document.getElementById("mem-text-input").value.trim();
+        const videoUrl = document.getElementById("mem-video-url").value.trim();
+
+        if (selectedMemoryType === "carta" && !texto) {
+          showToast("Escribe tu carta antes de guardar ✨");
+          return;
+        }
+        if (selectedMemoryType === "foto" && !compressedPhotoDataUrl) {
+          showToast("Elige una foto de tu galería primero ✨");
+          return;
+        }
+        if (selectedMemoryType === "video" && !videoUrl) {
+          showToast("Pega el link del video primero ✨");
+          return;
+        }
+
+        const btnSave = document.getElementById("btn-mem-save");
+        btnSave.disabled = true;
+        document.getElementById("mem-upload-status").textContent = "Guardando...";
+
+        window.guardarRecuerdoCapitulo({
+          chapId: currentCustomChapterId,
+          tipo: selectedMemoryType,
+          titulo,
+          texto,
+          fotoData: selectedMemoryType === "foto" ? compressedPhotoDataUrl : "",
+          videoUrl: selectedMemoryType === "video" ? videoUrl : "",
+          autor: isAdminMode ? "Miguel" : "Ashly",
+          onDone: () => {
+            btnSave.disabled = false;
+            document.getElementById("mem-upload-status").textContent = "¡Guardado con amor! ♥";
+            showToast("Recuerdo guardado ♥");
+            setTimeout(() => addMemModal.classList.remove("open"), 600);
+          },
+          onError: (errMsg) => {
+            btnSave.disabled = false;
+            document.getElementById("mem-upload-status").textContent = errMsg;
+          }
+        });
+      });
+
+      // Sección de nombres
       document.querySelectorAll(".cat-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           selectedNameCat = btn.getAttribute("data-cat");
-          updateAuraMood(selectedNameCat);
         });
       });
 
@@ -1440,6 +1867,7 @@
       document.getElementById("btn-add-nombre").addEventListener("click", handleAddNombre);
       nombreInput.addEventListener("keydown", e => { if (e.key === "Enter") handleAddNombre(); });
 
+      // Modal sugerencia flotante
       const homeModal = document.getElementById("home-msg-modal");
       document.getElementById("btn-home-msg").addEventListener("click", () => { document.getElementById("home-msg-status").textContent = ""; homeModal.classList.add("open"); });
       document.getElementById("btn-home-msg-cancel").addEventListener("click", () => homeModal.classList.remove("open"));
@@ -1507,6 +1935,8 @@
     const messagesRef = ref(db, "actividad/mensajes");
     const diasRef = ref(db, "contenido/dias");
     const nombresRef = ref(db, "compartido/nombresHijos");
+    const capitulosRef = ref(db, "compartido/capitulos");
+    let unsubRecuerdos = null;
 
     // Lee en tiempo real lo que edites desde admin.html
     onValue(diasRef, (snap) => {
@@ -1539,13 +1969,67 @@
     // Escucha en tiempo real la lista compartida de nombres
     onValue(nombresRef, (snap) => {
       const data = snap.val();
-      if (!data) {
-        cachedNombres = [];
-      } else {
-        cachedNombres = Object.entries(data).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
-      }
+      cachedNombres = data ? Object.entries(data).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)) : [];
       renderNombresList();
     });
+
+    // Escucha en tiempo real los capítulos personalizados
+    onValue(capitulosRef, (snap) => {
+      const data = snap.val();
+      cachedCustomChapters = data ? Object.entries(data).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0)) : [];
+      renderChapters();
+    });
+
+    function crearCapituloCustom(titulo, fecha, autor) {
+      push(capitulosRef, {
+        titulo,
+        fecha,
+        autor,
+        ts: Date.now()
+      });
+    }
+
+    function borrarCapituloCustom(chapId) {
+      remove(ref(db, `compartido/capitulos/${chapId}`));
+      remove(ref(db, `compartido/recuerdos/${chapId}`));
+    }
+
+    function escucharRecuerdosCapitulo(chapId) {
+      if (typeof unsubRecuerdos === "function") {
+        unsubRecuerdos();
+        unsubRecuerdos = null;
+      }
+      const rRef = ref(db, `compartido/recuerdos/${chapId}`);
+      unsubRecuerdos = onValue(rRef, (snap) => {
+        const data = snap.val();
+        const items = data ? Object.entries(data).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0)) : [];
+        renderCustomMemories(items);
+      });
+    }
+
+    function guardarRecuerdoCapitulo({ chapId, tipo, titulo, texto, fotoData, videoUrl, autor, onDone, onError }) {
+      const rRef = ref(db, `compartido/recuerdos/${chapId}`);
+      const fecha = new Date().toLocaleDateString("es-MX");
+
+      const payload = {
+        tipo,
+        titulo,
+        texto,
+        autor,
+        fecha,
+        ts: Date.now()
+      };
+      if (tipo === "foto" && fotoData) payload.fotoData = fotoData;
+      if (tipo === "video" && videoUrl) payload.videoUrl = videoUrl;
+
+      push(rRef, payload)
+        .then(() => onDone && onDone())
+        .catch(() => onError && onError("No se pudo guardar el recuerdo. Revisa tu conexión."));
+    }
+
+    function borrarRecuerdoCapitulo(chapId, key) {
+      remove(ref(db, `compartido/recuerdos/${chapId}/${key}`));
+    }
 
     function agregarNombreBebe(nombre, categoria, autor) {
       push(nombresRef, {
@@ -1580,6 +2064,11 @@
     window.enviarMensajeAshly = enviarMensaje;
     window.agregarNombreBebe = agregarNombreBebe;
     window.borrarNombreBebe = borrarNombreBebe;
+    window.crearCapituloCustom = crearCapituloCustom;
+    window.borrarCapituloCustom = borrarCapituloCustom;
+    window.escucharRecuerdosCapitulo = escucharRecuerdosCapitulo;
+    window.guardarRecuerdoCapitulo = guardarRecuerdoCapitulo;
+    window.borrarRecuerdoCapitulo = borrarRecuerdoCapitulo;
 
     if (isMiguel) {
       onValue(statusRef, (snap) => {
