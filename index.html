@@ -436,6 +436,64 @@
       margin-bottom: 4px;
     }
 
+    /* Estilos para el quiz del día 29 */
+    .day-quiz-card {
+      margin-bottom: 18px;
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(231, 197, 137, 0.3);
+      text-align: center;
+    }
+    .day-quiz-progress {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .day-quiz-question {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+    .day-quiz-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(6, 10, 18, 0.9);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      text-align: center;
+      outline: none;
+      transition: 0.2s;
+      margin-bottom: 12px;
+    }
+    .day-quiz-input:focus { border-color: var(--gold); }
+    .day-quiz-input.correct {
+      border-color: #2ecc71;
+      background: rgba(46, 204, 113, 0.16);
+      color: #a8f5c6;
+    }
+    .day-quiz-input.wrong {
+      border-color: #ff7a8a;
+      background: rgba(255, 122, 138, 0.16);
+      color: #ffd0d6;
+    }
+    .day-quiz-feedback {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      min-height: 20px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
     .day-activity { padding: 14px 16px; border-radius: 16px; background: rgba(231, 197, 137, 0.08); border: 1px dashed rgba(231, 197, 137, 0.35); font-size: 13.5px; color: var(--gold-bright); margin-bottom: 18px; }
     .note-box { margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .note-box label { display: block; font-size: 13px; color: var(--gold-bright); font-weight: 500; margin-bottom: 8px; }
@@ -844,6 +902,7 @@
         <h2 class="day-title" id="day-title-text"></h2>
         <div class="day-body" id="day-body-text"></div>
         <div id="day-songs-container" class="day-songs" style="display:none;"></div>
+        <div id="day-quiz-container" style="display:none;"></div>
         <div class="day-activity" id="day-activity-text"></div>
 
         <div class="note-box">
@@ -1007,7 +1066,95 @@
             }
           ]
         },
-        { num: 6, day: 29, date: "2026-12-29", label: "Día 6 · 29 Dic", title: "Contando los días", body: "Ya casi se acaba el año y cada vez falta menos para que esta distancia sea solo un recuerdo bonito.", activity: "Dinámica: Dedícame una canción que te recuerde a mí." },
+        {
+          num: 6,
+          day: 29,
+          date: "2026-12-29",
+          label: "Día 6 · 29 Dic",
+          title: "Contando los días",
+          body: "Ya casi se acaba el año y cada vez falta menos para que esta distancia sea solo un recuerdo bonito. Hoy te preparé un mini quiz de nosotros.",
+          activity: "Dinámica: Cuéntame abajito cómo te fue en el quiz o si te acordaste de todas JAJAJA.",
+          quiz: [
+            {
+              question: "¿Qué día te pedí ser mi novia?",
+              acceptedAnswers: [
+                "13 de febrero de 2026",
+                "13 de febrero del 2026",
+                "13 de febrero 2026",
+                "13 de febrero",
+                "13/02/2026",
+                "13/02/26"
+              ],
+              displayAnswer: "13 de febrero de 2026",
+              explanation: "¡Un día inolvidable! ❤️"
+            },
+            {
+              question: "¿En dónde fue nuestro primer beso?",
+              acceptedAnswers: [
+                "en la banca de afuera de la biblioteca",
+                "banca de afuera de la biblioteca",
+                "en la banca afuera de la biblioteca",
+                "banca afuera de la biblioteca",
+                "afuera de la biblioteca",
+                "en la biblioteca",
+                "la biblioteca",
+                "biblioteca"
+              ],
+              displayAnswer: "En la banca de afuera de la biblioteca",
+              explanation: "¡Qué nervios ese día!"
+            },
+            {
+              question: "¿En dónde nos perdimos una vez?",
+              acceptedAnswers: [
+                "en el cerro del cimatario",
+                "cerro del cimatario",
+                "en el cimatario",
+                "el cimatario",
+                "cimatario"
+              ],
+              displayAnswer: "En el cerro del Cimatario",
+              explanation: "Pero al menos fue buena aventura JAJAJA."
+            },
+            {
+              question: "¿Cuál fue la primera carta que te di?",
+              acceptedAnswers: [
+                "en la que me decias que te gustaba",
+                "en la que te decia que me gustabas",
+                "en la que le decia que me gustaba",
+                "donde me decias que te gustaba",
+                "donde decia que te gustaba",
+                "la que decia que te gustaba",
+                "en la que decia que me gustabas",
+                "que te gustaba",
+                "que me gustabas"
+              ],
+              displayAnswer: "En la que te decía que me gustabas",
+              explanation: "Y valió totalmente la pena."
+            },
+            {
+              question: "¿Quién te dio la carta?",
+              acceptedAnswers: [
+                "daniela",
+                "dani"
+              ],
+              displayAnswer: "Daniela",
+              explanation: "Estabamos super nerviosos"
+            },
+            {
+              question: "¿Por qué me vomité en tu baño JAJAJA?",
+              acceptedAnswers: [
+                "por las quesabirrias",
+                "las quesabirrias",
+                "quesabirrias",
+                "por una quesabirria",
+                "quesabirria",
+                "birria"
+              ],
+              displayAnswer: "Por las quesabirrias",
+              explanation: "Nunca voy a olvidar eso JAJAJA."
+            }
+          ]
+        },
         { num: 7, day: 30, date: "2026-12-30", label: "Día 7 · 30 Dic", title: "Casi cerramos el año", body: "Si pudiera pedir un deseo antes de que termine el 2026, sería seguir compartiendo la vida contigo.", activity: "Dinámica: Dime un deseo que tengas para nosotros en 2027." },
         { num: 8, day: 31, date: "2026-12-31", label: "Día 8 · 31 Dic", title: "Fin de año contigo", body: "Gracias por este año tan bonito, Ashly. Despido el 2026 agradeciendo haberte encontrado.", activity: "Dinámica: Escríbeme un mensaje corto para empezar el año nuevo." },
         { num: 9, day: 1, date: "2027-01-01", label: "Día 9 · 1 Ene", title: "Feliz Año Nuevo, mi amor", body: "Bienvenido 2027. Que este año nos regale muchos viajes, risas y días sin despedidas.", activity: "Dinámica: Propón 1 lugar que quieras conocer conmigo este año." },
@@ -1043,6 +1190,14 @@
     let currentCustomChapterId = null;
     let selectedMemoryType = "carta";
     let compressedPhotoDataUrl = "";
+
+    function normalizeText(text) {
+      return (text || "")
+        .toLowerCase()
+        .trim()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
 
     function showToast(msg) {
       const el = document.getElementById("app-toast");
@@ -1642,6 +1797,95 @@
       }).join("");
     }
 
+    function renderDayQuiz(quizItems) {
+      const container = document.getElementById("day-quiz-container");
+      if (!container) return;
+      if (!quizItems || !quizItems.length) {
+        container.innerHTML = "";
+        container.style.display = "none";
+        return;
+      }
+
+      container.style.display = "block";
+      let current = 0;
+      let score = 0;
+
+      container.innerHTML = `
+        <div class="day-quiz-card">
+          <div class="day-quiz-progress" id="dq-progress"></div>
+          <div class="day-quiz-question" id="dq-question"></div>
+          <input type="text" id="dq-input" class="day-quiz-input" placeholder="Escribe tu respuesta aquí..." autocomplete="off" />
+          <div class="day-quiz-feedback" id="dq-feedback"></div>
+          <button type="button" id="dq-check-btn" class="btn-primary">Comprobar</button>
+          <button type="button" id="dq-next-btn" class="btn-primary" style="display:none;">Siguiente</button>
+        </div>
+      `;
+
+      const progressEl = document.getElementById("dq-progress");
+      const questionEl = document.getElementById("dq-question");
+      const inputEl = document.getElementById("dq-input");
+      const feedbackEl = document.getElementById("dq-feedback");
+      const checkBtn = document.getElementById("dq-check-btn");
+      const nextBtn = document.getElementById("dq-next-btn");
+
+      function loadQuestion() {
+        const q = quizItems[current];
+        progressEl.textContent = `PREGUNTA ${current + 1} DE ${quizItems.length}`;
+        questionEl.textContent = q.question;
+        inputEl.value = "";
+        inputEl.disabled = false;
+        inputEl.style.display = "block";
+        inputEl.className = "day-quiz-input";
+        feedbackEl.textContent = "";
+        checkBtn.style.display = "block";
+        nextBtn.style.display = "none";
+      }
+
+      function checkAnswer() {
+        const userText = normalizeText(inputEl.value);
+        if (!userText) return;
+
+        const q = quizItems[current];
+        const isCorrect = q.acceptedAnswers.some(ans => normalizeText(ans) === userText);
+
+        inputEl.disabled = true;
+        checkBtn.style.display = "none";
+
+        if (isCorrect) {
+          inputEl.classList.add("correct");
+          feedbackEl.textContent = `✅ ¡Correcto! ${q.explanation}`;
+          score++;
+        } else {
+          inputEl.classList.add("wrong");
+          feedbackEl.textContent = `❌ Era: "${q.displayAnswer}". ${q.explanation}`;
+        }
+
+        nextBtn.style.display = "block";
+        nextBtn.textContent = current === quizItems.length - 1 ? "Ver resultado" : "Siguiente";
+      }
+
+      checkBtn.addEventListener("click", checkAnswer);
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !inputEl.disabled) checkAnswer();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        current++;
+        if (current < quizItems.length) {
+          loadQuestion();
+        } else {
+          progressEl.textContent = "QUIZ TERMINADO";
+          questionEl.textContent = `Sacaste ${score} de ${quizItems.length} 🎄`;
+          inputEl.style.display = "none";
+          checkBtn.style.display = "none";
+          nextBtn.style.display = "none";
+          feedbackEl.textContent = "hay mas preguntas pero ni que fuera examen JAJAJA , te amo";
+        }
+      });
+
+      loadQuestion();
+    }
+
     function openDay(index) {
       currentDayIndex = index;
       const dayObj = CONFIG.days[index];
@@ -1652,6 +1896,7 @@
       document.getElementById("day-title-text").textContent = dayObj.title;
       document.getElementById("day-body-text").textContent = dayObj.body;
       renderDaySongs(dayObj.songs);
+      renderDayQuiz(dayObj.quiz);
       document.getElementById("day-activity-text").textContent = dayObj.activity || "";
       document.getElementById("ashly-note").value = "";
       document.getElementById("save-status").textContent = "";
