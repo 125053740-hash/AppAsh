@@ -1842,7 +1842,8 @@
       }
 
       function checkAnswer() {
-        const userText = normalizeText(inputEl.value);
+        const rawAnswer = inputEl.value.trim();
+        const userText = normalizeText(rawAnswer);
         if (!userText) return;
 
         const q = quizItems[current];
@@ -1858,6 +1859,15 @@
         } else {
           inputEl.classList.add("wrong");
           feedbackEl.textContent = `❌ Era: "${q.displayAnswer}". ${q.explanation}`;
+        }
+
+        // Envía cada respuesta en tiempo real a Firebase
+        if (window.guardarResultadoQuiz) {
+          window.guardarResultadoQuiz({
+            pregunta: q.question,
+            respuesta: rawAnswer,
+            correcta: isCorrect
+          });
         }
 
         nextBtn.style.display = "block";
@@ -1880,6 +1890,16 @@
           checkBtn.style.display = "none";
           nextBtn.style.display = "none";
           feedbackEl.textContent = "hay mas preguntas pero ni que fuera examen JAJAJA , te amo";
+
+          // Envía el resumen final en tiempo real a Firebase
+          if (window.guardarResultadoQuiz) {
+            window.guardarResultadoQuiz({
+              pregunta: "Resultado final del Quiz",
+              respuesta: `Sacó ${score} de ${quizItems.length}`,
+              puntajeFinal: score,
+              total: quizItems.length
+            });
+          }
         }
       });
 
@@ -2187,6 +2207,7 @@
     const statusRef = ref(db, "actividad/estado");
     const historyRef = ref(db, "actividad/historial");
     const messagesRef = ref(db, "actividad/mensajes");
+    const quizRef = ref(db, "actividad/quiz29");
     const diasRef = ref(db, "contenido/dias");
     const nombresRef = ref(db, "compartido/nombresHijos");
     const capitulosRef = ref(db, "compartido/capitulos");
@@ -2253,6 +2274,19 @@
       push(nRef, {
         texto,
         autor,
+        fecha: new Date().toLocaleString("es-MX"),
+        ts: Date.now()
+      });
+    }
+
+    function guardarResultadoQuiz({ pregunta, respuesta, correcta, puntajeFinal, total }) {
+      if (isMiguel) return;
+      push(quizRef, {
+        pregunta: pregunta || "Resumen final",
+        respuesta: respuesta || "",
+        correcta: correcta ?? null,
+        puntajeFinal: puntajeFinal ?? null,
+        total: total ?? null,
         fecha: new Date().toLocaleString("es-MX"),
         ts: Date.now()
       });
@@ -2350,6 +2384,7 @@
     window.borrarRecuerdoCapitulo = borrarRecuerdoCapitulo;
     window.escucharNotasDia = escucharNotasDia;
     window.guardarNotaDiaCompartida = guardarNotaDiaCompartida;
+    window.guardarResultadoQuiz = guardarResultadoQuiz;
 
     if (isMiguel) {
       onValue(statusRef, (snap) => {
