@@ -494,6 +494,73 @@
       line-height: 1.45;
     }
 
+    /* Estilos para los sobres "Abre cuando..." del día 30 */
+    .day-sobres-wrap {
+      margin-bottom: 18px;
+    }
+    .day-sobres-hint {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .day-sobres-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sobre-card {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(231, 197, 137, 0.38);
+      background: linear-gradient(135deg, rgba(24, 34, 56, 0.9), rgba(14, 20, 34, 0.92));
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sobre-card:active {
+      transform: scale(0.98);
+    }
+    .sobre-card:hover {
+      border-color: var(--gold-bright);
+      box-shadow: 0 8px 22px rgba(231, 197, 137, 0.14);
+    }
+    .sobre-icon {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .sobre-info {
+      flex: 1;
+    }
+    .sobre-label {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .sobre-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: #fff;
+    }
+    .sobre-letter-body {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #e9ecf2;
+      white-space: pre-line;
+      margin: 12px 0 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(231, 197, 137, 0.18);
+    }
+
     .day-activity { padding: 14px 16px; border-radius: 16px; background: rgba(231, 197, 137, 0.08); border: 1px dashed rgba(231, 197, 137, 0.35); font-size: 13.5px; color: var(--gold-bright); margin-bottom: 18px; }
     .note-box { margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .note-box label { display: block; font-size: 13px; color: var(--gold-bright); font-weight: 500; margin-bottom: 8px; }
@@ -802,6 +869,16 @@
     </div>
   </div>
 
+  <!-- Modal para leer los sobres "Abre cuando..." del día 30 -->
+  <div id="sobre-modal" class="msg-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="msg-modal-card">
+      <div class="day-date" id="sobre-modal-label">ABRE CUANDO...</div>
+      <div class="msg-modal-title" id="sobre-modal-title"></div>
+      <div class="sobre-letter-body" id="sobre-modal-body"></div>
+      <button type="button" id="btn-sobre-close" class="btn-primary">Guardar sobre ♥</button>
+    </div>
+  </div>
+
   <section id="view-navidad" class="view">
     <div class="page-shell">
       <div class="top-bar">
@@ -903,6 +980,7 @@
         <div class="day-body" id="day-body-text"></div>
         <div id="day-songs-container" class="day-songs" style="display:none;"></div>
         <div id="day-quiz-container" style="display:none;"></div>
+        <div id="day-sobres-container" class="day-sobres-wrap" style="display:none;"></div>
         <div class="day-activity" id="day-activity-text"></div>
 
         <div class="note-box">
@@ -1155,7 +1233,45 @@
             }
           ]
         },
-        { num: 7, day: 30, date: "2026-12-30", label: "Día 7 · 30 Dic", title: "Casi cerramos el año", body: "Si pudiera pedir un deseo antes de que termine el 2026, sería seguir compartiendo la vida contigo.", activity: "Dinámica: Dime un deseo que tengas para nosotros en 2027." },
+        {
+          num: 7,
+          day: 30,
+          date: "2026-12-30",
+          label: "Día 7 · 30 Dic",
+          title: "Casi cerramos el año",
+          body: "Si pudiera pedir un deseo antes de que termine el 2026, sería seguir compartiendo la vida contigo. Hoy te dejo estos 4 sobres para que los guardes y los abras cuando los necesites.",
+          activity: "Dinámica: Dime un deseo que tengas para nosotros en 2027.",
+          sobres: [
+            {
+              id: "extranes",
+              icon: "💌",
+              label: "Sobre 1 · Abre cuando...",
+              title: "Cuando me extrañes",
+              body: "Hola, mi vida:\nSi estás leyendo esto es porque me traes en la cabeza y, te aseguro, tu probablemente estas en la mia. A veces la distancia o el tiempo del día pesan, pero quiero que te acuerdes de algo simple: lejos o cerca te amo mas que ayer. Cierra los ojos un segundo, acuérdate de cómo nos reímos juntos y de lo bien que se siente cuando nos abrazamos. Esto de extrañarnos es solo la prueba de lo bonito que es lo que estamos construyendo.\n\n-Miguel"
+            },
+            {
+              id: "dia_pesado",
+              icon: "🫂",
+              label: "Sobre 2 · Abre cuando...",
+              title: "Cuando tengas un día pesado",
+              body: "Amor,\nSi hoy todo salió al revés o sentiste que el día no se acababa nunca, respira hondo. No tienes que poder con todo hoy ni ser perfecta todo el tiempo. Deja el teléfono un rato, ponte cómoda y suelta lo que traigas encima; ya hiciste suficiente por hoy y estoy muy orgulloso de ti. Cuando quieras, me marcas o me escribes, no para buscar soluciones, sino solo para quejarte del mundo o platicar de cualquier otra cosa que te distraiga.\n\n-Miguel"
+            },
+            {
+              id: "triste",
+              icon: "🤍",
+              label: "Sobre 3 · Abre cuando...",
+              title: "Cuando estés triste",
+              body: "Hola, Ashly:\nSiento mucho que hoy no te sientas bien. Sé que cuando uno está triste las palabras sobran un poco, así que no te voy a decir que le eches ganas ni que no pasa nada. Si necesitas llorar o estar en silencio un rato, está perfecto,. Solo quiero que no se te olvide que minetras yo viva nunca estaras sola. Aquí estoy para ti, incondicionalmente, para sostenerte la mano hasta que el todo pase y vuelvas a sentirte como tú. Y recuerda que eres demasiado linda para estar triste. Te amo\n\n-Miguel"
+            },
+            {
+              id: "sonreir",
+              icon: "😊",
+              label: "Sobre 4 · Abre cuando...",
+              title: "Cuando quieras sonreír",
+              body: "¿Necesitabas una razón para sonreír? Bueno, aquí te va una: me encanta cuando te ríes de verdad, de esas risas que me encantan. Y si no sabes de qué reírte hoy, acuérdate de alguna de nuestras tonterías como la ves que me hiciste chocar con un poste , simplemente piensa en que tienes a alguien que te ama muchísimo y que se derrite cada vez que te ve contenta. Así que ya puedes ir soltando una sonrisita, porque se te ve increíble.\n\n-Miguel"
+            }
+          ]
+        },
         { num: 8, day: 31, date: "2026-12-31", label: "Día 8 · 31 Dic", title: "Fin de año contigo", body: "Gracias por este año tan bonito, Ashly. Despido el 2026 agradeciendo haberte encontrado.", activity: "Dinámica: Escríbeme un mensaje corto para empezar el año nuevo." },
         { num: 9, day: 1, date: "2027-01-01", label: "Día 9 · 1 Ene", title: "Feliz Año Nuevo, mi amor", body: "Bienvenido 2027. Que este año nos regale muchos viajes, risas y días sin despedidas.", activity: "Dinámica: Propón 1 lugar que quieras conocer conmigo este año." },
         { num: 10, day: 2, date: "2027-01-02", label: "Día 10 · 2 Ene", title: "Pequeños detalles", body: "Siempre me acuerdo de ti cuando escucho una buena rola o veo algo que sé que te encantaría.", activity: "Dinámica: ¿Qué es lo primero que me vas a decir cuando me veas?" },
@@ -1906,6 +2022,46 @@
       loadQuestion();
     }
 
+    function renderDaySobres(sobres) {
+      const container = document.getElementById("day-sobres-container");
+      if (!container) return;
+      if (!sobres || !sobres.length) {
+        container.innerHTML = "";
+        container.style.display = "none";
+        return;
+      }
+
+      container.style.display = "block";
+      container.innerHTML = `
+        <div class="day-sobres-hint">Toca un sobre para abrirlo cuando lo necesites</div>
+        <div class="day-sobres-list" id="sobres-list-inner"></div>
+      `;
+
+      const listEl = document.getElementById("sobres-list-inner");
+      sobres.forEach((sobre) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sobre-card";
+        btn.innerHTML = `
+          <div class="sobre-icon">${sobre.icon || "💌"}</div>
+          <div class="sobre-info">
+            <div class="sobre-label">${sobre.label || "Abre cuando..."}</div>
+            <div class="sobre-title">${sobre.title}</div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          document.getElementById("sobre-modal-label").textContent = sobre.label || "ABRE CUANDO...";
+          document.getElementById("sobre-modal-title").textContent = sobre.title;
+          document.getElementById("sobre-modal-body").textContent = sobre.body;
+          document.getElementById("sobre-modal").classList.add("open");
+          if (window.registrarSobreAbierto) {
+            window.registrarSobreAbierto(sobre.id, sobre.title);
+          }
+        });
+        listEl.appendChild(btn);
+      });
+    }
+
     function openDay(index) {
       currentDayIndex = index;
       const dayObj = CONFIG.days[index];
@@ -1917,6 +2073,7 @@
       document.getElementById("day-body-text").textContent = dayObj.body;
       renderDaySongs(dayObj.songs);
       renderDayQuiz(dayObj.quiz);
+      renderDaySobres(dayObj.sobres);
       document.getElementById("day-activity-text").textContent = dayObj.activity || "";
       document.getElementById("ashly-note").value = "";
       document.getElementById("save-status").textContent = "";
@@ -1993,6 +2150,11 @@
         showToast("Capítulo eliminado");
         showView("view-home");
       });
+
+      // Modal sobres
+      const sobreModal = document.getElementById("sobre-modal");
+      document.getElementById("btn-sobre-close").addEventListener("click", () => sobreModal.classList.remove("open"));
+      sobreModal.addEventListener("click", e => { if (e.target === sobreModal) sobreModal.classList.remove("open"); });
 
       // Modal crear capítulo
       const createChapModal = document.getElementById("create-chapter-modal");
@@ -2208,6 +2370,7 @@
     const historyRef = ref(db, "actividad/historial");
     const messagesRef = ref(db, "actividad/mensajes");
     const quizRef = ref(db, "actividad/quiz29");
+    const sobresRef = ref(db, "actividad/sobres30");
     const diasRef = ref(db, "contenido/dias");
     const nombresRef = ref(db, "compartido/nombresHijos");
     const capitulosRef = ref(db, "compartido/capitulos");
@@ -2238,6 +2401,7 @@
         document.getElementById("day-title-text").textContent = d.title;
         document.getElementById("day-body-text").textContent = d.body;
         renderDaySongs(d.songs);
+        renderDaySobres(d.sobres);
         document.getElementById("day-activity-text").textContent = d.activity || "";
       }
     });
@@ -2287,6 +2451,16 @@
         correcta: correcta ?? null,
         puntajeFinal: puntajeFinal ?? null,
         total: total ?? null,
+        fecha: new Date().toLocaleString("es-MX"),
+        ts: Date.now()
+      });
+    }
+
+    function registrarSobreAbierto(sobreId, titulo) {
+      if (isMiguel) return;
+      push(sobresRef, {
+        sobreId,
+        titulo,
         fecha: new Date().toLocaleString("es-MX"),
         ts: Date.now()
       });
@@ -2385,6 +2559,7 @@
     window.escucharNotasDia = escucharNotasDia;
     window.guardarNotaDiaCompartida = guardarNotaDiaCompartida;
     window.guardarResultadoQuiz = guardarResultadoQuiz;
+    window.registrarSobreAbierto = registrarSobreAbierto;
 
     if (isMiguel) {
       onValue(statusRef, (snap) => {
